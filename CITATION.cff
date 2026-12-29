@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the authors and the exact version used."
+title: "A joint limit for eight initial runs on di-sk trees"
+type: software
+version: 1.0.0
+license: Apache-2.0
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology

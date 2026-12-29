@@ -1,0 +1,25 @@
+literal word and clipped-summary replay 9eb9b6ca74efd6075ed32c9497ed2967af7cb08b38509dd62e0f6f212a0b65cf
+critical weight, two orientations, wrong-weight mutations PASS
+free total = (1, 0)
+root negative = (1/2, 0)
+Fu Theorem 11 support rtop != rlop = (0, 0)
+level gap > 1 impossible = (0, 0)
+opposite root observations = (0, 0)
+top=2 = (9/4, -3/2)
+iop=2 = (9/4, -3/2)
+riop=2 = (9/4, -3/2)
+pop=2 = (9/4, -3/2)
+rpop=2 = (9/4, -3/2)
+rtop=2 = (-7, 5)
+rlop=2 = (-7, 5)
+lop=2 = (3, -2)
+Liu (1) riop,rpop 0,0 = (1, -1/2)
+Liu (2) iop,rpop 0,0 = (-29/14, 23/14)
+Liu (3) riop,pop 0,0 = (1/4, 0)
+Liu (3) riop,pop 1,0 = (1/2, -1/4)
+Liu (3) riop,pop 0,1 = (1/2, -1/4)
+first-leaf eight-coordinate atom = (-4, 91/32)
+level projection, wrong projection and four-node witness PASS
+closed sum over two positive chains PASS
+exact enclosures, changed integer, fresh CLI, invalid inputs PASS
+ALL TARGETED CHECKS PASS

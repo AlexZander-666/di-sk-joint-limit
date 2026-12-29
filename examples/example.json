@@ -1,0 +1,38 @@
+{
+  "order": [
+    "top",
+    "rtop",
+    "iop",
+    "riop",
+    "pop",
+    "rpop",
+    "lop",
+    "rlop"
+  ],
+  "query": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "epsilon": "1/10000000",
+  "exact_a_plus_b_sqrt2": [
+    "-4",
+    "91/32"
+  ],
+  "interval": [
+    "19719481/910000032",
+    "4929893/227500008"
+  ],
+  "sqrt2_bracket_m_k": [
+    28437501,
+    40216699
+  ],
+  "tail_h_for_epsilon": 26,
+  "tv_n_for_epsilon": 115200000000000000,
+  "reachable_queries_including_free": 8
+}
