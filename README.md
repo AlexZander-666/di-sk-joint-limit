@@ -30,3 +30,17 @@ An asterisk in quotes leaves a coordinate unrestricted. In the JSON output the e
 The conventions follow [Dong et al., Definition 1.2 and Table 1](https://arxiv.org/abs/2612.42685v1), with one more in the tree index than in its vertex count. Earlier finite identities appear in [Fu, Lin and Wang, Theorem 11](https://doi.org/10.37236/10484) and [Liu, version 2](https://doi.org/10.5281/zenodo.25619516). The joint limit is an extension considered here.
 
 The [Apache License 2.0](LICENSE) applies to the original Lean and Python source. External dependencies retain their own licenses. The manuscript is separate from the code license.
+
+## Manuscript and proof record
+
+Read the [paper](paper/joint-traversals.pdf) or [LaTeX source](paper/joint-traversals.tex). Copyright 2026 Bowen Zuo and Xiaojuan Luo. The manuscript is included and may be distributed as part of this project and its catalogue with the authors' permission. No grant number is associated with this work.
+
+Theorem 1 concerns the joint law, the two bounds, and exact evaluation. [The audit](Lean/Audit.lean) imports the full proof, checks the expanded top-level type and records 612 declarations, including the restart identity for arbitrary events. The [run record](verification/run.json) binds the source commit to the [build](verification/build.log), [kernel replays](verification/kernel.log) and [types and axioms](verification/import.log). Project modules were compiled from scratch in the recorded order using cached dependencies at the locked revisions. For one replay per module after building, run this from the Lean directory.
+
+```sh
+python3 -c 'import json,subprocess
+for module in json.load(open("../verification/run.json"))["local_replay_modules"]:
+    subprocess.run(["lake","env","leanchecker","--verbose",module],check=True)'
+```
+
+The finite symmetries cited in the paper describe earlier work. The joint limit proof does not depend on them. The numerical examples and their regression logs are separate from the Lean theorem.

@@ -1,0 +1,684 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=25mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{24,67,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={A joint limit for eight initial runs on di-sk trees},
+pdfauthor={Bowen Zuo and Xiaojuan Luo},pdfsubject={Joint distribution and total variation convergence}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{\textsc{Initial runs on di-sk trees}}}
+\fancyhead[R]{\small\textcolor{ink}{B. Zuo and X. Luo}}
+\fancyfoot[L]{\footnotesize\textcolor{ink}{Version 1 \enspace / \enspace 29 December 2026}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\DT}{\mathrm{DT}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\stat}[1]{\mathrm{#1}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Stop}{\mathcal S}
+\newcommand{\free}{\ast}
+\newcommand{\cost}{D}
+\newcommand{\wt}{\omega}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ptitle}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.032}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A joint limit for eight initial runs\\[4pt]on di-sk trees}\par
+\vspace{10pt}
+{\large Bowen Zuo \qquad Xiaojuan Luo$^{*}$}\\[4pt]
+{\small East China University of Science and Technology\\
+\texttt{blackwhitez246@gmail.com}\quad
+\texttt{luoxj@ecust.edu.cn} \quad $^*$Corresponding author}
+\end{center}
+\begin{abstract}
+On one uniformly chosen signed binary tree, read the initial positive run in
+each of eight traversals. We construct the joint limit as a countable sum
+over finite paths with attached side trees. The path stops as soon as both
+sides have supplied a negative sign. Each short stopped path accounts for
+disjoint completions in the finite model. This comparison gives a total
+variation bound of order $n^{-1/2}$ and a uniform exponential tail for the
+maximum run. We compute any specified joint atom in $\Q(\sqrt2)$ by a
+recursion using two linear systems of order two at each nontrivial query.
+\end{abstract}
+
+\section{The joint problem}
+A di-sk tree is a rooted ordered binary tree with signs $+$ and $-$ on its
+vertices. Either child may be absent. A right child has the sign opposite
+its parent, and a left child can have either sign. We sample uniformly
+from the \emph{signed} trees on $n\ge1$ vertices, the class $\DT_{n+1}$ in
+\cite[Definition 1.2]{Dong}. For each traversal count the signs before the
+first minus. The count is zero for an initial minus and $n$ when every sign
+is positive. On the same tree form
+\[
+ X=(\stat{top},\stat{rtop},\stat{iop},\stat{riop},
+      \stat{pop},\stat{rpop},\stat{lop},\stat{rlop}).
+\]
+The four consecutive pairs use preorder, inorder, postorder and level order,
+each with left priority first and right priority second. Write $P_n$ for
+the law of $X$, and put $\rho=3-2\sqrt2$, $\tau=1/\sqrt2$.
+
+\begin{theorem}\label{thm:main}
+The stopped paths of Section~\ref{sec:path} define a probability law $P$ on
+$\N^8$. For every $n,h\ge1$,
+\begin{gather}
+ \TV(P_n,P):=\sup_{E\subseteq\N^8}|P_n(E)-P(E)|
+ \le \min\left\{1,\frac{4}{\rho\sqrt{\lceil n/2\rceil}}\right\},\label{eq:tv}\\
+ \max\{P_n(\max_i X_i\ge h),P(\max_i X_i\ge h)\}
+ \le \min\{1,5\cdot 2^{-h}\}.\label{eq:tail}
+\end{gather}
+For any subset of coordinates and any prescribed nonnegative integer values,
+the corresponding probability under $P$ belongs to $\Q(\sqrt2)$. There is
+a terminating algorithm returning its exact value and, for every rational
+$\epsilon>0$, a rational enclosing interval of width less than $\epsilon$.
+\end{theorem}
+
+\newpage
+\section{The eight readings and their dependence}\label{sec:order}
+Let $N$ denote the sign at the current vertex. For a depth-first order,
+$L$ and $R$ stand for the entire words obtained by the same order in the
+two children. An empty tree gives an empty word and run length zero.
+For level order the root is at depth zero. At each positive depth concatenate
+the two child rows one level up, using the chosen priority recursively.
+This specifies the conventions of \cite[Table 1]{Dong} in our coordinate order.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Left priority & Right priority\\
+\midrule
+Preorder  & $NLR$ \quad $\stat{top}$ & $NRL$ \quad $\stat{rtop}$\\
+Inorder   & $LNR$ \quad $\stat{iop}$ & $RNL$ \quad $\stat{riop}$\\
+Postorder & $LRN$ \quad $\stat{pop}$ & $RLN$ \quad $\stat{rpop}$\\
+Level order & left to right \quad $\stat{lop}$ & right to left \quad $\stat{rlop}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\ptitle{Earlier results and scope}
+Fu, Lin and Wang \cite[Theorem 11]{Fu} prove the treewise equality
+$\stat{rtop}=\stat{rlop}$ and the equidistribution of
+$\stat{riop},\stat{iop},\stat{top},\stat{pop},\stat{rpop}$. Dong et al.\
+\cite[Theorems 2.2 and 2.5]{Dong} give involutions. One simultaneously
+exchanges $\stat{iop}$ with $\stat{rpop}$ and $\stat{top}$ with $\stat{riop}$,
+preserving the number of minus signs. The other exchanges $\stat{riop}$ and
+$\stat{pop}$. Liu \cite[Theorems 1 and 2]{Liu} gives symmetries and generating
+functions for three projections. The pairs $(\stat{riop},\stat{rpop})$ and
+$(\stat{iop},\stat{rpop})$ are symmetric jointly with the number of minus
+signs, and $(\stat{riop},\stat{pop})$ is symmetric.
+
+The question we pose here extends these finite results to a limit for the
+whole vector with an effective error and computable atoms. Every symmetry
+of a projection involving only these eight coordinates passes to the
+corresponding marginal by~\eqref{eq:tv}. If a finite identity also tracks the
+number of minus signs, we first sum over that number. We make no claim that these exchanges preserve
+the remaining coordinates.
+
+\begin{lemma}\label{lem:levels}
+For $p=\stat{top}$ and $q=\stat{rtop}$ on any legal tree,
+\[
+ q\le p,\qquad (\stat{lop},\stat{rlop})=(\min(p,q+1),q).
+\]
+\end{lemma}
+\begin{proof}
+The empty tree and negative roots give four zeros. At a positive root
+$p=1+p(L)$, since a nonempty right child starts with a minus. If the right
+child is absent, $q$ and both level counts increase by one from their values
+on $L$, so induction applies. Otherwise $q=1$, and the first row below the
+root gives level counts $(1+\ind_{\{p(L)>0\}},1)$. This is the claimed pair.
+\end{proof}
+
+The distinction between a pointwise identity and equidistribution matters
+even on two vertices. With a positive root and a single negative left
+child, $\stat{top}=1$ and $\stat{iop}=0$. Moving that child to the right
+keeps $\stat{top}=1$ but gives $\stat{iop}=1$. The two readings therefore
+cannot be identified within a joint calculation.
+
+\newpage
+\section{Counts at the critical point}\label{sec:counts}
+Let $a_n$ count trees of size $n$ with a prescribed root sign. Global
+sign reversal makes this independent of the sign. Set $a_0=0$, excluding
+the empty tree. A nonempty tree has two possible root signs, and each
+specified size and sign is possible by taking only left edges. Thus
+$|\DT_{n+1}|=2a_n$ for $n\ge1$. Unique decomposition into a root and two
+children gives the formal identity
+\begin{equation}\label{eq:F}
+ F(z)=\sum_{n\ge1}a_n z^n=z(1+2F(z))(1+F(z)).
+\end{equation}
+The left child is unrestricted and the right child's root, if present,
+is forced. Equivalently, for $n\ge0$,
+\[
+ a_{n+1}=\ind_{\{n=0\}}+3a_n+2\sum_{i=0}^n a_i a_{n-i}.
+\]
+In particular $a_1=1$ and $a_2=3$.
+
+\begin{lemma}\label{lem:ratio}
+For $0\le d<n$ we have $a_{n-d}\ge\rho^d a_n$. Also $F(\rho)=\tau$.
+\end{lemma}
+\begin{proof}
+Put $H=1-3z-4zF$. Formal differentiation of~\eqref{eq:F} gives $zHF'=F$.
+Expansion and elimination of $F^2$ give $H^2=1-6z+z^2$ and
+$HF=-F+3zF+2z$. Multiply the differentiated equation by $H$ and compare
+coefficients of $z^{j+1}$ to obtain
+\[
+ (j+2)a_{j+1}=(6j+3)a_j-(j-1)a_{j-1}\qquad(j\ge2).
+\]
+We prove $3a_{j-1}\le a_j$ and $\rho a_j<a_{j-1}$ together. The initial
+case uses $3\rho<1$. Subtracting $3(j+2)a_j$ from the recurrence gives
+$(j-1)(3a_j-a_{j-1})\ge0$. For the other inequality, $\rho^2=6\rho-1$ yields
+\[
+ (j+2)(a_j-\rho a_{j+1})
+ =(3-9\rho)a_j+(j-1)\rho(a_{j-1}-\rho a_j)>0.
+\]
+Iteration proves the claimed bound, including equality when $d=0$.
+
+For convergence put $S_N=\sum_{0\le j<N}a_j\rho^j$. In the quadratic
+convolution for $S_{N+1}$, the pairs $i+j<N$ are a subset of the square
+$i,j<N$. Nonnegativity gives $S_{N+1}\le\rho(1+3S_N+2S_N^2)$. The identity
+\[
+ \rho(1+3x+2x^2)-x=2\rho(x-\tau)^2
+\]
+shows that $\tau$ is a fixed point. The right side of the bound for
+$S_{N+1}$ increases with $S_N\ge0$, so $S_0=0$ gives $S_N\le\tau$.
+The series converges and its Cauchy product now gives~\eqref{eq:F} at
+$\rho$. The displayed identity forces the sum to be $\tau$.
+\end{proof}
+
+For $0\le z\le\rho$, $F(z)\le\tau$ and $\rho(3+4\tau)=1$, so
+$1-z(3+4F(z))\ge0$. The square identity for $H$ therefore selects the
+nonnegative root throughout this interval, including both endpoints.
+
+\newpage
+\section{A law on finite stopped paths}\label{sec:path}
+A partial tree has a single vacant position with a prescribed sign $b$ for
+its future root. Initially this is the root position. Fill the position
+with sign $b$, choose a child to continue, specify its sign, and put a
+particular finite legal tree $U$, possibly empty, on the opposite side.
+The continuing child must eventually be nonempty. There are two rules.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Continue left with either sign. A nonempty $U$ on the right has
+root sign $-b$.
+\item Continue right with sign $-b$. The left tree $U$ is unrestricted.
+\end{itemize}
+Each such move $m$ has cost $Y(m)=1+|U|$ and weight
+$w_s(m)=(\rho s)^{Y(m)}$ for $0\le s\le1$. Let $m[T]$ denote the result
+of putting $T$ in its continuing position. At each $b$ the sum of weights is
+\begin{align}
+ g(s)&=\rho s\bigl(2(1+F(\rho s))+(1+2F(\rho s))\bigr)\notag\\
+     &=1-\sqrt{(1-s)(1-\rho^2s)}.\label{eq:g}
+\end{align}
+Indeed $1-6\rho s+\rho^2s^2=(1-s)(1-\rho^2s)$, and the sign of the root was
+just established. In particular $g(1)=1$ and $1-g(s)\le\sqrt{1-s}$.
+
+\ptitle{The stopping rule}
+Call a side successful when a tree attached on that side contains a minus.
+A side remains successful thereafter. Stop at the first time both sides have succeeded. For a path $p$ let
+$D(p)$ be its total cost, excluding the vacant position. A path records all
+choices, including the last prescribed sign. Write $\Stop_b$ for the finite
+stopped paths starting with sign $b$, and $\Stop=\Stop_+\sqcup\Stop_-$.
+
+\begin{lemma}\label{lem:win}
+At every sign, each side has success probability at least $\rho$ under $w_1$.
+Every completion of a given stopped path produces the same $X$.
+\end{lemma}
+\begin{proof}
+A tree with no minus is a positive left chain, with length zero allowed.
+There is at most one per size, of total weight at most
+$(1-\rho)^{-1}=1/2+\tau$ when the side tree alone is weighted.
+For left success we continue right. Its probability is at least
+$\rho(1+2\tau-(1/2+\tau))\ge\rho$. For right success the two possible next
+signs give at least $2\rho(1+\tau-(1/2+\tau))=\rho$.
+
+In each left-priority depth-first order, a left success puts a whole
+minus-containing subtree before the vacant position. The right-priority
+orders use the right success. Thus each of the six runs has ended before
+any completion can affect it. Lemma~\ref{lem:levels} gives the other two.
+\end{proof}
+
+\newpage
+\section{Mass and comparison with the finite tree}\label{sec:mass}
+For $p\in\Stop$ use the single vertex of the final prescribed sign as a
+completion and write $x(p)$ for its vector. Define
+\[
+ \mu(p)=\tfrac12\rho^{D(p)},\qquad
+ P(E)=\sum_{p\in\Stop}\mu(p)\ind_{\{x(p)\in E\}}.
+\]
+The factor $1/2$ is for the initial sign. We next verify that the weights
+sum to one.
+
+\begin{lemma}\label{lem:dom}
+For every $n\ge1$ and every $E\subseteq\N^8$,
+\[
+ \sum_{\substack{p\in\Stop:\ 2D(p)<n,\ x(p)\in E}}\mu(p)\le P_n(E).
+\]
+Consequently $\sum_{p\in\Stop}\mu(p)\le1$.
+\end{lemma}
+\begin{proof}
+A path $p$ in the sum has $a_{n-D(p)}$ possible completions of size $n-D(p)$,
+all with the same vector after insertion. Each continuation along this
+path contains the final inserted tree and therefore has size greater than
+$n/2$. At most one child can have that property. From the completed tree
+recover this child, its sign, and the entire opposite side at every step.
+Two such paths in the same tree must agree up to the shorter one. Both
+stop at the first double success, so their lengths and final signs agree
+as well. The strict inequality excludes ties.
+
+The finite law thus assigns disjoint sets of completions of individual
+mass $a_{n-D(p)}/(2a_n)\ge\mu(p)$ by Lemma~\ref{lem:ratio}. Any finite set
+of stopped paths meets the size restriction for large enough $n$. Taking
+$E=\N^8$ and the supremum over finite sets proves the last assertion.
+\end{proof}
+
+For any valid path $p$ with no earlier double success, possibly empty or
+already stopped, let $r(p)\in\{0,1,2\}$ count sides still missing a success.
+An extension includes $p$ itself when it is stopped. Write
+\[
+ B_s(p)=\tfrac12(\rho s)^{D(p)},\qquad
+ L_s(p)=\sum_{u\in\Stop:\ u\text{ extends }p} B_s(u).
+\]
+An extension must respect the prescribed sign at the vacancy of $p$.
+These sums converge by Lemma~\ref{lem:dom}. Write $pm$ for appending a legal
+move. At an unfinished path, the sets of stopped extensions of $pm$ for
+different $m$ are disjoint, and $B_s(pm)=B_s(p)w_s(m)$.
+
+\begin{lemma}\label{lem:recover}
+For every such path, $0\le s\le1$ and integer $k\ge0$,
+\begin{equation}\label{eq:recover}
+ L_s(p)\ \ge\ B_s(p)\left[1-r(p)
+ \left(\frac{1-g(s)}{\rho}+(1-\rho)^k\right)\right].
+\end{equation}
+\end{lemma}
+
+\newpage
+\begin{proof}
+Set $A=(1-g(s))/\rho$ and $C_k=A+(1-\rho)^k$. For a stopped path
+the bound holds because $r=0$ and its own weight is counted. At $k=0$
+the right side is nonpositive for any unfinished path. For the induction
+step suppose $r=r(p)\ge1$. Each missing side remains missing with
+$w_1$-probability at most $1-\rho$ by Lemma~\ref{lem:win}. By addition over
+missing sides, and since $w_s\le w_1$,
+\[
+ \sum_m w_s(m)r(pm)\le r(1-\rho).
+\]
+The induction hypothesis and disjointness give
+\begin{align*}
+ L_s(p)&\ge\sum_m L_s(pm)\ge B_s(p)\sum_m w_s(m)(1-r(pm)C_k)\\
+       &\ge B_s(p)\,[g(s)-r(1-\rho)C_k]\ge B_s(p)\,[1-rC_{k+1}].
+\end{align*}
+The sums on the right converge absolutely because $r(pm)\le2$.
+The last inequality has slack $(r-1)(1-g(s))$ inside the brackets.
+\end{proof}
+
+Letting $k\to\infty$ for the two initial signs and adding gives
+\begin{equation}\label{eq:discount}
+ \sum_{u\in\Stop}\mu(u)s^{D(u)}\ge 1-\frac{2}{\rho}(1-g(s)).
+\end{equation}
+At $s=1$ each initial sign contributes at least $1/2$, hence exactly $1/2$
+by Lemma~\ref{lem:dom}. This proves normalization. The nonnegative countable
+sum defining $P$ is therefore a probability law on the entire lattice.
+
+\ptitle{Proof of the distance bound}
+Put $m=\lceil n/2\rceil$. Lemma~\ref{lem:dom} exhibits a common submeasure
+of $P_n$ and $P$ of mass $1-p_m$, where
+$p_m=\sum_{D(u)\ge m}\mu(u)$. The residual measures each have mass $p_m$,
+so every event has probability difference at most $p_m$. By~\eqref{eq:discount},
+\[
+ p_m(1-s^m)\le\sum_u\mu(u)(1-s^{D(u)})
+ \le \frac{2}{\rho}(1-g(s))\le\frac{2}{\rho}\sqrt{1-s}.
+\]
+Take $s=1-1/m$. Bernoulli's inequality gives $(1+1/m)^m\ge2$, whereas
+$(1+1/m)^m s^m=(1-1/m^2)^m\le1$. Thus $1-s^m\ge1/2$ even for $m=1$.
+This proves~\eqref{eq:tv}, with no independence assumption about path
+length and side-tree sizes. In particular, $n\ge\lceil1152/\epsilon^2\rceil$
+suffices for error strictly below $\epsilon>0$, since
+$\epsilon\sqrt m\ge24$ and $24\rho>4$.
+
+\newpage
+\section{A uniform tail for the largest run}\label{sec:tail}
+For a random sign word $W$ write $R(W)$ for the initial positive run. We
+will use the bound
+\begin{equation}\label{eq:safe}
+ \Pr\{R(W)\ge h\}\le 2^{-h}\quad(h=0,1,2,\ldots).
+\end{equation}
+It passes to mixtures. It also passes to the concatenation of two
+independent words satisfying it if the first has fixed length $i$.
+For $h\le i$ use the first bound. For $h>i$ the first word must be all
+positive and the second must begin with $h-i$ positives. The product
+bound is $2^{-i}2^{-(h-i)}$. A fair sign and the empty word satisfy
+\eqref{eq:safe}.
+
+We prove~\eqref{eq:safe} for five orders by induction on tree size,
+starting with the empty tree. Condition on the left and right sizes $i,j$.
+All statements below count signed trees uniformly within this block.
+For a useful description, take independently a uniform left tree, a fair
+root sign, and a uniform right tree of negative root when $j>0$. If the
+parent sign is negative, reverse every sign of that right tree. This is a
+bijection from the product of choices to the block. For $j=0$ leave the
+right tree empty.
+
+\ptitle{Preorder and inorder with left priority}
+For preorder the run is exactly that of the root followed by the left
+word. If the positive root and the entire left word have been read,
+a nonempty right child begins with a minus. For inorder one can read the
+independent left word, the fair sign and the original negative-root right
+word in that order. A negative parent stops the run before any sign change
+on the right could matter. The negative-root word itself satisfies
+\eqref{eq:safe}: conditional on its child sizes its initial run is that of
+its unrestricted left subtree, since the next sign is negative. This uses
+only smaller sizes. The concatenation rule proves both bounds.
+
+\ptitle{Right inorder and both postorders}
+If $j=0$, concatenate the fair root sign and the left word in the required
+order. If $j>0$, choose the two subtrees independently and uniformly with
+their signs unrestricted. The right subtree's root forces the parent
+sign, again giving a bijection. In right inorder the right word precedes
+the parent and the left word follows. If the right word is all positive, the parent is negative. Deleting the
+parent thus gives an upper bound for the run. In either postorder the
+parent comes last. If both subtrees have been read without a minus, the
+parent is again negative. The two child words suffice in all cases.
+
+\ptitle{Putting the orders together}
+Lemma~\ref{lem:levels} bounds the three other runs by $\stat{top}$.
+A union bound over the five orders gives~\eqref{eq:tail} for $P_n$.
+Passing to $P$ uses~\eqref{eq:tv} for the single event $\{\max_i X_i\ge h\}$.
+
+\newpage
+\section{Restarting the path at a child}\label{sec:restart}
+For $p\in\Stop_b$, let $T(p)$ be the tree obtained by the single-vertex
+completion. Write $v(p)=2\mu(p)$ and
+$V_b(E)=\sum_{p\in\Stop_b}v(p)\ind_{\{x(p)\in E\}}$.
+These are conditional probability laws. For a move $m$ let $c(m)$ denote
+the continuing child's prescribed sign.
+
+\begin{proposition}\label{prop:renewal}
+For each $b$ and every $E\subseteq\N^8$,
+\begin{equation}\label{eq:restart}
+ V_b(E)=\sum_{m\text{ at }b}w_1(m)
+ \sum_{t\in\Stop_{c(m)}}v(t)\,
+ \ind_{\{X(m[T(t)])\in E\}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first move may already supply a success which is absent after that
+move is removed. Consequently deleting the first move of a stopped path
+can leave an unfinished path. We compare it with all of its stopped
+extensions.
+
+For fixed $b$, the pairs $(m,t)$ on the right carry the probability
+weights $w_1(m)v(t)$, since the inner laws and $w_1$ are normalized.
+Say that a pair covers $p\in\Stop_b$ if the concatenation $mt$ begins
+with $p$, including the prescribed sign at its vacancy. A pair covers at
+most one such $p$. Indeed two initial segments of one path are comparable,
+and a strict extension of a stopped path cannot itself be a first stop.
+If the lengths coincide then so do the moves and the last prescribed sign.
+For each covered $p$, Lemma~\ref{lem:win} gives $X(m[T(t)])=x(p)$.
+
+Fix $p$. It has a first move $m$. Write $p=mu$, with $u$ starting at
+$c(m)$ and retaining the final prescribed sign. All moves of $u$ are legal.
+No proper prefix of $u$ can have both successes, since restoring $m$ would
+then give an earlier double success in $p$. Hence~\eqref{eq:recover} applies
+to $u$. Every stopped extension $t$ of $u$ supplies a covering pair, and
+their combined mass is
+\[
+ 2w_1(m)L_1(u)\ \ge\ 2w_1(m)B_1(u)=\rho^{Y(m)+D(u)}=v(p).
+\]
+Here the inequality follows by letting $k$ tend to infinity. Summing over
+the disjoint sets of covering pairs for $x(p)\in E$ gives the inequality
+from left to right in~\eqref{eq:restart}. Apply the same argument to the
+complement and use normalization to obtain equality.
+\end{proof}
+
+In each depth-first order the continuing child forms a contiguous block.
+Since $T(t)$ contains a minus, a run reaching that block stops within it.
+For level orders use Lemma~\ref{lem:levels} instead.
+
+For example, successive attachments on the left and then the right can
+trigger a stop after two moves. Deleting the first move leaves just a
+right success, so the second move alone cannot serve as the stopped
+path of the child. The extension sum in the proof restores the missing
+left success without changing the parent vector.
+
+\newpage
+\section{Computing the probability of a query}\label{sec:algorithm}
+A query $q$ prescribes an element of $\N$ at each of some coordinates and
+leaves the others free. Use $\free$ for a free coordinate and for the
+query with no prescriptions. Write $E_q$ for the event that all
+prescriptions hold and abbreviate $V_b(E_q)$ to $V_b(q)$.
+Let $\M_b$ consist of finite legal trees rooted at $b$ with at least one
+minus sign. Define
+\[
+ W_b(q)=\sum_{T\in\M_b}\rho^{|T|}\ind_{\{X(T)\in E_q\}},
+ \qquad Z_b(q)=W_b(q)+uV_b(q),\qquad u^2=0 .
+\]
+Here $u$ is a formal marker. A product
+$(W_L+uV_L)(W_R+uV_R)$ has linear coefficient $V_LW_R+W_LV_R$,
+so the marker chooses exactly one continuing child. With
+$A=\rho/(1-\rho)$, the nonempty all-positive chains have total weight $A$.
+Lemma~\ref{lem:ratio} and normalization give
+\begin{equation}\label{eq:base}
+ Z_+(\free)=\tau-A+u,\qquad Z_-(\free)=\tau+u.
+\end{equation}
+
+\subsection{A finite list of child types}
+Take $q\ne\free$ and put $H=1+\max_{i:q_i\ne\free}q_i$. For a fixed root
+sign $b$, use the following types for the two children. A child query
+$q'$ will be read from the pair of types, as described below.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type & Meaning & Weight\\
+\midrule
+$C_0$ & Empty & $1$\\
+$C_j$, $0<j<H$ & Positive left chain of length $j$ & $\rho^j$\\
+$C_H$ & Positive left chain of length at least $H$ & $\rho^H/(1-\rho)$\\
+$M_c$, $c=+,-$ & Contains a minus, rooted at $c$ & $Z_c(q')$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The continuing child uses $M_c$, since its completed stopped tree contains
+a minus. A nonempty right type must have root $-b$. The right type $C_j$
+for $j>0$ therefore requires $b=-$. Omit a pair of chain types at a positive
+root, since it would produce an all-positive tree. A pair of chains at a
+negative root will be summed separately. For the rest, the left type is
+either $M_c$ with an arbitrary allowed right type, or $C_j$ with right
+type $M_{-b}$. There are $H+5$ such pairs at a positive root and $3H+5$
+at a negative root.
+
+\ptitle{An elementary cutoff}
+In a sign word retain the segment through the first minus or the $H$th
+plus, whichever appears first, or the entire word if neither appears.
+Denote this operation by $C^{(H)}$. For two words $v,w$ it satisfies
+\[
+ C^{(H)}(vw)=C^{(H)}\bigl(C^{(H)}(v)C^{(H)}(w)\bigr).
+\]
+Indeed, when the first piece has not stopped, it was retained in full.
+Also $C^{(k)}C^{(H)}=C^{(k)}$ for $1\le k\le H$.
+The same rule can be applied within each level before concatenating
+the levels. Depths $H$ and greater cannot affect a truncated level reading:
+each vertex there has at least $H$ earlier ancestors. Reducing the cutoff
+to $k$ just retruncates the words and discards levels at depths $k$ or more.
+
+\newpage
+\subsection{Passing constraints to the children}
+For each pair use the following rule on \emph{all} prescribed coordinates
+before forming its contribution. Each coordinate produces a constant or
+a constant plus one coordinate of one child.
+
+\ptitle{Depth-first readings}
+Follow the order from Section~\ref{sec:order}, starting a counter at zero.
+A positive root adds one, and a chain $C_j$ adds $j$. A negative root
+ends the reading at the current counter. Upon reaching $M_c$, add that
+child's run for this coordinate and stop. If all pieces are exhausted,
+return the counter. A chain in $C_H$ can be represented by length $H$:
+entering it forces the answer above every prescribed value, while skipping
+it makes its length irrelevant. These rules concatenate complete child
+words, so a long chain deep in a subtree is accounted for even in postorder.
+
+\ptitle{Level readings}
+A negative root returns zero. At a positive root with the right child
+empty, add one to the corresponding left-child value, using the constant
+$j$ on $C_j$. If the right child is present, the two values are
+$1+\ind_{\{\text{left root is positive}\}}$ and $1$ by
+Lemma~\ref{lem:levels}. An absent child has no root sign.
+
+A constant must agree with its target. If an expression is $k$ plus a
+child coordinate with target $q_i$, require $k\le q_i$ and send $q_i-k$
+to that child at coordinate $i$. Reject the pair if any check fails.
+Leave every other child entry free. This gives two child queries
+$q_L,q_R$. Each coordinate is sent at most once. Simultaneous satisfaction
+of the parent query is equivalent to passing all checks and satisfying
+both child queries, since the same pair of trees supplies every reading.
+
+For example, take a positive root, a left chain of length two and a
+right child of type $M_-$. An inorder target of three sends zero to the
+right child's inorder. A postorder target of three sends one to that
+same child's postorder. Both conditions must hold on a single right
+subtree.
+
+\ptitle{Weights}
+For a surviving pair add $\rho$ times the product of its two weights to
+the equation for $Z_b(q)$. Its constant term follows by unique root
+decomposition of trees in $\M_b$. Its linear term follows by
+Proposition~\ref{prop:renewal}. For a fixed continuation, grouping the moves
+by their finite sibling and its passed query gives the sibling's finite
+weight, and the factor $\rho$ pays for the current root. The two choices
+of continuation give the two terms in the product. All regroupings involve
+nonnegative summable masses, bounded by the unrestricted weights.
+
+\ptitle{Two chains at a negative root}
+For lengths $i,j\ge0$ the vector is
+$(0,0,i,j,i+j,i+j,0,0)$ with weight $\rho^{1+i+j}$ and no marker.
+Check the four zeros and agreement of any prescribed sums. For a specified
+sum $t$, count $t+1$ choices if both lengths are free, or check the unique
+candidate when at least one is given. Multiply the count by $\rho^{1+t}$.
+If no sum is specified, multiply $\rho$ by a factor for each length,
+$\rho^i$ for a fixed length $i$ and $1/(1-\rho)$ for a free one. This
+accounts for precisely the remaining pairs.
+
+\newpage
+\subsection{The two linear systems}\label{sec:solve}
+Order queries by $R(q)=\sum_{i:q_i\ne\free}(1+q_i)$. Passing a constraint
+cannot increase its contribution to the rank. Thus a child has the same
+rank only if it receives $q$ unchanged. The sibling is then free. For
+$q\ne\free$ collect the terms with both ranks strictly smaller, including
+the two-chain term, in the column $B=B_0+uB_1$ indexed by $+,-$. All its
+entries are known inductively from~\eqref{eq:base}.
+
+Write $G_d(e)$ for the condition that \emph{every} specified coordinate
+belongs to the appropriate entry of the following table. Here $d$ is the
+child getting the unchanged query, and $e$ records whether its sibling
+is empty.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$d$ & Nonempty sibling & Empty sibling\\
+\midrule
+$L$ & $\stat{iop},\stat{pop}$ & $\stat{iop},\stat{pop},\stat{rpop}$\\
+$R$ & $\stat{riop},\stat{rpop}$ & $\stat{riop},\stat{rpop},\stat{pop}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed a root read first either stops the reading or adds one. Inorder
+can pass unchanged only into its first child. Postorder can additionally
+skip an empty first child. Level readings are constant or add one.
+These are exactly the cases of a passed query with no offset.
+
+Put $j_L=1$, $j_R=2$, the numbers of allowed nonempty sibling signs.
+For each direction form
+\[
+ k_d=\rho\left(\ind_{G_d(\mathrm{empty})}
+       +\ind_{G_d(\mathrm{nonempty})}\,j_d(\tau+u)\right).
+\]
+This uses the full mass of any allowed nonempty sibling sign, including
+positive chains where permitted. With $Z=(Z_+,Z_-)^{\mathsf T}$ we get
+\[
+ Z=B+KZ,\qquad K=K_0+uK_1=
+ \begin{pmatrix} k_L & k_L+k_R\\ k_L+k_R & k_L\end{pmatrix}.
+\]
+A left child may have either sign, and a right child must have sign
+opposite the parent. This explains every entry, including the off-diagonal
+sum of the two directions.
+
+The unrestricted row sum of $K_0$ would be
+$2\rho(1+\tau)+\rho(1+2\tau)=1$. The entries for $L$ and $R$ in the nonempty-sibling column are disjoint.
+Since at least one coordinate is prescribed, at least one direction loses
+its entire nonempty-sibling contribution $2\rho\tau\ge\rho$.
+Thus $\|K_0\|_\infty\le1-\rho$. Its entries are nonnegative, so $I-K_0$
+is strictly diagonally dominant and invertible. Solve successively
+\[
+ (I-K_0)W=B_0,\qquad (I-K_0)V=B_1+K_1W .
+\]
+The last term accounts for a continuing sibling of an unchanged finite
+query. Dropping it would omit legal moves.
+
+\newpage
+\section{Exact evaluation and rational certificates}\label{sec:cert}
+The preceding equations give an algorithm with the following order of
+evaluation. Begin with~\eqref{eq:base}. For a requested nonempty query,
+list its eligible child pairs and transfer the constraints. Evaluate each
+strictly smaller query needed in $B$, keeping the original pair of signs
+in each contribution. Solve the two systems of Section~\ref{sec:solve}.
+Return
+\[
+ \boxed{\displaystyle P(E_q)=\frac{V_+(q)+V_-(q)}{2}.}
+\]
+This is a joint computation even when some entries are free. The probability
+of a single atom $x\in\N^8$ uses $q_i=x_i$ for all $i$. For instance, a
+query requiring $\stat{rlop}\ne\stat{rtop}$ by fixing different values
+has zero probability by Lemma~\ref{lem:levels}.
+
+Termination follows by strict rank descent outside the two linear systems.
+With results stored, at most $\prod_{i:q_i\ne\free}(q_i+2)$ distinct queries
+arise, since each coordinate can be dropped or reduced to a nonnegative
+value no larger than its input. Correctness follows by induction on rank:
+the actual finite and stopped masses satisfy the equations, and at each
+positive rank the solution is unique.
+
+All operations are in $\Q(\sqrt2)$. Store $a+c\sqrt2$ as a rational pair
+and divide by a nonzero pair using its conjugate and its norm $a^2-2c^2$.
+The norm cannot vanish for a nonzero pair, by irrationality of $\sqrt2$.
+Given rational $\epsilon>0$, a rational answer needs only a singleton
+interval. Otherwise compute
+\[
+ m=\lfloor |c|/\epsilon\rfloor+1,\qquad k=\lfloor\sqrt{2m^2}\rfloor.
+\]
+Integer square root certifies $k^2\le2m^2<(k+1)^2$. Sort
+$a+ck/m$ and $a+c(k+1)/m$, then intersect their closed interval with
+$[0,1]$. It still contains the probability and has width at most
+$|c|/m<\epsilon$. This proves the algorithmic assertion of
+Theorem~\ref{thm:main} and completes the proof.
+
+\medskip
+\noindent\small\textbf{Contributions and assistance.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the
+research. Xiaojuan Luo oversaw the research direction. AI assisted with
+writing code and preparing the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{Fu}
+S. Fu, Z. Lin and Y. Wang.
+A combinatorial bijection on di-sk trees.
+\emph{Electronic Journal of Combinatorics} \textbf{28}(4) (2021), P4.48.
+\href{https://doi.org/10.37236/10484}{doi:10.37236/10484}.
+\bibitem{Dong}
+Y. Dong, L. L. Liu, Y. Sun, F. Zhao and T. Zhao.
+Equidistribution of statistics on di-sk trees.
+\href{https://arxiv.org/abs/2612.42685v1}{arXiv:2612.42685v1} (2026).
+\bibitem{Liu}
+Y. Liu (responsible person).
+Symmetric joint distributions of traversal statistics on di-sk trees.
+Zenodo, version 2 (2026).
+\href{https://doi.org/10.5281/zenodo.25619516}{doi:10.5281/zenodo.25619516}.
+\end{thebibliography}
+\end{document}
