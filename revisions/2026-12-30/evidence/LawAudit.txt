@@ -1,0 +1,1236 @@
+P306.Revision.Spine.Sign : Type
+'P306.Revision.Spine.Sign' does not depend on any axioms
+P306.Revision.Spine.fits (i : P306.Revision.Spine.Sign) (b : Bool) : Prop
+'P306.Revision.Spine.fits' does not depend on any axioms
+P306.Revision.Spine.Block (i : P306.Revision.Spine.Sign) : Type
+'P306.Revision.Spine.Block' does not depend on any axioms
+P306.Revision.Spine.scale (i : P306.Revision.Spine.Sign) : ℝ
+'P306.Revision.Spine.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.weight {i : P306.Revision.Spine.Sign} (s : P306.Revision.Spine.Block i) : ℝ
+'P306.Revision.Spine.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.scale_pos (i : P306.Revision.Spine.Sign) : 0 < P306.Revision.Spine.scale i
+'P306.Revision.Spine.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.weight_nn {i : P306.Revision.Spine.Sign} (s : P306.Revision.Spine.Block i) :
+  0 ≤ P306.Revision.Spine.weight s
+'P306.Revision.Spine.weight_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.weights (i : P306.Revision.Spine.Sign) : HasSum P306.Revision.Spine.weight 1
+'P306.Revision.Spine.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.countStop : Countable P306.Stop
+'P306.Revision.Spine.countStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.stopSpace : MeasurableSpace P306.Stop
+'P306.Revision.Spine.stopSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.stopSingleton : MeasurableSingletonClass P306.Stop
+'P306.Revision.Spine.stopSingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.draw (i : P306.Revision.Spine.Sign) : PMF (P306.Revision.Spine.Block i)
+'P306.Revision.Spine.draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.Seed : Type
+'P306.Revision.Spine.Seed' does not depend on any axioms
+P306.Revision.Spine.Ω : Type
+'P306.Revision.Spine.Ω' does not depend on any axioms
+P306.Revision.Spine.seed : MeasureTheory.Measure P306.Revision.Spine.Seed
+'P306.Revision.Spine.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.seedProb : MeasureTheory.IsProbabilityMeasure P306.Revision.Spine.seed
+'P306.Revision.Spine.seedProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.μ : MeasureTheory.Measure P306.Revision.Spine.Ω
+'P306.Revision.Spine.μ' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.prob : MeasureTheory.IsProbabilityMeasure P306.Revision.Spine.μ
+'P306.Revision.Spine.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.hd (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) : P306.Revision.Spine.Block i
+'P306.Revision.Spine.hd' does not depend on any axioms
+P306.Revision.Spine.tl (w : P306.Revision.Spine.Ω) : P306.Revision.Spine.Ω
+'P306.Revision.Spine.tl' does not depend on any axioms
+P306.Revision.Spine.hd_meas (i : P306.Revision.Spine.Sign) : Measurable (P306.Revision.Spine.hd i)
+'P306.Revision.Spine.hd_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.tl_meas : Measurable P306.Revision.Spine.tl
+'P306.Revision.Spine.tl_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.hd_map (i : P306.Revision.Spine.Sign) :
+  MeasureTheory.Measure.map (P306.Revision.Spine.hd i) P306.Revision.Spine.μ = (P306.Revision.Spine.draw i).toMeasure
+'P306.Revision.Spine.hd_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.pick : ℕ → Bool × ℕ
+'P306.Revision.Spine.pick' does not depend on any axioms
+P306.Revision.Spine.join (u : Bool → P306.Revision.Spine.Ω) : P306.Revision.Spine.Ω
+'P306.Revision.Spine.join' does not depend on any axioms
+P306.Revision.Spine.join_meas : Measurable P306.Revision.Spine.join
+'P306.Revision.Spine.join_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.joined :
+  MeasureTheory.Measure.map P306.Revision.Spine.join (MeasureTheory.Measure.infinitePi fun x => P306.Revision.Spine.μ) =
+    P306.Revision.Spine.μ
+'P306.Revision.Spine.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.head_tail (i : P306.Revision.Spine.Sign) (s : P306.Revision.Spine.Block i)
+  {B : Set P306.Revision.Spine.Ω} (hB : MeasurableSet B) :
+  P306.Revision.Spine.μ.real {w | P306.Revision.Spine.hd i w = s ∧ P306.Revision.Spine.tl w ∈ B} =
+    P306.Revision.Spine.weight s * P306.Revision.Spine.μ.real B
+'P306.Revision.Spine.head_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.branch (i : P306.Revision.Spine.Sign)
+  (B : P306.Revision.Spine.Block i → Set P306.Revision.Spine.Ω) : Set P306.Revision.Spine.Ω
+'P306.Revision.Spine.branch' does not depend on any axioms
+P306.Revision.Spine.split_set (i : P306.Revision.Spine.Sign)
+  (B : P306.Revision.Spine.Block i → Set P306.Revision.Spine.Ω) :
+  P306.Revision.Spine.branch i B = ⋃ s, {w | P306.Revision.Spine.hd i w = s ∧ P306.Revision.Spine.tl w ∈ B s}
+'P306.Revision.Spine.split_set' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.branch_meas (i : P306.Revision.Spine.Sign)
+  {B : P306.Revision.Spine.Block i → Set P306.Revision.Spine.Ω}
+  (hm : ∀ (s : P306.Revision.Spine.Block i), MeasurableSet (B s)) : MeasurableSet (P306.Revision.Spine.branch i B)
+'P306.Revision.Spine.branch_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.branch_mass (i : P306.Revision.Spine.Sign)
+  {B : P306.Revision.Spine.Block i → Set P306.Revision.Spine.Ω}
+  (hm : ∀ (s : P306.Revision.Spine.Block i), MeasurableSet (B s)) :
+  HasSum (fun s => P306.Revision.Spine.weight s * P306.Revision.Spine.μ.real (B s))
+    (P306.Revision.Spine.μ.real (P306.Revision.Spine.branch i B))
+'P306.Revision.Spine.branch_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.good (i : P306.Revision.Spine.Sign) (u : P306.Tree) : Prop
+'P306.Revision.Spine.good' does not depend on any axioms
+P306.Revision.Spine.tree : ℕ → P306.Revision.Spine.Sign → P306.Revision.Spine.Ω → P306.Tree
+'P306.Revision.Spine.tree' does not depend on any axioms
+P306.Revision.Spine.nonempty_path (s : P306.Stop) : s.path ≠ []
+'P306.Revision.Spine.nonempty_path' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.good_plug {i : P306.Revision.Spine.Sign} (s : P306.Revision.Spine.Block i) {t : P306.Tree}
+  (ht : P306.Revision.Spine.good (some (↑s).label) t) : P306.Revision.Spine.good i (P306.plug (↑s).path t)
+'P306.Revision.Spine.good_plug' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.tree_good (k : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) :
+  P306.Revision.Spine.good i (P306.Revision.Spine.tree k i w)
+'P306.Revision.Spine.tree_good' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.cap_down {t u : P306.Tree} {k : ℕ} (h : P306.Revision.cap (k + 1) t = P306.Revision.cap (k + 1) u) :
+  P306.Revision.cap k t = P306.Revision.cap k u
+'P306.Revision.Spine.cap_down' depends on axioms: [propext]
+P306.Revision.Spine.cap_idem (k : ℕ) (t : P306.Tree) :
+  P306.Revision.cap k (P306.Revision.cap k t) = P306.Revision.cap k t
+'P306.Revision.Spine.cap_idem' depends on axioms: [propext]
+P306.Revision.Spine.plug_same (fs : List P306.Frame) {t u : P306.Tree} {k : ℕ}
+  (h : P306.Revision.cap k t = P306.Revision.cap k u) :
+  P306.Revision.cap k (P306.plug fs t) = P306.Revision.cap k (P306.plug fs u)
+'P306.Revision.Spine.plug_same' depends on axioms: [propext]
+P306.Revision.Spine.one_deeper (s : P306.Stop) {t u : P306.Tree} {k : ℕ}
+  (h : P306.Revision.cap k t = P306.Revision.cap k u) :
+  P306.Revision.cap (k + 1) (P306.plug s.path t) = P306.Revision.cap (k + 1) (P306.plug s.path u)
+'P306.Revision.Spine.one_deeper' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.view (k : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) : P306.Tree
+'P306.Revision.Spine.view' does not depend on any axioms
+P306.Revision.Spine.consistent (k l : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) (h : k ≤ l) :
+  P306.Revision.cap k (P306.Revision.Spine.tree l i w) = P306.Revision.Spine.view k i w
+'P306.Revision.Spine.consistent' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.project (k l : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) (h : k ≤ l) :
+  P306.Revision.cap k (P306.Revision.Spine.view l i w) = P306.Revision.Spine.view k i w
+'P306.Revision.Spine.project' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.record (w : P306.Revision.Spine.Ω) : P306.Stop
+'P306.Revision.Spine.record' does not depend on any axioms
+P306.Revision.Spine.compatibility (k : ℕ) (w : P306.Revision.Spine.Ω)
+  (h : P306.cost (P306.Revision.Spine.record w).path < k) :
+  ∃ t,
+    t.legal ∧
+      P306.Tree.rootIs (P306.Revision.Spine.record w).label t ∧
+        P306.Revision.cap k (P306.plug (P306.Revision.Spine.record w).path t) = P306.Revision.Spine.view k none w
+'P306.Revision.Spine.compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.pull (k : ℕ) (s : P306.Stop) (A : Set P306.Tree) : Set P306.Tree
+'P306.Revision.Spine.pull' does not depend on any axioms
+P306.Revision.Spine.event_rec (k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree) :
+  P306.Revision.Spine.view (k + 1) i ⁻¹' A =
+    P306.Revision.Spine.branch i fun s =>
+      P306.Revision.Spine.view k (some (↑s).label) ⁻¹' P306.Revision.Spine.pull k (↑s) A
+'P306.Revision.Spine.event_rec' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.view_meas (k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree) :
+  MeasurableSet (P306.Revision.Spine.view k i ⁻¹' A)
+'P306.Revision.Spine.view_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.record_law (P : P306.Stop → Prop) :
+  P306.Revision.Spine.μ.real {w | P (P306.Revision.Spine.record w)} = ∑' (s : P306.Stop), P306.Stop.restrict P s
+'P306.Revision.Spine.record_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.pool : P306.Revision.Spine.Sign → ℕ → Finset P306.Tree
+'P306.Revision.Spine.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.pool_card (i : P306.Revision.Spine.Sign) {n : ℕ} (hn : 0 < n) :
+  ↑(P306.Revision.Spine.pool i n).card = P306.Revision.Spine.scale i * P306.a n
+'P306.Revision.Spine.pool_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.pool_mem (i : P306.Revision.Spine.Sign) (n : ℕ) (u : P306.Tree) :
+  u ∈ P306.Revision.Spine.pool i n ↔ P306.Revision.Spine.good i u ∧ u.count = n
+'P306.Revision.Spine.pool_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.test (n k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree) : Finset P306.Tree
+'P306.Revision.Spine.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.freq (n k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree) : ℝ
+'P306.Revision.Spine.freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.freq_compl {n : ℕ} (hn : 0 < n) (k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree) :
+  P306.Revision.Spine.freq n k i A + P306.Revision.Spine.freq n k i Aᶜ = 1
+'P306.Revision.Spine.freq_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.remain (n k : ℕ) (s : P306.Stop) (A : Set P306.Tree) : Finset P306.Tree
+'P306.Revision.Spine.remain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.part (n k : ℕ) (s : P306.Stop) (A : Set P306.Tree) : Finset P306.Tree
+'P306.Revision.Spine.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.part_sub (n k : ℕ) (s : P306.Stop) (A : Set P306.Tree) :
+  P306.Revision.Spine.part n k s A ⊆ P306.Stop.fiber n s
+'P306.Revision.Spine.part_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.belongs (n k : ℕ) {i : P306.Revision.Spine.Sign} (s : P306.Revision.Spine.Block i)
+  (A : Set P306.Tree) (h : 2 * P306.cost (↑s).path < n) :
+  P306.Revision.Spine.part n k (↑s) A ⊆ P306.Revision.Spine.test n (k + 1) i A
+'P306.Revision.Spine.belongs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.partial_bound (n k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree)
+  (F : Finset (P306.Revision.Spine.Block i)) (hn : 0 < n) (hF : ∀ s ∈ F, 2 * P306.cost (↑s).path < n) :
+  ∑ s ∈ F,
+      P306.Revision.Spine.weight s *
+        P306.Revision.Spine.freq (n - P306.cost (↑s).path) k (some (↑s).label) (P306.Revision.Spine.pull k (↑s) A) ≤
+    P306.Revision.Spine.freq n (k + 1) i A
+'P306.Revision.Spine.partial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.fixed_depth (k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree) :
+  Filter.Tendsto (fun n => P306.Revision.Spine.freq n k i A) Filter.atTop
+    (nhds (P306.Revision.Spine.μ.real (P306.Revision.Spine.view k i ⁻¹' A)))
+'P306.Revision.Spine.fixed_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.local_law (k : ℕ) (A : Set P306.Tree) :
+  Filter.Tendsto (fun n => P306.Revision.capLaw n k A) Filter.atTop
+    (nhds (P306.Revision.Spine.μ.real (P306.Revision.Spine.view k none ⁻¹' A)))
+'P306.Revision.Spine.local_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.qualitative : Filter.Tendsto P306.totalVariation Filter.atTop (nhds 0)
+'P306.Revision.Spine.qualitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.Side (b : Bool) : Type
+'P306.Revision.Spine.Side' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.sideWeight {b : Bool} (u : P306.Revision.Spine.Side b) : ℝ
+'P306.Revision.Spine.sideWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.side_sums (b : Bool) : HasSum P306.Revision.Spine.sideWeight 1
+'P306.Revision.Spine.side_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.finite_GW (b : Bool) (u : P306.Revision.Spine.Side b) :
+  ∃ p d,
+    P306.Revision.decorate b p d = ↑u.snd ∧
+      P306.Revision.size p = u.fst ∧ P306.Revision.ordinary p = P306.Revision.Spine.sideWeight u
+'P306.Revision.Spine.finite_GW' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.uniform_plane (b : Bool) (p : P306.Revision.Plane) :
+  ↑{t ∈ P306.roots b (P306.Revision.size p) | P306.Revision.plane t = some p}.card /
+      ↑(P306.roots b (P306.Revision.size p)).card =
+    ↑(P306.Revision.planeWeight p) / P306.a (P306.Revision.size p)
+'P306.Revision.Spine.uniform_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.root_half (n : ℕ) (hn : 0 < n) (b : Bool) : ↑(P306.roots b n).card / ↑(P306.trees n).card = 1 / 2
+'P306.Revision.Spine.root_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.prefix_real (p : P306.State) :
+  P306.Revision.Spine.μ.real {w | p.acceptsStop (P306.Revision.Spine.record w)} = P306.State.value 1 p
+'P306.Revision.Spine.prefix_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.conditional_move (p : P306.State) (h : ¬P306.doneAt p.path) (m : P306.Move p.label) :
+  0 < P306.Revision.Spine.μ.real {w | p.acceptsStop (P306.Revision.Spine.record w)} ∧
+    P306.Revision.Spine.μ.real {w | (p.push h m).acceptsStop (P306.Revision.Spine.record w)} /
+        P306.Revision.Spine.μ.real {w | p.acceptsStop (P306.Revision.Spine.record w)} =
+      P306.Move.weight 1 m
+'P306.Revision.Spine.conditional_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.move_model {b : Bool} (m : P306.Move b) :
+  m.side = P306.Tree.nil ∧ P306.Move.weight 1 m = 1 * P306.Revision.offspring 1 / 1 / P306.Revision.omegaPlane 1 ∨
+    ∃ c p d,
+      P306.Revision.decorate c p d = m.side ∧
+        (m.dir = false → c = !b) ∧
+          P306.Move.weight 1 m =
+            2 * P306.Revision.offspring 2 / 2 / P306.Revision.omegaPlane 2 * P306.Revision.ordinary p
+'P306.Revision.Spine.move_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.conditioned (b : Bool) (P : P306.Stop → Prop) :
+  P306.Revision.Spine.μ.real {w | P ↑(P306.Revision.Spine.hd (some b) w)} = P306.Revision.oldEvent fun s => P ↑s
+'P306.Revision.Spine.conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.witness_tail (b : Bool) (k : ℕ) :
+  P306.Revision.Spine.μ.real {w | k < (↑(P306.Revision.Spine.hd (some b) w)).path.length} ≤ 2 * (1 - (3 - 2 * √2)) ^ k
+'P306.Revision.Spine.witness_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.seam_test (s : P306.Stop) (w : P306.Revision.Spine.Ω) :
+  P306.Revision.cap 2 (P306.Revision.Spine.tree 1 (some s.label) w) ≠
+    P306.Revision.cap 2 (P306.Tree.node s.label P306.Tree.nil P306.Tree.nil)
+'P306.Revision.Spine.seam_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.here (i : P306.Revision.Spine.Sign) (p : P306.State)
+  (hi : P306.Revision.Spine.fits i (P306.topLabel p.path p.label)) :
+  P306.Revision.Spine.μ.real {w | p.acceptsStop ↑(P306.Revision.Spine.hd i w)} =
+    (3 - 2 * √2) ^ P306.cost p.path / P306.Revision.Spine.scale i
+'P306.Revision.Spine.here' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.linked : P306.Revision.Spine.Sign → List P306.Stop → P306.State → Prop
+'P306.Revision.Spine.linked' does not depend on any axioms
+P306.Revision.Spine.cylinder : P306.Revision.Spine.Sign → List P306.Stop → P306.State → Set P306.Revision.Spine.Ω
+'P306.Revision.Spine.cylinder' does not depend on any axioms
+P306.Revision.Spine.expense (ss : List P306.Stop) (p : P306.State) : ℕ
+'P306.Revision.Spine.expense' depends on axioms: [propext]
+P306.Revision.Spine.cylinder_meas (i : P306.Revision.Spine.Sign) (ss : List P306.Stop) (p : P306.State) :
+  MeasurableSet (P306.Revision.Spine.cylinder i ss p)
+'P306.Revision.Spine.cylinder_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.cylinder_law (i : P306.Revision.Spine.Sign) (ss : List P306.Stop) (p : P306.State)
+  (h : P306.Revision.Spine.linked i ss p) :
+  P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss p) =
+    (3 - 2 * √2) ^ P306.Revision.Spine.expense ss p / P306.Revision.Spine.scale i
+'P306.Revision.Spine.cylinder_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.linked_next (i : P306.Revision.Spine.Sign) (ss : List P306.Stop) (p : P306.State)
+  (h : P306.Revision.Spine.linked i ss p) (hn : ¬P306.doneAt p.path) (m : P306.Move p.label) :
+  P306.Revision.Spine.linked i ss (p.push hn m)
+'P306.Revision.Spine.linked_next' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.after_history (i : P306.Revision.Spine.Sign) (ss : List P306.Stop) (p : P306.State)
+  (h : P306.Revision.Spine.linked i ss p) (hn : ¬P306.doneAt p.path) (m : P306.Move p.label) :
+  P306.Revision.Spine.cylinder i ss (p.push hn m) ⊆ P306.Revision.Spine.cylinder i ss p ∧
+    0 < P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss p) ∧
+      P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss (p.push hn m)) /
+          P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss p) =
+        P306.Move.weight 1 m
+'P306.Revision.Spine.after_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.fair (b : Bool) :
+  P306.Revision.Spine.μ.real
+      {w | P306.topLabel (P306.Revision.Spine.record w).path (P306.Revision.Spine.record w).label = b} =
+    1 / 2
+'P306.Revision.Spine.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.records_meas : Measurable P306.Revision.Spine.record
+'P306.Revision.Spine.records_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.seen_law (E : Set P306.Result) :
+  P306.Revision.Spine.μ.real {w | (P306.Revision.Spine.record w).seen ∈ E} = P306.Stop.law E
+'P306.Revision.Spine.seen_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.visible_full (w : P306.Revision.Spine.Ω) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (u : P306.Tree),
+      u.legal → P306.Revision.cap k u = P306.Revision.Spine.view k none w → u.X = (P306.Revision.Spine.record w).seen
+'P306.Revision.Spine.visible_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.frames : ℕ → P306.Revision.Spine.Sign → P306.Revision.Spine.Ω → List P306.Frame
+'P306.Revision.Spine.frames' does not depend on any axioms
+P306.Revision.Spine.frames_length (n : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) :
+  n ≤ (P306.Revision.Spine.frames n i w).length
+'P306.Revision.Spine.frames_length' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.frames_extend (k m : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) :
+  ∃ fs, P306.Revision.Spine.frames (k + m) i w = P306.Revision.Spine.frames k i w ++ fs
+'P306.Revision.Spine.frames_extend' depends on axioms: [propext]
+P306.Revision.Spine.tree_frames (n : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) :
+  ∃ t, P306.Revision.Spine.tree n i w = P306.plug (P306.Revision.Spine.frames n i w) t
+'P306.Revision.Spine.tree_frames' depends on axioms: [propext]
+P306.Revision.Spine.sub : List Bool → P306.Tree → P306.Tree
+'P306.Revision.Spine.sub' does not depend on any axioms
+P306.Revision.Spine.sub_le (a : List Bool) (t : P306.Tree) : (P306.Revision.Spine.sub a t).count ≤ t.count
+'P306.Revision.Spine.sub_le' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.cap_le (n : ℕ) (t : P306.Tree) : (P306.Revision.cap n t).count ≤ t.count
+'P306.Revision.Spine.cap_le' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.cap_lower (n : ℕ) (fs : List P306.Frame) (t : P306.Tree) (h : n ≤ fs.length) :
+  n ≤ (P306.Revision.cap n (P306.plug fs t)).count
+'P306.Revision.Spine.cap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.follow (fs : List P306.Frame) (t : P306.Tree) (m : ℕ) :
+  P306.Revision.Spine.sub (List.map P306.Frame.dir fs) (P306.Revision.cap (fs.length + m) (P306.plug fs t)) =
+    P306.Revision.cap m t
+'P306.Revision.Spine.follow' depends on axioms: [propext]
+P306.Revision.Spine.off_path (fs : List P306.Frame) (a : List Bool) (t : P306.Tree) (m : ℕ) (h : a.length = fs.length)
+  (he : a ≠ List.map P306.Frame.dir fs) :
+  (P306.Revision.Spine.sub a (P306.Revision.cap (fs.length + m) (P306.plug fs t))).count ≤ P306.cost fs
+'P306.Revision.Spine.off_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.infiniteBelow (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) (a : List Bool) : Prop
+'P306.Revision.Spine.infiniteBelow' depends on axioms: [propext, Quot.sound]
+P306.Revision.Spine.unique_ray (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω) (d : ℕ) :
+  ∃! a, a.length = d ∧ P306.Revision.Spine.infiniteBelow i w a
+'P306.Revision.Spine.unique_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.catR : P306.Tree → P306.Tree → P306.Tree
+'P306.Revision.Finite.catR' does not depend on any axioms
+P306.Revision.Finite.mirror : P306.Tree → P306.Tree
+'P306.Revision.Finite.mirror' does not depend on any axioms
+P306.Revision.Finite.catR_nil (t : P306.Tree) : P306.Revision.Finite.catR t P306.Tree.nil = t
+'P306.Revision.Finite.catR_nil' depends on axioms: [propext]
+P306.Revision.Finite.catR_assoc (t u v : P306.Tree) :
+  P306.Revision.Finite.catR (P306.Revision.Finite.catR t u) v =
+    P306.Revision.Finite.catR t (P306.Revision.Finite.catR u v)
+'P306.Revision.Finite.catR_assoc' depends on axioms: [propext]
+P306.Revision.Finite.mirror_cat (t u : P306.Tree) :
+  P306.Revision.Finite.mirror (P306.Revision.Finite.catR t u) =
+    P306.Revision.Finite.catR (P306.Revision.Finite.mirror u) (P306.Revision.Finite.mirror t)
+'P306.Revision.Finite.mirror_cat' depends on axioms: [propext]
+P306.Revision.Finite.mirror_sq (t : P306.Tree) : P306.Revision.Finite.mirror (P306.Revision.Finite.mirror t) = t
+'P306.Revision.Finite.mirror_sq' depends on axioms: [propext]
+P306.Revision.Finite.mirror_tail (t u : P306.Tree) (ht : t.legal) (hu : u.legal)
+  (h : ∀ (b : Bool), P306.Tree.rootIs b u → P306.Tree.accepts b t) :
+  (P306.Revision.Finite.catR (P306.Revision.Finite.mirror t) u).legal
+'P306.Revision.Finite.mirror_tail' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.mirror_legal (t : P306.Tree) (h : t.legal) : (P306.Revision.Finite.mirror t).legal
+'P306.Revision.Finite.mirror_legal' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.catR_counts (t u : P306.Tree) :
+  (P306.Revision.Finite.catR t u).count = t.count + u.count ∧
+    P306.Revision.omi (P306.Revision.Finite.catR t u) = P306.Revision.omi t + P306.Revision.omi u
+'P306.Revision.Finite.catR_counts' depends on axioms: [propext]
+P306.Revision.Finite.mirror_counts (t : P306.Tree) :
+  (P306.Revision.Finite.mirror t).count = t.count ∧
+    P306.Revision.omi (P306.Revision.Finite.mirror t) = P306.Revision.omi t
+'P306.Revision.Finite.mirror_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.catR_words (t u : P306.Tree) :
+  P306.Tree.pre false (P306.Revision.Finite.catR t u) = P306.Tree.pre false t ++ P306.Tree.pre false u ∧
+    P306.Tree.ino false (P306.Revision.Finite.catR t u) = P306.Tree.ino false t ++ P306.Tree.ino false u
+'P306.Revision.Finite.catR_words' depends on axioms: [propext]
+P306.Revision.Finite.mirror_words (t : P306.Tree) :
+  P306.Tree.pre false (P306.Revision.Finite.mirror t) = P306.Tree.ino true t ∧
+    P306.Tree.ino false (P306.Revision.Finite.mirror t) = P306.Tree.post true t
+'P306.Revision.Finite.mirror_words' depends on axioms: [propext]
+P306.Revision.Finite.mirror_values (t : P306.Tree) :
+  (P306.Revision.Finite.mirror t).X 0 = t.X 3 ∧
+    (P306.Revision.Finite.mirror t).X 2 = t.X 5 ∧
+      (P306.Revision.Finite.mirror t).X 3 = t.X 0 ∧ (P306.Revision.Finite.mirror t).X 5 = t.X 2
+'P306.Revision.Finite.mirror_values' depends on axioms: [propext]
+P306.Revision.Finite.leaf (b : Bool) : P306.Tree
+'P306.Revision.Finite.leaf' does not depend on any axioms
+P306.Revision.Finite.edit (g : Bool → P306.Tree) : P306.Tree → P306.Tree
+'P306.Revision.Finite.edit' does not depend on any axioms
+P306.Revision.Finite.L (b c : Bool) : P306.Tree
+'P306.Revision.Finite.L' does not depend on any axioms
+P306.Revision.Finite.R (b : Bool) (l : P306.Tree) (c : Bool) : P306.Tree
+'P306.Revision.Finite.R' does not depend on any axioms
+P306.Revision.Finite.add (b : Bool) (l r : P306.Tree) : P306.Tree
+'P306.Revision.Finite.add' does not depend on any axioms
+P306.Revision.Finite.rev : P306.Tree → P306.Tree
+'P306.Revision.Finite.rev' does not depend on any axioms
+P306.Revision.Finite.edit_root (g : Bool → P306.Tree) (hg : ∀ (b : Bool), P306.Tree.rootIs b (g b)) (t : P306.Tree)
+  (b : Bool) : P306.Tree.rootIs b (P306.Revision.Finite.edit g t) ↔ P306.Tree.rootIs b t
+'P306.Revision.Finite.edit_root' depends on axioms: [propext]
+P306.Revision.Finite.edit_ne (g : Bool → P306.Tree) (hg : ∀ (b : Bool), P306.Tree.rootIs b (g b)) {t : P306.Tree}
+  (ht : t ≠ P306.Tree.nil) : P306.Revision.Finite.edit g t ≠ P306.Tree.nil
+'P306.Revision.Finite.edit_ne' depends on axioms: [propext]
+P306.Revision.Finite.add_ne (b : Bool) (l r : P306.Tree) : P306.Revision.Finite.add b l r ≠ P306.Tree.nil
+'P306.Revision.Finite.add_ne' depends on axioms: [propext]
+P306.Revision.Finite.rev_nil (t : P306.Tree) : P306.Revision.Finite.rev t = P306.Tree.nil ↔ t = P306.Tree.nil
+'P306.Revision.Finite.rev_nil' depends on axioms: [propext]
+P306.Revision.Finite.edit_inverse (t : P306.Tree) (ht : t ≠ P306.Tree.nil) (b : Bool) :
+  P306.Revision.Finite.rev (P306.Revision.Finite.edit (P306.Revision.Finite.L b) t) =
+      P306.Tree.node b (P306.Revision.Finite.rev t) P306.Tree.nil ∧
+    ∀ (x : P306.Tree),
+      P306.Revision.Finite.rev (P306.Revision.Finite.edit (P306.Revision.Finite.R b x) t) =
+        P306.Tree.node b (P306.Revision.Finite.rev x) (P306.Revision.Finite.rev t)
+'P306.Revision.Finite.edit_inverse' depends on axioms: [propext]
+P306.Revision.Finite.rev_sq (t : P306.Tree) : P306.Revision.Finite.rev (P306.Revision.Finite.rev t) = t
+'P306.Revision.Finite.rev_sq' depends on axioms: [propext]
+P306.Revision.Finite.lastOK (b : Bool) : P306.Tree → Prop
+'P306.Revision.Finite.lastOK' does not depend on any axioms
+P306.Revision.Finite.edit_end (g : Bool → P306.Tree) (b : Bool)
+  (h : ∀ (c d : Bool), P306.Revision.Finite.lastOK d (g c) ↔ b ≠ d) (t : P306.Tree) (ht : t ≠ P306.Tree.nil)
+  (hg : ∀ (c : Bool), P306.Tree.rootIs c (g c)) (d : Bool) :
+  P306.Revision.Finite.lastOK d (P306.Revision.Finite.edit g t) ↔ b ≠ d
+'P306.Revision.Finite.edit_end' depends on axioms: [propext]
+P306.Revision.Finite.last_rev (t : P306.Tree) (b : Bool) :
+  P306.Revision.Finite.lastOK b (P306.Revision.Finite.rev t) ↔ P306.Tree.accepts b t
+'P306.Revision.Finite.last_rev' depends on axioms: [propext]
+P306.Revision.Finite.edit_legal (g : Bool → P306.Tree) (b : Bool) (hg : ∀ (c : Bool), P306.Tree.rootIs c (g c))
+  (h : ∀ (c : Bool), c ≠ b → (g c).legal) (t : P306.Tree) (hl : t.legal) (he : P306.Revision.Finite.lastOK b t) :
+  (P306.Revision.Finite.edit g t).legal
+'P306.Revision.Finite.edit_legal' depends on axioms: [propext]
+P306.Revision.Finite.rev_legal (t : P306.Tree) (ht : t.legal) : (P306.Revision.Finite.rev t).legal
+'P306.Revision.Finite.rev_legal' depends on axioms: [propext]
+P306.Revision.Finite.edit_word (g : Bool → P306.Tree) (w : List Bool)
+  (h : ∀ (c : Bool), P306.Tree.pre false (g c) = c :: w) (t : P306.Tree) (ht : t ≠ P306.Tree.nil) :
+  P306.Tree.pre false (P306.Revision.Finite.edit g t) = P306.Tree.pre false t ++ w
+'P306.Revision.Finite.edit_word' depends on axioms: [propext]
+P306.Revision.Finite.rev_word (t : P306.Tree) : P306.Tree.pre false (P306.Revision.Finite.rev t) = P306.Tree.post true t
+'P306.Revision.Finite.rev_word' depends on axioms: [propext]
+P306.Revision.Finite.rev_word' (t : P306.Tree) :
+  P306.Tree.post true (P306.Revision.Finite.rev t) = P306.Tree.pre false t
+'P306.Revision.Finite.rev_word'' depends on axioms: [propext]
+P306.Revision.Finite.pre_counts (t : P306.Tree) :
+  (P306.Tree.pre false t).length = t.count ∧ List.count false (P306.Tree.pre false t) = P306.Revision.omi t
+'P306.Revision.Finite.pre_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.post_counts (t : P306.Tree) :
+  (P306.Tree.post true t).length = t.count ∧ List.count false (P306.Tree.post true t) = P306.Revision.omi t
+'P306.Revision.Finite.post_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.rev_counts (t : P306.Tree) :
+  (P306.Revision.Finite.rev t).count = t.count ∧ P306.Revision.omi (P306.Revision.Finite.rev t) = P306.Revision.omi t
+'P306.Revision.Finite.rev_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.catL : P306.Tree → P306.Tree → P306.Tree
+'P306.Revision.Finite.catL' does not depend on any axioms
+P306.Revision.Finite.forced (b : Bool) : P306.Tree → Bool
+'P306.Revision.Finite.forced' does not depend on any axioms
+P306.Revision.Finite.turn : P306.Tree → P306.Tree
+'P306.Revision.Finite.turn' does not depend on any axioms
+P306.Revision.Finite.catL_nil (t : P306.Tree) : P306.Revision.Finite.catL t P306.Tree.nil = t
+'P306.Revision.Finite.catL_nil' depends on axioms: [propext]
+P306.Revision.Finite.catL_assoc (t u v : P306.Tree) :
+  P306.Revision.Finite.catL (P306.Revision.Finite.catL t u) v =
+    P306.Revision.Finite.catL t (P306.Revision.Finite.catL u v)
+'P306.Revision.Finite.catL_assoc' depends on axioms: [propext]
+P306.Revision.Finite.turn_cat (t u : P306.Tree) :
+  P306.Revision.Finite.turn (P306.Revision.Finite.catL t u) =
+    P306.Revision.Finite.catL (P306.Revision.Finite.turn u) (P306.Revision.Finite.turn t)
+'P306.Revision.Finite.turn_cat' depends on axioms: [propext]
+P306.Revision.Finite.turn_nil (t : P306.Tree) : P306.Revision.Finite.turn t = P306.Tree.nil ↔ t = P306.Tree.nil
+'P306.Revision.Finite.turn_nil' depends on axioms: [propext]
+P306.Revision.Finite.turn_sq (t : P306.Tree) (ht : t.legal) :
+  P306.Revision.Finite.turn (P306.Revision.Finite.turn t) = t
+'P306.Revision.Finite.turn_sq' depends on axioms: [propext]
+P306.Revision.Finite.catL_legal (t u : P306.Tree) (h : t.legal) (g : u.legal) : (P306.Revision.Finite.catL t u).legal
+'P306.Revision.Finite.catL_legal' depends on axioms: [propext]
+P306.Revision.Finite.turn_legal (t : P306.Tree) (ht : t.legal) : (P306.Revision.Finite.turn t).legal
+'P306.Revision.Finite.turn_legal' depends on axioms: [propext]
+P306.Revision.Finite.catL_count (t u : P306.Tree) : (P306.Revision.Finite.catL t u).count = t.count + u.count
+'P306.Revision.Finite.catL_count' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.turn_count (t : P306.Tree) : (P306.Revision.Finite.turn t).count = t.count
+'P306.Revision.Finite.turn_count' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.catL_post (t u : P306.Tree) :
+  P306.Tree.post false (P306.Revision.Finite.catL t u) = P306.Tree.post false u ++ P306.Tree.post false t
+'P306.Revision.Finite.catL_post' depends on axioms: [propext]
+P306.Revision.Finite.catL_one (t : P306.Tree) (b : Bool) :
+  P306.Revision.Finite.catL t (P306.Tree.node b P306.Tree.nil P306.Tree.nil) = P306.Tree.node b t P306.Tree.nil →
+    P306.Revision.Finite.catL (P306.Tree.node b t P306.Tree.nil) (P306.Tree.node b P306.Tree.nil P306.Tree.nil) =
+      P306.Tree.node b (P306.Tree.node b t P306.Tree.nil) P306.Tree.nil
+'P306.Revision.Finite.catL_one' does not depend on any axioms
+P306.Revision.Finite.turn_plain (t : P306.Tree) (ht : t.legal) (hn : ¬P306.neg t) :
+  P306.Revision.Finite.turn t = t ∧
+    P306.Revision.Finite.catL t P306.Revision.plusLeaf = P306.Tree.node true t P306.Tree.nil
+'P306.Revision.Finite.turn_plain' depends on axioms: [propext]
+P306.Revision.Finite.prefix_run {x y : List Bool} (h : P306.Tree.run x = P306.Tree.run y) (z : List Bool) :
+  P306.Tree.run (z ++ x) = P306.Tree.run (z ++ y)
+'P306.Revision.Finite.prefix_run' depends on axioms: [propext]
+P306.Revision.Finite.turn_run (t : P306.Tree) (ht : t.legal) (z : List Bool) :
+  P306.Tree.run (P306.Tree.post false (P306.Revision.Finite.turn t) ++ z) = P306.Tree.run (P306.Tree.ino true t ++ z)
+'P306.Revision.Finite.turn_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.turn_values (t : P306.Tree) (ht : t.legal) :
+  (P306.Revision.Finite.turn t).X 4 = t.X 3 ∧ (P306.Revision.Finite.turn t).X 3 = t.X 4
+'P306.Revision.Finite.turn_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.front : P306.Tree → List P306.Tree
+'P306.Revision.Finite.front' depends on axioms: [propext]
+P306.Revision.Finite.base : P306.Tree → P306.Tree
+'P306.Revision.Finite.base' depends on axioms: [propext]
+P306.Revision.Finite.pack : List P306.Tree → P306.Tree → P306.Tree
+'P306.Revision.Finite.pack' does not depend on any axioms
+P306.Revision.Finite.slots (x : List P306.Tree) : Prop
+'P306.Revision.Finite.slots' does not depend on any axioms
+P306.Revision.Finite.slotSize (x : List P306.Tree) : ℕ
+'P306.Revision.Finite.slotSize' depends on axioms: [propext]
+P306.Revision.Finite.slotNeg (x : List P306.Tree) : ℕ
+'P306.Revision.Finite.slotNeg' depends on axioms: [propext]
+P306.Revision.Finite.pack_counts (x : List P306.Tree) (u : P306.Tree) :
+  (P306.Revision.Finite.pack x u).count = P306.Revision.Finite.slotSize x + u.count ∧
+    P306.Revision.omi (P306.Revision.Finite.pack x u) = P306.Revision.Finite.slotNeg x + P306.Revision.omi u
+'P306.Revision.Finite.pack_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.pack_legal (x : List P306.Tree) (u : P306.Tree) :
+  (P306.Revision.Finite.pack x u).legal ↔ P306.Revision.Finite.slots x ∧ u.legal
+'P306.Revision.Finite.pack_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.packed (t : P306.Tree) :
+  P306.Revision.Finite.pack (P306.Revision.Finite.front t) (P306.Revision.Finite.base t) = t ∧
+    P306.Tree.accepts true (P306.Revision.Finite.base t)
+'P306.Revision.Finite.packed' depends on axioms: [propext]
+P306.Revision.Finite.unpack (x : List P306.Tree) (u : P306.Tree) (h : P306.Tree.accepts true u) :
+  P306.Revision.Finite.front (P306.Revision.Finite.pack x u) = x ∧
+    P306.Revision.Finite.base (P306.Revision.Finite.pack x u) = u
+'P306.Revision.Finite.unpack' depends on axioms: [propext]
+P306.Revision.Finite.pack_top (x : List P306.Tree) (u : P306.Tree) (hu : P306.Tree.accepts true u)
+  (hx : P306.Revision.Finite.slots x) : (P306.Revision.Finite.pack x u).p = x.length
+'P306.Revision.Finite.pack_top' depends on axioms: [propext]
+P306.Revision.Finite.io (t : P306.Tree) : ℕ
+'P306.Revision.Finite.io' does not depend on any axioms
+P306.Revision.Finite.pack_io (x : List P306.Tree) (l r : P306.Tree) :
+  P306.Revision.Finite.io (P306.Revision.Finite.pack x (P306.Tree.node false l r)) = P306.Revision.Finite.io l
+'P306.Revision.Finite.pack_io' depends on axioms: [propext]
+P306.Revision.Finite.up : P306.Tree → P306.Tree
+'P306.Revision.Finite.up' does not depend on any axioms
+P306.Revision.Finite.down : P306.Tree → P306.Tree
+'P306.Revision.Finite.down' does not depend on any axioms
+P306.Revision.Finite.up_ne (t : P306.Tree) : P306.Revision.Finite.up t ≠ P306.Tree.nil
+'P306.Revision.Finite.up_ne' depends on axioms: [propext]
+P306.Revision.Finite.base_up (t : P306.Tree) : P306.Revision.Finite.base (P306.Revision.Finite.up t) = P306.Tree.nil
+'P306.Revision.Finite.base_up' depends on axioms: [propext]
+P306.Revision.Finite.down_up (t : P306.Tree) : P306.Revision.Finite.down (P306.Revision.Finite.up t) = t
+'P306.Revision.Finite.down_up' depends on axioms: [propext]
+P306.Revision.Finite.up_shape (t : P306.Tree) (h : t.legal) :
+  (P306.Revision.Finite.up t).legal ∧
+    (P306.Revision.Finite.up t).count = t.count + 1 ∧
+      P306.Revision.omi (P306.Revision.Finite.up t) = P306.Revision.omi t ∧
+        (P306.Revision.Finite.up t).p = t.p + 1 ∧
+          P306.Revision.Finite.io (P306.Revision.Finite.up t) = P306.Revision.Finite.io t + 1
+'P306.Revision.Finite.up_shape' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.up_down (t : P306.Tree) (h : t.legal) (hn : t ≠ P306.Tree.nil)
+  (hb : P306.Revision.Finite.base t = P306.Tree.nil) :
+  P306.Revision.Finite.up (P306.Revision.Finite.down t) = t ∧ (P306.Revision.Finite.down t).legal
+'P306.Revision.Finite.up_down' depends on axioms: [propext]
+P306.Revision.Finite.enc (t : P306.Tree) : P306.Tree
+'P306.Revision.Finite.enc' does not depend on any axioms
+P306.Revision.Finite.dec (t : P306.Tree) : P306.Tree
+'P306.Revision.Finite.dec' does not depend on any axioms
+P306.Revision.Finite.enc_dec (t : P306.Tree) : P306.Revision.Finite.enc (P306.Revision.Finite.dec t) = t
+'P306.Revision.Finite.enc_dec' depends on axioms: [propext]
+P306.Revision.Finite.dec_enc (t : P306.Tree) : P306.Revision.Finite.dec (P306.Revision.Finite.enc t) = t
+'P306.Revision.Finite.dec_enc' depends on axioms: [propext]
+P306.Revision.Finite.enc_ok (t : P306.Tree) (h : t.legal) : (P306.Revision.Finite.enc t).legal
+'P306.Revision.Finite.enc_ok' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.dec_ok (t : P306.Tree) (h : t.legal) : (P306.Revision.Finite.dec t).legal
+'P306.Revision.Finite.dec_ok' depends on axioms: [propext, Quot.sound]
+P306.Revision.Finite.dec_spec (t : P306.Tree) :
+  (P306.Revision.Finite.dec t).count = t.count ∧
+    P306.Revision.omi (P306.Revision.Finite.dec t) = P306.Revision.omi t ∧
+      P306.Revision.Finite.io (P306.Revision.Finite.dec t) = t.p
+'P306.Revision.Finite.dec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.combine (x y : List P306.Tree) (q r : P306.Tree) : P306.Tree
+'P306.Revision.Finite.combine' does not depend on any axioms
+P306.Revision.Finite.flipCore (x : List P306.Tree) (l r : P306.Tree) : P306.Tree
+'P306.Revision.Finite.flipCore' depends on axioms: [propext]
+P306.Revision.Finite.swapAt : ℕ → P306.Tree → P306.Tree
+'P306.Revision.Finite.swapAt' depends on axioms: [propext]
+P306.Revision.Finite.swap_combine (n : ℕ) (x y : List P306.Tree) (q r : P306.Tree) (hq : P306.Tree.accepts true q) :
+  P306.Revision.Finite.swapAt (n + 1) (P306.Revision.Finite.combine x y q r) = P306.Revision.Finite.combine y x q r
+'P306.Revision.Finite.swap_combine' depends on axioms: [propext]
+P306.Revision.Finite.combine_ok (x y : List P306.Tree) (q r : P306.Tree) :
+  (P306.Revision.Finite.combine x y q r).legal ↔
+    P306.Revision.Finite.slots x ∧ P306.Revision.Finite.slots y ∧ q.legal ∧ r.legal ∧ P306.Tree.accepts false r
+'P306.Revision.Finite.combine_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.combine_stats (x y : List P306.Tree) (q r : P306.Tree) (hq : P306.Tree.accepts true q)
+  (h : (P306.Revision.Finite.combine x y q r).legal) :
+  (P306.Revision.Finite.combine x y q r).p = x.length ∧
+    P306.Revision.Finite.io (P306.Revision.Finite.combine x y q r) = y.length
+'P306.Revision.Finite.combine_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.combine_counts (x y : List P306.Tree) (q r : P306.Tree) :
+  (P306.Revision.Finite.combine y x q r).count = (P306.Revision.Finite.combine x y q r).count ∧
+    P306.Revision.omi (P306.Revision.Finite.combine y x q r) = P306.Revision.omi (P306.Revision.Finite.combine x y q r)
+'P306.Revision.Finite.combine_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.swap_up (n : ℕ) (t : P306.Tree) :
+  P306.Revision.Finite.swapAt (n + 1) (P306.Revision.Finite.up t) =
+    P306.Revision.Finite.up (P306.Revision.Finite.swapAt n t)
+'P306.Revision.Finite.swap_up' depends on axioms: [propext]
+P306.Revision.Finite.swap_spec (n : ℕ) (t : P306.Tree) (h : t.legal) (hc : t.count ≤ n) :
+  (P306.Revision.Finite.swapAt n t).legal ∧
+    (P306.Revision.Finite.swapAt n t).count = t.count ∧
+      P306.Revision.omi (P306.Revision.Finite.swapAt n t) = P306.Revision.omi t ∧
+        (P306.Revision.Finite.swapAt n t).p = P306.Revision.Finite.io t ∧
+          P306.Revision.Finite.io (P306.Revision.Finite.swapAt n t) = t.p ∧
+            P306.Revision.Finite.swapAt n (P306.Revision.Finite.swapAt n t) = t
+'P306.Revision.Finite.swap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Equi {α : Type} (f g : P306.Tree → α) : Prop
+'P306.Revision.Finite.Equi' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Equi.map {α β : Type} {f g : P306.Tree → α} (h : P306.Revision.Finite.Equi f g) (a : α → β) :
+  P306.Revision.Finite.Equi (fun t => a (f t)) fun t => a (g t)
+'P306.Revision.Finite.Equi.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Mark {α : Type} (f g : P306.Result → α) : Prop
+'P306.Revision.Finite.Mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Plain {α : Type} (f g : P306.Result → α) : Prop
+'P306.Revision.Finite.Plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Mark.drop {α : Type} {f g : P306.Result → α} (h : P306.Revision.Finite.Mark f g) :
+  P306.Revision.Finite.Plain f g
+'P306.Revision.Finite.Mark.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Plain.events {α : Type} {f g : P306.Result → α} (h : P306.Revision.Finite.Plain f g) (D : Set α) :
+  (∀ (n : ℕ), P306.finiteLaw n (f ⁻¹' D) = P306.finiteLaw n (g ⁻¹' D)) ∧
+    P306.Stop.law (f ⁻¹' D) = P306.Stop.law (g ⁻¹' D)
+'P306.Revision.Finite.Plain.events' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.OnSize (n : ℕ) (u : P306.Tree → P306.Tree) : Prop
+'P306.Revision.Finite.OnSize' does not depend on any axioms
+P306.Revision.Finite.by_involution {α : Type} (f g : P306.Tree → α) (u : ℕ → P306.Tree → P306.Tree)
+  (hu : ∀ (n : ℕ), P306.Revision.Finite.OnSize n (u n))
+  (hx : ∀ (n : ℕ) (t : P306.Tree), t.legal → t.count = n → f (u n t) = g t) : P306.Revision.Finite.Equi f g
+'P306.Revision.Finite.by_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.pair (a b : Fin 8) (x : P306.Result) : ℕ × ℕ
+'P306.Revision.Finite.pair' does not depend on any axioms
+P306.Revision.Finite.quad (x : P306.Result) : ℕ × ℕ × ℕ × ℕ
+'P306.Revision.Finite.quad' depends on axioms: [propext]
+P306.Revision.Finite.quad' (x : P306.Result) : ℕ × ℕ × ℕ × ℕ
+'P306.Revision.Finite.quad'' depends on axioms: [propext]
+P306.Revision.Finite.li : P306.Revision.Finite.Mark (P306.Revision.Finite.pair 0 5) (P306.Revision.Finite.pair 5 0)
+'P306.Revision.Finite.li' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.dong_one : P306.Revision.Finite.Mark P306.Revision.Finite.quad P306.Revision.Finite.quad'
+'P306.Revision.Finite.dong_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.dong_two :
+  P306.Revision.Finite.Plain (P306.Revision.Finite.pair 3 4) (P306.Revision.Finite.pair 4 3)
+'P306.Revision.Finite.dong_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.conjugate (n : ℕ) (t : P306.Tree) : P306.Tree
+'P306.Revision.Finite.conjugate' depends on axioms: [propext]
+P306.Revision.Finite.conjugate_spec (n : ℕ) (t : P306.Tree) (h : t.legal) (hc : t.count = n) :
+  (P306.Revision.Finite.conjugate n t).legal ∧
+    (P306.Revision.Finite.conjugate n t).count = n ∧
+      P306.Revision.Finite.conjugate n (P306.Revision.Finite.conjugate n t) = t ∧
+        P306.Revision.omi (P306.Revision.Finite.conjugate n t) = P306.Revision.omi t ∧
+          (P306.Revision.Finite.conjugate n t).X 3 = t.X 5 ∧ (P306.Revision.Finite.conjugate n t).X 5 = t.X 3
+'P306.Revision.Finite.conjugate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.liu_a : P306.Revision.Finite.Mark (P306.Revision.Finite.pair 3 5) (P306.Revision.Finite.pair 5 3)
+'P306.Revision.Finite.liu_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.liu_b : P306.Revision.Finite.Mark (P306.Revision.Finite.pair 2 5) (P306.Revision.Finite.pair 5 2)
+'P306.Revision.Finite.liu_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.liu_c : P306.Revision.Finite.Plain (P306.Revision.Finite.pair 3 4) (P306.Revision.Finite.pair 4 3)
+'P306.Revision.Finite.liu_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.one (i : Fin 8) (x : P306.Result) : ℕ
+'P306.Revision.Finite.one' does not depend on any axioms
+P306.Revision.Finite.five :
+  P306.Revision.Finite.Plain (P306.Revision.Finite.one 0) (P306.Revision.Finite.one 5) ∧
+    P306.Revision.Finite.Plain (P306.Revision.Finite.one 2) (P306.Revision.Finite.one 5) ∧
+      P306.Revision.Finite.Plain (P306.Revision.Finite.one 3) (P306.Revision.Finite.one 5) ∧
+        P306.Revision.Finite.Plain (P306.Revision.Finite.one 3) (P306.Revision.Finite.one 4)
+'P306.Revision.Finite.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.fu_pointwise (t : P306.Tree) (h : t.legal) : t.X 1 = t.X 7
+'P306.Revision.Finite.fu_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.fu : P306.Revision.Finite.Plain (P306.Revision.Finite.one 1) (P306.Revision.Finite.one 7)
+'P306.Revision.Finite.fu' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.no_mark :
+  ¬P306.Revision.Finite.Mark (P306.Revision.Finite.pair 3 4) (P306.Revision.Finite.pair 4 3)
+'P306.Revision.Finite.no_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.Both {α : Type} (f g : P306.Result → α) : Prop
+'P306.Revision.Finite.Both' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Finite.all_events :
+  P306.Revision.Finite.Both P306.Revision.Finite.quad P306.Revision.Finite.quad' ∧
+    P306.Revision.Finite.Both (P306.Revision.Finite.pair 0 5) (P306.Revision.Finite.pair 5 0) ∧
+      P306.Revision.Finite.Both (P306.Revision.Finite.pair 3 5) (P306.Revision.Finite.pair 5 3) ∧
+        P306.Revision.Finite.Both (P306.Revision.Finite.pair 2 5) (P306.Revision.Finite.pair 5 2) ∧
+          P306.Revision.Finite.Both (P306.Revision.Finite.pair 3 4) (P306.Revision.Finite.pair 4 3) ∧
+            P306.Revision.Finite.Both (P306.Revision.Finite.one 1) (P306.Revision.Finite.one 7) ∧
+              P306.Revision.Finite.Both (P306.Revision.Finite.one 0) (P306.Revision.Finite.one 5) ∧
+                P306.Revision.Finite.Both (P306.Revision.Finite.one 2) (P306.Revision.Finite.one 5) ∧
+                  P306.Revision.Finite.Both (P306.Revision.Finite.one 3) (P306.Revision.Finite.one 5) ∧
+                    P306.Revision.Finite.Both (P306.Revision.Finite.one 3) (P306.Revision.Finite.one 4)
+'P306.Revision.Finite.all_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.decorationProduct : P306.Revision.Plane → ℝ
+'P306.Revision.Spine.decorationProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.product_unit (p : P306.Revision.Plane) :
+  P306.Revision.Spine.decorationProduct p * ↑(P306.Revision.planeWeight p) = 1
+'P306.Revision.Spine.product_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.decoration_trial (b : Bool) (p : P306.Revision.Plane) (d : P306.Revision.choices p) :
+  have A := {t ∈ P306.roots b (P306.Revision.size p) | P306.Revision.plane t = some p};
+  have t := P306.Revision.decorate b p d;
+  0 < A.card ∧ t ∈ A ∧ ↑{x ∈ A | x = t}.card / ↑A.card = P306.Revision.Spine.decorationProduct p
+'P306.Revision.Spine.decoration_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.all_sizes (b : Bool) (n : ℕ) (h : 0 < n) : ∃ t, t.legal ∧ P306.Tree.rootIs b t ∧ t.count = n
+'P306.Revision.Spine.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.forget (k : ℕ) (b : Bool) (D : Set (Option P306.Revision.Plane)) :
+  Filter.Tendsto
+    (fun n => ↑{t ∈ P306.roots b n | P306.Revision.plane (P306.Revision.cap k t) ∈ D}.card / ↑(P306.roots b n).card)
+    Filter.atTop
+    (nhds (P306.Revision.Spine.μ.real {w | P306.Revision.plane (P306.Revision.Spine.view k (some b) w) ∈ D}))
+'P306.Revision.Spine.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.mixed_tail (k : ℕ) :
+  P306.Revision.Spine.μ.real {w | k < (P306.Revision.Spine.record w).path.length} ≤ 2 * (1 - (3 - 2 * √2)) ^ k
+'P306.Revision.Spine.mixed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.event_limit (E : Set P306.Result) :
+  Filter.Tendsto (fun n => P306.finiteLaw n E) Filter.atTop
+    (nhds (P306.Revision.Spine.μ.real {w | (P306.Revision.Spine.record w).seen ∈ E}))
+'P306.Revision.Spine.event_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.local_package :
+  MeasureTheory.IsProbabilityMeasure P306.Revision.Spine.μ ∧
+    Measurable P306.Revision.Spine.record ∧
+      (∀ (k : ℕ) (i : P306.Revision.Spine.Sign) (A : Set P306.Tree),
+          MeasurableSet (P306.Revision.Spine.view k i ⁻¹' A)) ∧
+        (∀ (k l : ℕ) (i : P306.Revision.Spine.Sign) (w : P306.Revision.Spine.Ω),
+            k ≤ l → P306.Revision.cap k (P306.Revision.Spine.view l i w) = P306.Revision.Spine.view k i w) ∧
+          (∀ (k : ℕ) (A : Set P306.Tree),
+              Filter.Tendsto (fun n => P306.Revision.capLaw n k A) Filter.atTop
+                (nhds (P306.Revision.Spine.μ.real (P306.Revision.Spine.view k none ⁻¹' A)))) ∧
+            (∀ (P : P306.Stop → Prop),
+                P306.Revision.Spine.μ.real {w | P (P306.Revision.Spine.record w)} =
+                  ∑' (s : P306.Stop), P306.Stop.restrict P s) ∧
+              (∀ (k : ℕ) (w : P306.Revision.Spine.Ω),
+                  P306.cost (P306.Revision.Spine.record w).path < k →
+                    ∃ t,
+                      t.legal ∧
+                        P306.Tree.rootIs (P306.Revision.Spine.record w).label t ∧
+                          P306.Revision.cap k (P306.plug (P306.Revision.Spine.record w).path t) =
+                            P306.Revision.Spine.view k none w) ∧
+                Filter.Tendsto P306.totalVariation Filter.atTop (nhds 0)
+'P306.Revision.Spine.local_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.Trial (b : Bool) : Type
+'P306.Revision.Spine.Trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.side_data {b : Bool} (u : P306.Revision.Spine.Side b) :
+  (↑u.snd).legal ∧ (↑u.snd).count = u.fst ∧ P306.Tree.rootIs b ↑u.snd ∧ ↑u.snd ≠ P306.Tree.nil
+'P306.Revision.Spine.side_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.side_inj {b : Bool} (u v : P306.Revision.Spine.Side b) (h : ↑u.snd = ↑v.snd) : u = v
+'P306.Revision.Spine.side_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.forced_right {b : Bool} (u : P306.Revision.Spine.Side !b) : P306.Tree.accepts b ↑u.snd
+'P306.Revision.Spine.forced_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.outcome {b : Bool} : P306.Revision.Spine.Trial b → P306.Move b
+'P306.Revision.Spine.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.trial_inj (b : Bool) : Function.Injective P306.Revision.Spine.outcome
+'P306.Revision.Spine.trial_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.trial_onto (b : Bool) : Function.Surjective P306.Revision.Spine.outcome
+'P306.Revision.Spine.trial_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.drawWeight {b : Bool} : P306.Revision.Spine.Trial b → ℝ
+'P306.Revision.Spine.drawWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.trial_match {b : Bool} (x : P306.Revision.Spine.Trial b) :
+  P306.Revision.Spine.drawWeight x = P306.Move.weight 1 (P306.Revision.Spine.outcome x)
+'P306.Revision.Spine.trial_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.trials_total (b : Bool) : HasSum P306.Revision.Spine.drawWeight 1
+'P306.Revision.Spine.trials_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Spine.sampling_law (i : P306.Revision.Spine.Sign) (ss : List P306.Stop) (p : P306.State)
+  (h : P306.Revision.Spine.linked i ss p) (hn : ¬P306.doneAt p.path) (x : P306.Revision.Spine.Trial p.label) :
+  0 < P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss p) ∧
+    P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss (p.push hn (P306.Revision.Spine.outcome x))) /
+        P306.Revision.Spine.μ.real (P306.Revision.Spine.cylinder i ss p) =
+      P306.Revision.Spine.drawWeight x
+'P306.Revision.Spine.sampling_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROJECT_DEP P306.Revision.eventually_determined
+PROJECT_DEP P306.CountConv.toRec._proof_1_1
+PROJECT_DEP P306.Tree.run.eq_1
+PROJECT_DEP P306.neg._f
+PROJECT_DEP P306.Revision.Spine.partial_bound._proof_1_2
+PROJECT_DEP P306.word.match_1
+PROJECT_DEP P306.Revision.cap.match_1
+PROJECT_DEP P306.roots_zero
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_1
+PROJECT_DEP P306.cost.eq_1
+PROJECT_DEP P306.CountConv.differential
+PROJECT_DEP _private.Transition.0.P306.Move.unpack_slot
+PROJECT_DEP P306.Tree.below
+PROJECT_DEP P306.Tree.breadth_recovery._proof_1_18
+PROJECT_DEP P306.mem_nodeBlock._simp_1_5
+PROJECT_DEP P306.Frame.sign
+PROJECT_DEP P306.CountConv.mk
+PROJECT_DEP P306.CountConv.critical_summable
+PROJECT_DEP P306.Stop
+PROJECT_DEP P306.charge._proof_1
+PROJECT_DEP P306.Stop.dominate._proof_1_3
+PROJECT_DEP P306.CountRec.mk
+PROJECT_DEP P306.State.lower
+PROJECT_DEP P306.instDecidableEqTree.decEq
+PROJECT_DEP P306.fixed
+PROJECT_DEP P306.State.side_loss._proof_1_8
+PROJECT_DEP _private.Counts.0.P306.bounded._proof_1_6
+PROJECT_DEP P306.State.next_le
+PROJECT_DEP P306.Revision.plug_inj
+PROJECT_DEP _private.Transition.0.P306.Move.choices
+PROJECT_DEP P306.Stop.seen
+PROJECT_DEP P306.Tree.node
+PROJECT_DEP P306.word_neg._proof_1_17
+PROJECT_DEP P306.plug_append
+PROJECT_DEP P306.Revision.Spine.μ.eq_1
+PROJECT_DEP P306.Tree.flipSign._f
+PROJECT_DEP P306.plug_unique_aux
+PROJECT_DEP P306.Frame
+PROJECT_DEP P306.Revision.Spine.partial_bound._proof_1_1
+PROJECT_DEP P306.Stop.label
+PROJECT_DEP P306.Revision.Spine.one_deeper
+PROJECT_DEP P306.flip_root
+PROJECT_DEP P306.fixed_plug
+PROJECT_DEP P306.Tree.pre.eq_2
+PROJECT_DEP P306.Revision.Spine.tree.match_1
+PROJECT_DEP P306.Tree.run.match_1
+PROJECT_DEP P306.plug._f
+PROJECT_DEP P306.Move.win_lower
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_7
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_3
+PROJECT_DEP P306.Revision.Spine.fits
+PROJECT_DEP P306.fixed_prefix
+PROJECT_DEP P306.roots_blocks._proof_1_6
+PROJECT_DEP P306.Revision.Spine.fixed_depth
+PROJECT_DEP P306.Stop.mass
+PROJECT_DEP P306.CountConv.residual
+PROJECT_DEP P306.roots_blocks._proof_1_5
+PROJECT_DEP P306.Move.hasSum_weight
+PROJECT_DEP P306.State.holes_ge._proof_1_3
+PROJECT_DEP P306.Revision.Spine.record
+PROJECT_DEP P306.charge_pos
+PROJECT_DEP P306.State.miss
+PROJECT_DEP P306.Stop.law
+PROJECT_DEP P306.Stop.fiber_card._proof_1_2
+PROJECT_DEP P306.Revision.Spine.scale._proof_1
+PROJECT_DEP P306.Revision.capLaw
+PROJECT_DEP _private.Transition.0.P306.Move.choices.match_1
+PROJECT_DEP P306.roots_flip
+PROJECT_DEP P306.Revision.Spine.join
+PROJECT_DEP P306.State.initial
+PROJECT_DEP P306.charge
+PROJECT_DEP P306.State.stake_child
+PROJECT_DEP P306.Tree.legal
+PROJECT_DEP P306.a_step._proof_1_1
+PROJECT_DEP P306.flip_root._simp_1
+PROJECT_DEP P306.Revision.Spine.weights
+PROJECT_DEP P306.Revision.Spine.pick
+PROJECT_DEP P306.Revision.Spine.pull
+PROJECT_DEP P306.State.early
+PROJECT_DEP P306.CountRec.lower._proof_1_2
+PROJECT_DEP _private.Transition.0.P306.Move.good_sum
+PROJECT_DEP P306.card_trees_all
+PROJECT_DEP P306.Tree.run._f
+PROJECT_DEP P306.roots_blocks._proof_1_4
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_7
+PROJECT_DEP P306.State.push._proof_3
+PROJECT_DEP P306.State.side_loss._proof_1_10
+PROJECT_DEP P306.Revision.Spine.compatibility
+PROJECT_DEP P306.Revision.cap._f
+PROJECT_DEP P306.Revision.cap.eq_2
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_4
+PROJECT_DEP P306.a_step
+PROJECT_DEP P306.Revision.Spine.prob
+PROJECT_DEP _private.Transition.0.P306.Move.miss_nonneg
+PROJECT_DEP P306.Revision.Spine.good
+PROJECT_DEP P306.finite_compl
+PROJECT_DEP _private.Critical.0.P306.CountConv.triangle
+PROJECT_DEP P306.Revision.determined
+PROJECT_DEP P306.card_trees
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_6
+PROJECT_DEP P306.Tree.run.eq_2
+PROJECT_DEP P306.Revision.Spine.fixed_depth._proof_1_3
+PROJECT_DEP P306.stop_total
+PROJECT_DEP P306.Tree.p_pos_node
+PROJECT_DEP P306.Tree.accepts
+PROJECT_DEP P306.Renewal.total
+PROJECT_DEP P306.Revision.Spine.seed
+PROJECT_DEP P306.Move.side
+PROJECT_DEP P306.Revision.recover_caps._proof_1_7
+PROJECT_DEP P306.State.part
+PROJECT_DEP P306.Stop.mass._proof_2
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_8
+PROJECT_DEP P306.Tree.run.eq_3
+PROJECT_DEP P306.Revision.Spine.μ
+PROJECT_DEP P306.stepGF._proof_3
+PROJECT_DEP P306.Stop.law_compl
+PROJECT_DEP P306.Revision.local_transfer
+PROJECT_DEP P306.Revision.exact_side._proof_1_7
+PROJECT_DEP _private.Convolution.0.P306.CountConv.coeff_num_mul
+PROJECT_DEP P306.Tree.X.match_1
+PROJECT_DEP P306.CountRec.bounds
+PROJECT_DEP P306.Revision.Spine.compatibility._proof_1_1
+PROJECT_DEP P306.Tree.joinRows
+PROJECT_DEP P306.Revision.Spine.records_meas
+PROJECT_DEP P306.State.missing_le
+PROJECT_DEP P306.Tree.node.inj
+PROJECT_DEP P306.flip_accepts
+PROJECT_DEP P306.Stop.total_le
+PROJECT_DEP P306.mem_rights
+PROJECT_DEP P306.Revision.Spine.Seed
+PROJECT_DEP P306.Revision.Spine.pool_mem._simp_1_5
+PROJECT_DEP P306.Revision.Spine.Block
+PROJECT_DEP P306.Stop.partial_le
+PROJECT_DEP P306.State.acceptsStop
+PROJECT_DEP P306.Frame.put
+PROJECT_DEP P306.plug_unique_aux._proof_1_15
+PROJECT_DEP P306.Revision.exact_side
+PROJECT_DEP P306.Revision.Spine.event_rec
+PROJECT_DEP P306.Stop.restrict
+PROJECT_DEP P306.instDecidableEqTree.decEq._f
+PROJECT_DEP P306.Revision.recover_caps._proof_1_6
+PROJECT_DEP _private.Counts.0.P306.bounded._proof_1_4
+PROJECT_DEP P306.CountRec.two
+PROJECT_DEP P306.Revision.Spine.fixed_depth._proof_1_4
+PROJECT_DEP P306.Stop.separate._proof_1_2
+PROJECT_DEP P306.Stop.fiber_card
+PROJECT_DEP P306.Stop.fiber
+PROJECT_DEP P306.Result
+PROJECT_DEP P306.Tree.node.injEq
+PROJECT_DEP P306.State.holes_ge._proof_1_1
+PROJECT_DEP P306.Frame.side
+PROJECT_DEP P306.CountConv.nonneg
+PROJECT_DEP P306.count_plug._proof_1_11
+PROJECT_DEP P306.cost_append
+PROJECT_DEP P306.CountConv.critical_tsum
+PROJECT_DEP P306.State.gain_sum
+PROJECT_DEP P306.State.zeros
+PROJECT_DEP P306.State.side_loss._proof_1_7
+PROJECT_DEP P306.Frame.noConfusionType
+PROJECT_DEP P306.ratio_normalize
+PROJECT_DEP P306.CountConv.weighted
+PROJECT_DEP P306.State.hits_child._simp_1_1
+PROJECT_DEP P306.State.path
+PROJECT_DEP P306.Frame.noConfusion
+PROJECT_DEP P306.stepGF
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_5
+PROJECT_DEP P306.Order.first
+PROJECT_DEP P306.Tree.count._f
+PROJECT_DEP P306.Revision.cap.eq_3
+PROJECT_DEP P306.Stop.rsum
+PROJECT_DEP P306.plug_unique_aux._proof_1_4
+PROJECT_DEP P306.Tree.run_stop
+PROJECT_DEP P306.word
+PROJECT_DEP P306.Tree.breadth_recovery
+PROJECT_DEP P306.Stop.mk
+PROJECT_DEP P306.Stop.dominate._proof_1_1
+PROJECT_DEP P306.Stop.mass_nonneg
+PROJECT_DEP P306.Revision.Spine.join_meas
+PROJECT_DEP P306.Revision.Spine.test
+PROJECT_DEP _private.Transition.0.P306.Move.miss
+PROJECT_DEP _private.Transition.0.P306.Move.copies
+PROJECT_DEP P306.Revision.Spine.remain
+PROJECT_DEP P306.Revision.Spine.draw._proof_1
+PROJECT_DEP _private.Transition.0.P306.Move.Pack
+PROJECT_DEP P306.Revision.Spine.branch_mass
+PROJECT_DEP P306.Move.frame
+PROJECT_DEP P306.State.holes
+PROJECT_DEP P306.word_neg._proof_1_14
+PROJECT_DEP P306.cost
+PROJECT_DEP _private.Transition.0.P306.Move.choices_card
+PROJECT_DEP P306.State.side_loss._proof_1_11
+PROJECT_DEP P306.Revision.Spine.consistent._proof_1_1
+PROJECT_DEP P306.Frame.mk.injEq
+PROJECT_DEP P306.unique_completion
+PROJECT_DEP P306.plug_unique_aux._proof_1_14
+PROJECT_DEP P306.Stop.law_compl._simp_1_2
+PROJECT_DEP P306.ratio_root
+PROJECT_DEP P306.CountRec
+PROJECT_DEP P306.Order.last
+PROJECT_DEP P306.Tree.nil
+PROJECT_DEP P306.Revision.Spine.Ω
+PROJECT_DEP P306.State.side_loss._proof_1_6
+PROJECT_DEP P306.State.recover
+PROJECT_DEP P306.flip_count
+PROJECT_DEP P306.mem_roots
+PROJECT_DEP P306.Tree.X
+PROJECT_DEP P306.State.gained
+PROJECT_DEP P306.firstStop
+PROJECT_DEP P306.Tree.joinRows.match_1
+PROJECT_DEP P306.Frame.rec
+PROJECT_DEP P306.State.push
+PROJECT_DEP P306.State.valid
+PROJECT_DEP P306.Tree.count
+PROJECT_DEP P306.Tree.post.eq_2
+PROJECT_DEP P306.Revision.Spine.view
+PROJECT_DEP P306.Revision.Spine.tree._f
+PROJECT_DEP P306.Stop.mass._proof_1
+PROJECT_DEP P306.State.holes_ge
+PROJECT_DEP P306.CountConv
+PROJECT_DEP P306.totalVariation
+PROJECT_DEP P306.Revision.Spine.stopSpace
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_6
+PROJECT_DEP P306.Tree.rootIs
+PROJECT_DEP P306.Stop.separate
+PROJECT_DEP P306.cost.match_1
+PROJECT_DEP P306.blocks_disjoint
+PROJECT_DEP P306.Revision.Spine.local_law
+PROJECT_DEP P306.Tree
+PROJECT_DEP P306.Tree.ino.eq_2
+PROJECT_DEP P306.Tree.noConfusionType
+PROJECT_DEP P306.Revision.Spine.pool
+PROJECT_DEP P306.Revision.Spine.freq_compl
+PROJECT_DEP _private.Transition.0.P306.Move.geom_factor
+PROJECT_DEP P306.Move.positive_unique._proof_1_1
+PROJECT_DEP P306.Tree.joinRows.eq_3
+PROJECT_DEP _private.Transition.0.P306.Move.slot
+PROJECT_DEP P306.roots_disjoint
+PROJECT_DEP P306.Move.positive_unique._simp_1_6
+PROJECT_DEP P306.CountRec.pos
+PROJECT_DEP P306.roots_blocks
+PROJECT_DEP P306.Revision.Spine.weight.eq_1
+PROJECT_DEP _private.Transition.0.P306.Move.part
+PROJECT_DEP P306.Revision.Spine.weight
+PROJECT_DEP P306.flip_legal._simp_1
+PROJECT_DEP P306.Move.positive_unique._simp_1_5
+PROJECT_DEP P306.Move.weight._proof_1
+PROJECT_DEP P306.Stop.first
+PROJECT_DEP P306.Tree.levels._f
+PROJECT_DEP P306.Revision.Spine.hd_map
+PROJECT_DEP P306.Tree.ctorIdx
+PROJECT_DEP P306.ha
+PROJECT_DEP P306.Revision.Spine.pool_mem
+PROJECT_DEP P306.Tree.pre._f
+PROJECT_DEP P306.Tree.brecOn
+PROJECT_DEP P306.Revision.Spine.partial_bound
+PROJECT_DEP P306.stepGF._proof_2
+PROJECT_DEP P306.Tree.brecOn.go
+PROJECT_DEP P306.Tree.joinRows._f
+PROJECT_DEP P306.mem_roots._simp_1
+PROJECT_DEP P306.population_pos
+PROJECT_DEP P306.Revision.visible_subset
+PROJECT_DEP P306.Move.rule
+PROJECT_DEP P306.Revision.Spine.freq
+PROJECT_DEP P306.State.inside
+PROJECT_DEP P306.State.holes_ge._proof_1_4
+PROJECT_DEP P306.CountConv.gas_tsum_le
+PROJECT_DEP P306.mem_trees._simp_1
+PROJECT_DEP P306.State.stake
+PROJECT_DEP P306.flip_twice
+PROJECT_DEP P306.Stop.noConfusion
+PROJECT_DEP P306.Revision.Spine.seedProb
+PROJECT_DEP P306.Frame.mk.inj
+PROJECT_DEP P306.a_zero
+PROJECT_DEP P306.Order.middle
+PROJECT_DEP P306.Revision.Spine.head_tail
+PROJECT_DEP P306.Frame.dir
+PROJECT_DEP _private.Transition.0.P306.Move.miss_summable
+PROJECT_DEP P306.Stop.rec
+PROJECT_DEP P306.Revision.visible_le
+PROJECT_DEP P306.State.Wins._proof_1
+PROJECT_DEP P306.Revision.visible
+PROJECT_DEP P306.Frame.mk.noConfusion
+PROJECT_DEP P306.plug.eq_2
+PROJECT_DEP P306.State.inside.eq_1
+PROJECT_DEP P306.Revision.Spine.local_package
+PROJECT_DEP P306.Revision.Spine.pool_card
+PROJECT_DEP P306.Revision.Spine.weight_nn
+PROJECT_DEP P306.State.Wins
+PROJECT_DEP P306.State.start
+PROJECT_DEP P306.Revision.Spine.nonempty_path
+PROJECT_DEP P306.finiteLaw
+PROJECT_DEP P306.Revision.Spine.pool.match_1
+PROJECT_DEP P306.Revision.visible_le._simp_1_1
+PROJECT_DEP P306.State
+PROJECT_DEP P306.State.wtotal
+PROJECT_DEP P306.Revision.Spine.split_set
+PROJECT_DEP P306.roots
+PROJECT_DEP P306.Stop.separate._proof_1_1
+PROJECT_DEP P306.State.stake_pos
+PROJECT_DEP P306.mem_nodeBlock
+PROJECT_DEP _private.Transition.0.P306.Move.miss_bound
+PROJECT_DEP P306.Stop.law_uniform_bound
+PROJECT_DEP P306.neg
+PROJECT_DEP P306.Revision.exact_side._proof_1_1
+PROJECT_DEP P306.Move.weight
+PROJECT_DEP P306.event_le_tv
+PROJECT_DEP P306.State.label
+PROJECT_DEP _private.Transition.0.P306.Move.right_empty
+PROJECT_DEP P306.State.side_loss._proof_1_9
+PROJECT_DEP P306.a
+PROJECT_DEP _private.Transition.0.P306.Move.unpack_range
+PROJECT_DEP P306.Revision.Spine.draw
+PROJECT_DEP P306.Stop.summable_mass
+PROJECT_DEP P306.mem_trees
+PROJECT_DEP _private.Transition.0.P306.Move.part_sum
+PROJECT_DEP P306.Order.casesOn
+PROJECT_DEP P306.Revision.finite_caps
+PROJECT_DEP P306.Tree.p
+PROJECT_DEP P306.cost.eq_2
+PROJECT_DEP P306.plug
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_2
+PROJECT_DEP P306.State.mk
+PROJECT_DEP P306.fixed_neg
+PROJECT_DEP P306.State.leaf
+PROJECT_DEP P306.Frame.casesOn
+PROJECT_DEP P306.Revision.Spine.freq_compl._simp_1_1
+PROJECT_DEP P306.Move.positive_unique
+PROJECT_DEP P306.plug_unique_aux._proof_1_11
+PROJECT_DEP P306.State.lower._simp_1_2
+PROJECT_DEP P306.Renewal.start_value
+PROJECT_DEP P306.Stop.noConfusionType
+PROJECT_DEP P306.Move.win
+PROJECT_DEP P306.doneAt
+PROJECT_DEP P306.Tree.count.eq_2
+PROJECT_DEP P306.instDecidableEqTree
+PROJECT_DEP P306.uniform_one
+PROJECT_DEP P306.Revision.Spine.good_plug
+PROJECT_DEP P306.CountConv.gas_summable
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_2
+PROJECT_DEP P306.Revision.Spine.cap_down
+PROJECT_DEP P306.Move.ok
+PROJECT_DEP _private.Transition.0.P306.Move.unpack_inj
+PROJECT_DEP P306.Move.mk.congr_simp
+PROJECT_DEP P306.word_neg._proof_1_16
+PROJECT_DEP P306.Tree.bfs
+PROJECT_DEP P306.State.lower._simp_1_1
+PROJECT_DEP P306.wins
+PROJECT_DEP P306.Revision.Spine.branch_meas
+PROJECT_DEP P306.Revision.Spine.hd
+PROJECT_DEP P306.Revision.exact_side._proof_1_6
+PROJECT_DEP P306.Revision.truncation_loss
+PROJECT_DEP P306.State.holes_ge._proof_1_2
+PROJECT_DEP P306.Revision.Spine.belongs
+PROJECT_DEP P306.Revision.Spine.tree
+PROJECT_DEP P306.CountConv.step
+PROJECT_DEP P306.Revision.Spine.pick.match_1
+PROJECT_DEP P306.plug_unique_aux._proof_1_12
+PROJECT_DEP P306.count_plug
+PROJECT_DEP P306.Revision.Spine.countStop
+PROJECT_DEP P306.Tree.ino._f
+PROJECT_DEP P306.Move.dir
+PROJECT_DEP P306.Tree.casesOn
+PROJECT_DEP P306.Renewal.state_lower
+PROJECT_DEP P306.Tree.rows_nil
+PROJECT_DEP P306.Move.casesOn
+PROJECT_DEP P306.Revision.Spine.joined
+PROJECT_DEP P306.CountConv.gas_le_one
+PROJECT_DEP P306.Stop.seen_eq
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.splitter
+PROJECT_DEP P306.a_product
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_4
+PROJECT_DEP P306.Revision.Spine.plug_same
+PROJECT_DEP P306.State.inside_sum
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_5
+PROJECT_DEP P306.CountRec.lower
+PROJECT_DEP P306.Stop.mk.noConfusion
+PROJECT_DEP P306.word_neg._proof_1_15
+PROJECT_DEP P306.Revision.truncation_loss._proof_1_1
+PROJECT_DEP P306.Tree.rootIs.match_1
+PROJECT_DEP P306.word_neg._proof_1_18
+PROJECT_DEP P306.nodeBlock
+PROJECT_DEP P306.State.side_loss
+PROJECT_DEP P306.Revision.Spine.cap_idem
+PROJECT_DEP P306.Revision.Spine.part
+PROJECT_DEP P306.Tree.joinRows.eq_1
+PROJECT_DEP P306.Tree.flipSign
+PROJECT_DEP P306.Order
+PROJECT_DEP P306.Revision.Spine.tree_good
+PROJECT_DEP P306.finite_compl._simp_1_1
+PROJECT_DEP P306.Tree.ino
+PROJECT_DEP P306.Revision.Spine.hd_meas
+PROJECT_DEP P306.State.hits_child
+PROJECT_DEP P306.plug_unique_aux._proof_1_5
+PROJECT_DEP P306.instDecidableEqTree.decEq.match_1
+PROJECT_DEP P306.neg.match_1
+PROJECT_DEP P306.finiteLaw_le_one
+PROJECT_DEP P306.Stop.casesOn
+PROJECT_DEP P306.State.start._proof_1
+PROJECT_DEP P306.Revision.recover_caps._proof_1_1
+PROJECT_DEP P306.State.push._proof_1
+PROJECT_DEP P306.Stop.mk.injEq
+PROJECT_DEP P306.Revision.Spine.branch
+PROJECT_DEP P306.Tree.legal.eq_1
+PROJECT_DEP P306.trees_zero
+PROJECT_DEP P306.mem_nodeBlock._simp_1_3
+PROJECT_DEP P306.State.value
+PROJECT_DEP _private.Transition.0.P306.Move.unpack
+PROJECT_DEP P306.Revision.Spine.consistent
+PROJECT_DEP P306.finite_trees
+PROJECT_DEP P306.charge_sum
+PROJECT_DEP _private.Transition.0.P306.Move.slot_side_inj
+PROJECT_DEP P306.Move.mk
+PROJECT_DEP P306.Move.rec
+PROJECT_DEP _private.Counts.0.P306.bounded._proof_1_5
+PROJECT_DEP P306.stepGF._proof_1
+PROJECT_DEP P306.Stop.mk.inj
+PROJECT_DEP P306.Tree.legal._f
+PROJECT_DEP P306.Revision.Spine.scale_pos
+PROJECT_DEP P306.Revision.Spine.qualitative
+PROJECT_DEP P306.Tree.legal.eq_2
+PROJECT_DEP P306.CountRec.one
+PROJECT_DEP P306.Tree.run
+PROJECT_DEP P306.Tree.noConfusion
+PROJECT_DEP P306.Tree.count.eq_1
+PROJECT_DEP P306.rights
+PROJECT_DEP _private.Counts.0.P306.bounded
+PROJECT_DEP P306.State.parent
+PROJECT_DEP P306.Move.weight._proof_2
+PROJECT_DEP P306.Tree.q
+PROJECT_DEP P306.plug_unique_aux._proof_1_10
+PROJECT_DEP P306.flip_accepts._simp_1
+PROJECT_DEP P306.CountConv.toRec
+PROJECT_DEP P306.mem_nodeBlock._simp_1_4
+PROJECT_DEP P306.Tree.levels
+PROJECT_DEP P306.Stop.valid
+PROJECT_DEP P306.CountConv.series
+PROJECT_DEP P306.Revision.Spine.part_sub
+PROJECT_DEP P306.State.Wins._proof_2
+PROJECT_DEP P306.S
+PROJECT_DEP P306.Revision.Spine.project
+PROJECT_DEP P306.plug.match_1
+PROJECT_DEP P306.Tree.flipSign.eq_2
+PROJECT_DEP P306.State.inside_pos
+PROJECT_DEP P306.flip_legal
+PROJECT_DEP P306.Stop.fiber_card._proof_1_3
+PROJECT_DEP P306.CountRec.lower._proof_1_1
+PROJECT_DEP P306.Tree.rec
+PROJECT_DEP P306.State.normalized
+PROJECT_DEP P306.card_nodeBlock
+PROJECT_DEP P306.State.hits_child._simp_1_2
+PROJECT_DEP P306.CountConv.zero
+PROJECT_DEP P306.Revision.Spine.record_law
+PROJECT_DEP _private.Gas.0.P306.CountConv.term_le_critical
+PROJECT_DEP P306.State.unique
+PROJECT_DEP P306.Revision.Spine.tl
+PROJECT_DEP P306.Tree.post
+PROJECT_DEP P306.State.missing
+PROJECT_DEP P306.State.holes.eq_1
+PROJECT_DEP P306.card_roots
+PROJECT_DEP P306.CountConv.critical_partial
+PROJECT_DEP P306.Move.weight_nonneg
+PROJECT_DEP P306.same_vector
+PROJECT_DEP P306.Stop.separate._proof_1_3
+PROJECT_DEP _private.Transition.0.P306.Move.unpack._proof_3
+PROJECT_DEP P306.word_neg._proof_1_19
+PROJECT_DEP P306.Tree.pre
+PROJECT_DEP _private.Stable.0.P306.Tree.X.match_1.eq_1
+PROJECT_DEP P306.Revision.cap
+PROJECT_DEP P306.hits
+PROJECT_DEP P306.Revision.recover_caps
+PROJECT_DEP P306.State.side_loss._proof_1_4
+PROJECT_DEP P306.Stop.rpos
+PROJECT_DEP P306.topLabel.match_1
+PROJECT_DEP P306.Tree.flipSign.eq_1
+PROJECT_DEP P306.Revision.Spine.belongs._proof_1_1
+PROJECT_DEP P306.Revision.Spine.stopSingleton
+PROJECT_DEP P306.gf_one
+PROJECT_DEP P306.Tree.node.noConfusion
+PROJECT_DEP P306.Frame.mk
+PROJECT_DEP P306.plug_unique_aux._proof_1_13
+PROJECT_DEP P306.Stop.law_uniform_bound._simp_1_1
+PROJECT_DEP P306.charge._proof_2
+PROJECT_DEP P306.topLabel
+PROJECT_DEP P306.Revision.Spine.consistent._proof_1_2
+PROJECT_DEP P306.Revision.Spine.tl_meas
+PROJECT_DEP P306.State.push._proof_2
+PROJECT_DEP P306.word_put
+PROJECT_DEP P306.cost._f
+PROJECT_DEP P306.CountRec.step
+PROJECT_DEP P306.State.side_loss._simp_1_2
+PROJECT_DEP P306.count_plug._proof_1_12
+PROJECT_DEP P306.Revision.Spine.seed.eq_1
+PROJECT_DEP P306.Revision.Spine.scale
+PROJECT_DEP P306.trees
+PROJECT_DEP P306.Revision.Spine.pool_mem._simp_1_4
+PROJECT_DEP P306.Revision.Spine.view_meas
+PROJECT_DEP P306.instReprTree.repr.match_1
+PROJECT_DEP P306.Move
+PROJECT_DEP P306.trees_union
+PROJECT_DEP P306.Stop.path
+PROJECT_DEP P306.Order.rec
+PROJECT_DEP P306.Move.next
+PROJECT_DEP P306.card_rights
+PROJECT_DEP P306.Stop.dominate
+PROJECT_DEP P306.mem_nodeBlock._simp_1_2
+PROJECT_DEP P306.Revision.Spine.Sign
+PROJECT_DEP P306.State.side_loss._proof_1_5
+PROJECT_DEP P306.Stop.fiber.eq_1
+PROJECT_DEP P306.Stop.mass.eq_1
+PROJECT_DEP P306.fixed_suffix
+PROJECT_DEP P306.Tree.post._f
+PROJECT_DEP _private.Transition.0.P306.Move.unpack_count
+PROJECT_DEP P306.word_neg
