@@ -1,0 +1,522 @@
+P306.Revision.plug_inj (fs : List P306.Frame) : Function.Injective (P306.plug fs)
+'P306.Revision.plug_inj' depends on axioms: [propext]
+P306.Revision.one_path (s : P306.Stop) (n : ℕ) : ↑(P306.Stop.fiber n s).card = P306.a (n - P306.cost s.path)
+'P306.Revision.one_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.one_path_mass (s : P306.Stop) (n : ℕ) (h : P306.cost s.path < n) :
+  ↑(P306.Stop.fiber n s).card / ↑(P306.trees n).card = P306.a (n - P306.cost s.path) / (2 * P306.a n) ∧
+    s.mass ≤ ↑(P306.Stop.fiber n s).card / ↑(P306.trees n).card
+'P306.Revision.one_path_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.step_sizes (a : List P306.Frame) (f : P306.Frame) (r : List P306.Frame) (x : P306.Tree) (n : ℕ)
+  (hn : (P306.plug (a ++ f :: r) x).count = n) (h : 2 * P306.cost (a ++ f :: r) < n) :
+  (P306.plug r x).count = n - P306.cost (a ++ [f]) ∧ n < 2 * (P306.plug r x).count ∧ 2 * f.side.count < n
+'P306.Revision.step_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.strict_cutoff (n D : ℕ) : 2 * D < n ↔ D < (n + 1) / 2
+'P306.Revision.strict_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.short (n : ℕ) (E : Set P306.Result) : ℝ
+'P306.Revision.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.common (n : ℕ) (hn : 0 < n) (E : Set P306.Result) :
+  P306.Revision.short n E ≤ P306.finiteLaw n E ∧ P306.Revision.short n E ≤ P306.Stop.law E
+'P306.Revision.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.transfer_symmetry.{u_1} {α : Type u_1} (f g : P306.Result → α) (D : Set α)
+  (h : ∀ (n : ℕ), 0 < n → P306.finiteLaw n (f ⁻¹' D) = P306.finiteLaw n (g ⁻¹' D)) :
+  P306.Stop.law (f ⁻¹' D) = P306.Stop.law (g ⁻¹' D)
+'P306.Revision.transfer_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.threshold_value : 16 / (3 - 2 * √2) ^ 2 = 272 + 192 * √2
+'P306.Revision.threshold_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.threshold (m : ℕ) (hm : 1 ≤ m) : min 1 (4 / ((3 - 2 * √2) * √↑m)) = 1 ↔ m ≤ 543
+'P306.Revision.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.common_total (n : ℕ) (E : Set P306.Result) :
+  P306.Revision.short n E + P306.Revision.short n Eᶜ + P306.Stop.excess n = 1
+'P306.Revision.common_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.remainders (n : ℕ) (hn : 0 < n) (E : Set P306.Result) :
+  P306.finiteLaw n E - P306.Revision.short n E ∈ Set.Icc 0 (P306.Stop.excess n) ∧
+    P306.Stop.law E - P306.Revision.short n E ∈ Set.Icc 0 (P306.Stop.excess n)
+'P306.Revision.remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.begins {b : Bool} (s : P306.S b) (m : P306.Move b) : Prop
+'P306.Revision.begins' does not depend on any axioms
+P306.Revision.first_move {b : Bool} {s : P306.S b} {x : P306.Renewal.Joint b} (hc : P306.Renewal.covers s x)
+  (m : P306.Move b) : P306.Revision.begins s m ↔ x.fst = m
+'P306.Revision.first_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.oldEvent {b : Bool} (A : P306.S b → Prop) : ℝ
+'P306.Revision.oldEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.newEvent {b : Bool} (B : P306.Renewal.Joint b → Prop) : ℝ
+'P306.Revision.newEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.lift_le {b : Bool} (A : P306.S b → Prop) (B : P306.Renewal.Joint b → Prop)
+  (step : ∀ (s : P306.S b) (x : P306.Renewal.Joint b), P306.Renewal.covers s x → A s → B x) :
+  P306.Revision.oldEvent A ≤ P306.Revision.newEvent B
+'P306.Revision.lift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.partition {ι : Type} (w : ι → ℝ) (hw : HasSum w 1) (A C : ι → Prop) (hc : ∀ (i : ι), C i ↔ ¬A i) :
+  ((∑' (i : ι), if A i then w i else 0) + ∑' (i : ι), if C i then w i else 0) = 1
+'P306.Revision.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.lift_eq {b : Bool} (A : P306.S b → Prop) (B : P306.Renewal.Joint b → Prop)
+  (step : ∀ (s : P306.S b) (x : P306.Renewal.Joint b), P306.Renewal.covers s x → (A s ↔ B x)) :
+  P306.Revision.oldEvent A = P306.Revision.newEvent B
+'P306.Revision.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.fresh {b : Bool} (m : P306.Move b) (B : P306.Renewal.Joint b → Prop) :
+  (P306.Revision.newEvent fun x => x.fst = m ∧ B x) =
+    P306.Move.weight 1 m * ∑' (t : P306.S m.next), if B ⟨m, t⟩ then 2 * (↑t).mass else 0
+'P306.Revision.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.fixed_move {b : Bool} (m : P306.Move b) (E : Set P306.Result) :
+  (P306.Revision.oldEvent fun s => P306.Revision.begins s m ∧ (↑s).seen ∈ E) =
+    P306.Move.weight 1 m * ∑' (t : P306.S m.next), if (m.frame.put (P306.Query.fill ↑t)).X ∈ E then 2 * (↑t).mass else 0
+'P306.Revision.fixed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.move_probability {b : Bool} (m : P306.Move b) :
+  (P306.Revision.oldEvent fun s => P306.Revision.begins s m) = P306.Move.weight 1 m ∧ 0 < P306.Move.weight 1 m
+'P306.Revision.move_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.conditional_parent {b : Bool} (m : P306.Move b) (E : Set P306.Result) :
+  ((P306.Revision.oldEvent fun s => P306.Revision.begins s m ∧ (↑s).seen ∈ E) /
+      P306.Revision.oldEvent fun s => P306.Revision.begins s m) =
+    ∑' (t : P306.S m.next), if (m.frame.put (P306.Query.fill ↑t)).X ∈ E then 2 * (↑t).mass else 0
+'P306.Revision.conditional_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.fresh_type {b : Bool} (m : P306.Move b) (t : P306.S m.next) (H : ℕ) :
+  P306.doneAt (↑t).path ∧
+    P306.neg (P306.Query.fill ↑t) ∧ P306.Query.kind H (P306.Query.fill ↑t) = P306.Query.Kind.mixed m.next
+'P306.Revision.fresh_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.x : P306.Result
+'P306.Revision.x' does not depend on any axioms
+P306.Revision.minusLeaf : P306.Tree
+'P306.Revision.minusLeaf' does not depend on any axioms
+P306.Revision.plusLeaf : P306.Tree
+'P306.Revision.plusLeaf' does not depend on any axioms
+P306.Revision.m₁ : P306.Move true
+'P306.Revision.m₁' depends on axioms: [propext]
+P306.Revision.m₂ : P306.Move false
+'P306.Revision.m₂' depends on axioms: [propext]
+P306.Revision.m₃ : P306.Move true
+'P306.Revision.m₃' depends on axioms: [propext]
+P306.Revision.two_steps (f g : P306.Frame) (h : P306.doneAt [f, g]) : P306.firstStop [f, g]
+'P306.Revision.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.figure : P306.Stop
+'P306.Revision.figure' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.freshStop : P306.S false
+'P306.Revision.freshStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.figure_value : P306.Revision.figure.seen = P306.Revision.x
+'P306.Revision.figure_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.figure_full (t : P306.Tree) (hl : t.legal) (hr : P306.Tree.rootIs true t) :
+  (P306.plug P306.Revision.figure.path t).X = P306.Revision.x
+'P306.Revision.figure_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.figure_cost :
+  P306.cost P306.Revision.figure.path = 4 ∧
+    P306.Revision.figure.mass = (3 - 2 * √2) ^ 4 / 2 ∧
+      2 * P306.cost P306.Revision.figure.path < 9 ∧ ¬2 * P306.cost P306.Revision.figure.path < 8
+'P306.Revision.figure_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.figure_sizes (t : P306.Tree) :
+  (P306.plug P306.Revision.figure.path t).count = 9 → (P306.Revision.m₂.frame.put t).count = 7 ∧ t.count = 5
+'P306.Revision.figure_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.figure_boundary (t : P306.Tree) :
+  (P306.plug P306.Revision.figure.path t).count = 8 → (P306.Revision.m₂.frame.put t).count = 6 ∧ t.count = 4
+'P306.Revision.figure_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.suffix_test :
+  P306.hits false [P306.Revision.m₂.frame] ∧
+    ¬P306.hits true [P306.Revision.m₂.frame] ∧
+      ¬P306.firstStop [P306.Revision.m₂.frame] ∧
+        P306.Renewal.covers ⟨P306.Revision.figure, ⋯⟩ ⟨P306.Revision.m₁, P306.Revision.freshStop⟩ ∧
+          (P306.Revision.m₂.frame.put P306.Revision.plusLeaf).X 3 = 1 ∧
+            (P306.Query.fill ↑P306.Revision.freshStop).X 3 = 0 ∧
+              P306.Renewal.seen ⟨P306.Revision.m₁, P306.Revision.freshStop⟩ = P306.Revision.x
+'P306.Revision.suffix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.impossible (y : P306.Result) (hy : y 7 ≠ y 1) : P306.Stop.law {y} = 0
+'P306.Revision.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.last_zero : P306.Stop.law {Function.update P306.Revision.x 7 0} = 0
+'P306.Revision.last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.checkPair : P306.Query.request
+'P306.Revision.checkPair' does not depend on any axioms
+P306.Revision.checkRight : P306.Query.request
+'P306.Revision.checkRight' does not depend on any axioms
+P306.Revision.positiveTwo : P306.Tree
+'P306.Revision.positiveTwo' does not depend on any axioms
+P306.Revision.rightExample : P306.Tree
+'P306.Revision.rightExample' does not depend on any axioms
+P306.Revision.send_pair :
+  P306.Query.height P306.Revision.checkPair = 4 ∧
+    P306.Query.kind 4 P306.Revision.positiveTwo = P306.Query.Kind.chain 2 ∧
+      P306.Query.kind 4 P306.Revision.rightExample = P306.Query.Kind.mixed false ∧
+        (have p := P306.Query.planOf true (P306.Query.Kind.chain 2) (P306.Query.Kind.mixed false);
+          P306.Query.enabled p P306.Revision.checkPair ∧
+            P306.Query.child p P306.Revision.checkPair false = P306.Query.free ∧
+              P306.Query.child p P306.Revision.checkPair true = P306.Revision.checkRight) ∧
+          (P306.Tree.node true P306.Revision.positiveTwo P306.Revision.rightExample).legal ∧
+            P306.Query.accepts P306.Revision.checkRight P306.Revision.rightExample.X ∧
+              P306.Query.accepts P306.Revision.checkPair
+                (P306.Tree.node true P306.Revision.positiveTwo P306.Revision.rightExample).X
+'P306.Revision.send_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.I₀ : P306.Query.request
+'P306.Revision.I₀' does not depend on any axioms
+P306.Revision.P₀ : P306.Query.request
+'P306.Revision.P₀' does not depend on any axioms
+P306.Revision.Q₀ : P306.Query.request
+'P306.Revision.Q₀' does not depend on any axioms
+P306.Revision.A₀ : P306.Query.request
+'P306.Revision.A₀' does not depend on any axioms
+P306.Revision.B₀ : P306.Query.request
+'P306.Revision.B₀' does not depend on any axioms
+P306.Revision.iVal : P306.Query.solution P306.Q2
+'P306.Revision.iVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.pVal : P306.Query.solution P306.Q2
+'P306.Revision.pVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.qVal : P306.Query.solution P306.Q2
+'P306.Revision.qVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.aVal : P306.Query.solution P306.Q2
+'P306.Revision.aVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.bVal : P306.Query.solution P306.Q2
+'P306.Revision.bVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.exact_values :
+  P306.Query.evaluate P306.Revision.I₀ = P306.Revision.iVal ∧
+    P306.Query.evaluate P306.Revision.P₀ = P306.Revision.pVal ∧
+      P306.Query.evaluate P306.Revision.Q₀ = P306.Revision.qVal ∧
+        P306.Query.evaluate P306.Revision.A₀ = P306.Revision.aVal ∧
+          P306.Query.evaluate P306.Revision.B₀ = P306.Revision.bVal
+'P306.Revision.exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.actual_values :
+  P306.Query.masses P306.Revision.I₀ = P306.Q2.dualVal P306.Revision.iVal ∧
+    P306.Query.masses P306.Revision.P₀ = P306.Q2.dualVal P306.Revision.pVal ∧
+      P306.Query.masses P306.Revision.Q₀ = P306.Q2.dualVal P306.Revision.qVal ∧
+        P306.Query.masses P306.Revision.A₀ = P306.Q2.dualVal P306.Revision.aVal ∧
+          P306.Query.masses P306.Revision.B₀ = P306.Q2.dualVal P306.Revision.bVal
+'P306.Revision.actual_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.α₀ : P306.Q2
+'P306.Revision.α₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.iop_rows :
+  P306.Query.straight P306.Revision.I₀ false = P306.Revision.α₀ ∧
+    P306.Query.straightMarked P306.Revision.I₀ false = P306.Q2.rho ∧
+      P306.Query.straight P306.Revision.I₀ true = 0 ∧
+        P306.Query.straightMarked P306.Revision.I₀ true = 0 ∧
+          P306.Query.rhs id P306.Query.evaluate P306.Revision.I₀ = ((0, P306.Revision.α₀), 0, P306.Q2.rho)
+'P306.Revision.iop_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.iop_sums :
+  P306.Query.W true P306.Revision.I₀ + P306.Query.W false P306.Revision.I₀ = 1 / √2 ∧
+    P306.Query.V true P306.Revision.I₀ + P306.Query.V false P306.Revision.I₀ = 1 ∧
+      P306.Stop.law (P306.Query.event P306.Revision.I₀) = 1 / 2
+'P306.Revision.iop_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.iop_system :
+  have S := P306.Query.W true P306.Revision.I₀ + P306.Query.W false P306.Revision.I₀;
+  have T := P306.Query.V true P306.Revision.I₀ + P306.Query.V false P306.Revision.I₀;
+  (1 - 2 * P306.Revision.α₀.val) * S = P306.Revision.α₀.val ∧
+    (1 - 2 * P306.Revision.α₀.val) * T = P306.Q2.rho.val + 2 * P306.Q2.rho.val * S ∧
+      1 - 2 * P306.Revision.α₀.val = √2 - 1
+'P306.Revision.iop_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.dropped : P306.Q2
+'P306.Revision.dropped' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.omitted_term :
+  P306.Revision.dropped.val = (√2 - 1) / 2 ∧
+    P306.Revision.dropped.val < P306.Stop.law (P306.Query.event P306.Revision.I₀)
+'P306.Revision.omitted_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Dual : Type
+'P306.Revision.Dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Z (r : P306.Query.request) (b : Bool) : P306.Revision.Dual
+'P306.Revision.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.totalZ (r : P306.Query.request) : P306.Revision.Dual
+'P306.Revision.totalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.U : P306.Revision.Dual
+'P306.Revision.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.unitZ : P306.Revision.Dual
+'P306.Revision.unitZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.delta (b : Bool) : P306.Revision.Dual
+'P306.Revision.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.scale (z : P306.Revision.Dual) : ℝ × ℝ
+'P306.Revision.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.times (y z : P306.Revision.Dual) : ℝ × ℝ
+'P306.Revision.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.zero_rows (b : Bool) :
+  P306.Revision.Z P306.Revision.P₀ b =
+      P306.Revision.scale
+        ((P306.Revision.times (P306.Revision.unitZ + P306.Revision.U) (P306.Revision.totalZ P306.Revision.P₀) +
+            P306.Revision.Z P306.Revision.P₀ !b) +
+          P306.Revision.delta b) ∧
+    P306.Revision.Z P306.Revision.Q₀ b =
+        P306.Revision.scale
+          (P306.Revision.times (P306.Revision.unitZ + P306.Revision.U + P306.Revision.U)
+                (P306.Revision.Z P306.Revision.Q₀ !b) +
+              P306.Revision.totalZ P306.Revision.Q₀ +
+            P306.Revision.delta b) ∧
+      P306.Revision.Z P306.Revision.A₀ b =
+          P306.Revision.scale
+            (P306.Revision.times (P306.Revision.unitZ + P306.Revision.U) (P306.Revision.totalZ P306.Revision.A₀) +
+              P306.Revision.times (P306.Revision.delta b) (P306.Revision.unitZ + P306.Revision.Z P306.Revision.P₀ !b)) ∧
+        P306.Revision.Z P306.Revision.B₀ b =
+          P306.Revision.scale
+            (P306.Revision.times (P306.Revision.unitZ + P306.Revision.U + P306.Revision.U)
+                (P306.Revision.Z P306.Revision.B₀ !b) +
+              P306.Revision.times (P306.Revision.delta b) (P306.Revision.unitZ + P306.Revision.totalZ P306.Revision.Q₀))
+'P306.Revision.zero_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.exact_children :
+  P306.Revision.Z P306.Revision.A₀ false = (3 / 8, 5 / 4 - 5 * √2 / 8) ∧
+    P306.Revision.Z P306.Revision.B₀ false = (√2 / 4, 2 * √2 - 5 / 2)
+'P306.Revision.exact_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.atom_value : P306.Stop.law {P306.Revision.x} = -4 + 91 / 32 * √2
+'P306.Revision.atom_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.atom_product :
+  P306.Stop.law {P306.Revision.x} =
+    P306.Q2.rho.val / 2 *
+      (P306.Revision.times (P306.Revision.Z P306.Revision.A₀ false) (P306.Revision.Z P306.Revision.B₀ false)).2
+'P306.Revision.atom_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.opening :
+  (P306.Tree.node true P306.Revision.minusLeaf P306.Tree.nil).legal ∧
+    (P306.Tree.node true P306.Tree.nil P306.Revision.minusLeaf).legal ∧
+      P306.Tree.pre false (P306.Tree.node true P306.Revision.minusLeaf P306.Tree.nil) = [true, false] ∧
+        P306.Tree.pre false (P306.Tree.node true P306.Tree.nil P306.Revision.minusLeaf) = [true, false] ∧
+          P306.Tree.ino false (P306.Tree.node true P306.Revision.minusLeaf P306.Tree.nil) = [false, true] ∧
+            P306.Tree.ino false (P306.Tree.node true P306.Tree.nil P306.Revision.minusLeaf) = [true, false]
+'P306.Revision.opening' depends on axioms: [propext]
+P306.Revision.size_two :
+  (P306.Tail.block 1 0).card = 4 ∧
+    (P306.Tail.block 0 1).card = 2 ∧ ↑(P306.Tail.block 1 0).card / ↑(P306.trees 2).card = 2 / 3
+'P306.Revision.size_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.flip_ino (t : P306.Tree) : P306.Tree.ino false t.flipSign = List.map (fun x => !x) (P306.Tree.ino false t)
+'P306.Revision.flip_ino' depends on axioms: [propext]
+P306.Revision.flip_event (t : P306.Tree) (ht : 0 < t.count) :
+  t.flipSign.X ∈ P306.Query.event P306.Revision.I₀ ↔ t.X ∉ P306.Query.event P306.Revision.I₀
+'P306.Revision.flip_event' depends on axioms: [propext, Quot.sound]
+P306.Revision.finite_iop (n : ℕ) (hn : 0 < n) : P306.finiteLaw n (P306.Query.event P306.Revision.I₀) = 1 / 2
+'P306.Revision.finite_iop' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.omi : P306.Tree → ℕ
+'P306.Revision.omi' does not depend on any axioms
+P306.Revision.pairCount (i j : ℕ) : Finset P306.Tree
+'P306.Revision.pairCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.leaf_shape (t : P306.Tree) (h : t.count = 1) : ∃ c, t = P306.Tree.node c P306.Tree.nil P306.Tree.nil
+'P306.Revision.leaf_shape' depends on axioms: [propext, Quot.sound]
+P306.Revision.shape_two (t : P306.Tree) (h : t.count = 2) :
+  ∃ b c,
+    t = P306.Tree.node b (P306.Tree.node c P306.Tree.nil P306.Tree.nil) P306.Tree.nil ∨
+      t = P306.Tree.node b P306.Tree.nil (P306.Tree.node c P306.Tree.nil P306.Tree.nil)
+'P306.Revision.shape_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.three_vertices : (P306.Revision.pairCount 0 1).card = 2 ∧ (P306.Revision.pairCount 1 0).card = 1
+'P306.Revision.three_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.negative_kind (z : P306.Tree) (h : P306.Tree.rootIs false z) (H : ℕ) :
+  P306.Query.kind H z = P306.Query.Kind.mixed false
+'P306.Revision.negative_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.forced_roots (s : Bool) (l r : P306.Tree) (ht : (P306.Tree.node s l r).legal)
+  (he : (P306.Tree.node s l r).X = P306.Revision.x) : s = true ∧ P306.Tree.rootIs false l ∧ P306.Tree.rootIs false r
+'P306.Revision.forced_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.leftReq : P306.Query.request
+'P306.Revision.leftReq' does not depend on any axioms
+P306.Revision.rightReq : P306.Query.request
+'P306.Revision.rightReq' does not depend on any axioms
+P306.Revision.atom_routes :
+  have p := P306.Query.planOf true (P306.Query.Kind.mixed false) (P306.Query.Kind.mixed false);
+  P306.Query.enabled p (P306.Query.atom P306.Revision.x) ∧
+    P306.Query.child p (P306.Query.atom P306.Revision.x) false = P306.Revision.leftReq ∧
+      P306.Query.child p (P306.Query.atom P306.Revision.x) true = P306.Revision.rightReq
+'P306.Revision.atom_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.reduced (z : P306.Tree) (h : P306.Tree.rootIs false z) :
+  (P306.Query.accepts P306.Revision.leftReq z.X ↔ P306.Query.accepts P306.Revision.A₀ z.X) ∧
+    (P306.Query.accepts P306.Revision.rightReq z.X ↔ P306.Query.accepts P306.Revision.B₀ z.X)
+'P306.Revision.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.atom_iff (s : Bool) (l r : P306.Tree) (ht : (P306.Tree.node s l r).legal) :
+  (P306.Tree.node s l r).X = P306.Revision.x ↔
+    s = true ∧
+      P306.Tree.rootIs false l ∧
+        P306.Tree.rootIs false r ∧ P306.Query.accepts P306.Revision.A₀ l.X ∧ P306.Query.accepts P306.Revision.B₀ r.X
+'P306.Revision.atom_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.all_pair_examples (l r : P306.Tree) (ht : (P306.Tree.node true l r).legal)
+  (hl : P306.Query.kind 4 l = P306.Query.Kind.chain 2) (hr : P306.Query.kind 4 r = P306.Query.Kind.mixed false) :
+  P306.Query.accepts P306.Revision.checkPair (P306.Tree.node true l r).X ↔
+    P306.Query.accepts P306.Revision.checkRight r.X
+'P306.Revision.all_pair_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.smallOriginal (s : P306.S true) : Prop
+'P306.Revision.smallOriginal' depends on axioms: [propext]
+P306.Revision.original_positive :
+  0 <
+    P306.Revision.oldEvent P306.Revision.smallOriginal /
+      P306.Revision.oldEvent fun s => P306.Revision.begins s P306.Revision.m₁
+'P306.Revision.original_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.witness_cost (fs : List P306.Frame) (d : Bool) (h : P306.hits d fs) : 2 ≤ P306.cost fs
+'P306.Revision.witness_cost' depends on axioms: [propext, Quot.sound]
+P306.Revision.minimum_cost (fs : List P306.Frame) (h : P306.doneAt fs) : 4 ≤ P306.cost fs
+'P306.Revision.minimum_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.fresh_size (s : P306.Stop) : 5 ≤ (P306.Query.fill s).count
+'P306.Revision.fresh_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.restart_distinction :
+  (0 <
+      P306.Revision.oldEvent P306.Revision.smallOriginal /
+        P306.Revision.oldEvent fun s => P306.Revision.begins s P306.Revision.m₁) ∧
+    (∑' (t : P306.S P306.Revision.m₁.next), if (P306.Query.fill ↑t).count = 3 then 2 * (↑t).mass else 0) = 0
+'P306.Revision.restart_distinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.cTree : P306.Tree
+'P306.Revision.cTree' does not depend on any axioms
+P306.Revision.gTree : P306.Tree
+'P306.Revision.gTree' does not depend on any axioms
+P306.Revision.badLeft : List P306.Frame
+'P306.Revision.badLeft' does not depend on any axioms
+P306.Revision.badRight : List P306.Frame
+'P306.Revision.badRight' does not depend on any axioms
+P306.Revision.collision :
+  P306.firstStop P306.Revision.badLeft ∧
+    P306.firstStop P306.Revision.badRight ∧
+      P306.Revision.badLeft ≠ P306.Revision.badRight ∧
+        P306.cost P306.Revision.badLeft = 6 ∧
+          P306.cost P306.Revision.badRight = 6 ∧
+            P306.plug P306.Revision.badLeft P306.Revision.plusLeaf =
+                P306.plug P306.Revision.badRight P306.Revision.minusLeaf ∧
+              (P306.plug P306.Revision.badLeft P306.Revision.plusLeaf).legal ∧
+                (P306.plug P306.Revision.badLeft P306.Revision.plusLeaf).count = 7
+'P306.Revision.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.longer_not_first :
+  P306.doneAt [P306.Revision.m₁.frame, P306.Revision.m₂.frame, P306.Revision.m₃.frame] ∧
+    ¬P306.firstStop [P306.Revision.m₁.frame, P306.Revision.m₂.frame, P306.Revision.m₃.frame]
+'P306.Revision.longer_not_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.unplug (fs : List P306.Frame) (t : P306.Tree) (h : (P306.plug fs t).legal) : t.legal
+'P306.Revision.unplug' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.top_fill (fs : List P306.Frame) (c : Bool) :
+  P306.Tree.rootIs (P306.topLabel fs c) (P306.plug fs (P306.Tree.node c P306.Tree.nil P306.Tree.nil))
+'P306.Revision.top_fill' does not depend on any axioms
+P306.Revision.next_move (p : P306.State) (h : ¬P306.doneAt p.path) (s : P306.Stop) (hs : p.acceptsStop s) :
+  ∃ m, (p.push h m).acceptsStop s
+'P306.Revision.next_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.terminal (z : ℝ) (p : P306.State) (h : P306.doneAt p.path) : P306.State.value z p = P306.State.stake z p
+'P306.Revision.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.extension_sum {z : ℝ} (hz : 0 ≤ z) (hu : z ≤ 1) (p : P306.State) (h : ¬P306.doneAt p.path) :
+  HasSum (fun m => P306.State.value z (p.push h m)) (P306.State.value z p)
+'P306.Revision.extension_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.push_mass (p : P306.State) (h : ¬P306.doneAt p.path) (hp : P306.State.value 1 p = P306.State.stake 1 p)
+  (m : P306.Move p.label) : P306.State.value 1 (p.push h m) = P306.State.stake 1 (p.push h m)
+'P306.Revision.push_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.exists_extension (p : P306.State) : ∃ s, p.acceptsStop s
+'P306.Revision.exists_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.reach_prefix (s : P306.Stop) (n : ℕ) (hn : n ≤ s.path.length) :
+  ∃ p, p.acceptsStop s ∧ p.path.length = n ∧ P306.State.value 1 p = P306.State.stake 1 p
+'P306.Revision.reach_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.prefix_mass (p : P306.State) : P306.State.value 1 p = P306.State.stake 1 p
+'P306.Revision.prefix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.prefix_conditional (p : P306.State) (h : ¬P306.doneAt p.path) (m : P306.Move p.label) :
+  P306.State.value 1 (p.push h m) / P306.State.value 1 p = P306.Move.weight 1 m
+'P306.Revision.prefix_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.absent {b : Bool} (d : Bool) (k : ℕ) (s : P306.S b) : Prop
+'P306.Revision.absent' does not depend on any axioms
+P306.Revision.step_imp {b : Bool} {s : P306.S b} {x : P306.Renewal.Joint b} (hc : P306.Renewal.covers s x) (d : Bool)
+  (k : ℕ) (hm : P306.Revision.absent d (k + 1) s) : ¬P306.Move.win d x.fst ∧ P306.Revision.absent d k x.snd
+'P306.Revision.step_imp' depends on axioms: [propext, Quot.sound]
+P306.Revision.old_le_one {b : Bool} (A : P306.S b → Prop) : P306.Revision.oldEvent A ≤ 1
+'P306.Revision.old_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.miss_bound (b d : Bool) (k : ℕ) :
+  P306.Revision.oldEvent (P306.Revision.absent d k) ≤ (1 - (3 - 2 * √2)) ^ k
+'P306.Revision.miss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.step_tail (b : Bool) (k : ℕ) :
+  (P306.Revision.oldEvent fun s => k < (↑s).path.length) ≤ 2 * (1 - (3 - 2 * √2)) ^ k
+'P306.Revision.step_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.cap : ℕ → P306.Tree → P306.Tree
+'P306.Revision.cap' does not depend on any axioms
+P306.Revision.finite_caps (k : ℕ) : (Set.range (P306.Revision.cap k)).Finite
+'P306.Revision.finite_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.exact_side (t u : P306.Tree) (k : ℕ) (h : t.count < k)
+  (e : P306.Revision.cap k t = P306.Revision.cap k u) : t = u
+'P306.Revision.exact_side' depends on axioms: [propext, Quot.sound]
+P306.Revision.recover_caps (fs : List P306.Frame) (t u : P306.Tree) (k : ℕ) (hk : P306.cost fs < k)
+  (he : P306.Revision.cap k (P306.plug fs t) = P306.Revision.cap k u) : ∃ v, u = P306.plug fs v
+'P306.Revision.recover_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.determined (s : P306.Stop) (t u : P306.Tree) (k : ℕ) (hk : P306.cost s.path < k) (ht : t.legal)
+  (hr : P306.Tree.rootIs s.label t) (hu : u.legal)
+  (he : P306.Revision.cap k (P306.plug s.path t) = P306.Revision.cap k u) : u.X = s.seen
+'P306.Revision.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.eventually_determined {δ : ℝ} (hδ : 0 < δ) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, 1 - δ < ∑' (s : P306.Stop), P306.Stop.restrict (fun s => P306.cost s.path < k) s
+'P306.Revision.eventually_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.wordSpace : MeasurableSpace (List Bool)
+'P306.Revision.wordSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.hit (h : ℕ) : Set (List Bool)
+'P306.Revision.hit' does not depend on any axioms
+P306.Revision.safeWord.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (U : Ω → List Bool) : Prop
+'P306.Revision.safeWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.append_event (u v : List Bool) (h : ℕ) :
+  u ++ v ∈ P306.Revision.hit h ↔ u ∈ P306.Revision.hit (min h u.length) ∧ v ∈ P306.Revision.hit (h - u.length)
+'P306.Revision.append_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.independent_words.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (U V : Ω → List Bool) (i : ℕ) (hi : ∀ᵐ (w : Ω) ∂μ, (U w).length = i)
+  (hind : ProbabilityTheory.IndepFun U V μ) (hu : P306.Revision.safeWord μ U) (hv : P306.Revision.safeWord μ V) :
+  P306.Revision.safeWord μ fun w => U w ++ V w
+'P306.Revision.independent_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.mixture.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω] [MeasurableSpace ι]
+  (μ : MeasureTheory.Measure Ω) (ν : MeasureTheory.Measure ι) [MeasureTheory.IsProbabilityMeasure ν] (W : Ω → List Bool)
+  (P : ι → MeasureTheory.Measure (List Bool))
+  (hm : ∀ (h : ℕ), μ.real (W ⁻¹' P306.Revision.hit h) = ∫ (i : ι), (P i).real (P306.Revision.hit h) ∂ν)
+  (hs : ∀ᵐ (i : ι) ∂ν, ∀ (h : ℕ), (P i).real (P306.Revision.hit h) ≤ 1 / 2 ^ h) : P306.Revision.safeWord μ W
+'P306.Revision.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.capLaw (n k : ℕ) (A : Set P306.Tree) : ℝ
+'P306.Revision.capLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.visible (k : ℕ) (E : Set P306.Result) : Set P306.Tree
+'P306.Revision.visible' does not depend on any axioms
+P306.Revision.visible_subset (k : ℕ) (E : Set P306.Result) : P306.Revision.visible k E ⊆ Set.range (P306.Revision.cap k)
+'P306.Revision.visible_subset' does not depend on any axioms
+P306.Revision.visible_le (n k : ℕ) (E : Set P306.Result) :
+  P306.Revision.capLaw n k (P306.Revision.visible k E) ≤ P306.finiteLaw n E
+'P306.Revision.visible_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.truncation_loss (k : ℕ) (E : Set P306.Result) :
+  P306.Stop.law E + ∑' (s : P306.Stop), P306.Stop.restrict (fun s => P306.cost s.path < k) s ≤
+    ∑' (s : P306.Stop), P306.Stop.restrict (fun s => P306.cost s.path < k ∧ s.seen ∈ E) s + 1
+'P306.Revision.truncation_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.local_transfer.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (U : ℕ → Ω → P306.Tree) (p : Ω → P306.Stop)
+  (hlocal :
+    ∀ (k : ℕ) (A : Set P306.Tree),
+      Filter.Tendsto (fun n => P306.Revision.capLaw n k A) Filter.atTop (nhds (μ.real (U k ⁻¹' A))))
+  (hlaw : ∀ (P : P306.Stop → Prop), μ.real {w | P (p w)} = ∑' (s : P306.Stop), P306.Stop.restrict P s)
+  (hcap :
+    ∀ (k : ℕ),
+      ∀ᵐ (w : Ω) ∂μ,
+        P306.cost (p w).path < k →
+          ∃ t, t.legal ∧ P306.Tree.rootIs (p w).label t ∧ P306.Revision.cap k (P306.plug (p w).path t) = U k w) :
+  Filter.Tendsto P306.totalVariation Filter.atTop (nhds 0)
+'P306.Revision.local_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Plane : Type
+'P306.Revision.Plane' does not depend on any axioms
+P306.Revision.plane : P306.Tree → Option P306.Revision.Plane
+'P306.Revision.plane' does not depend on any axioms
+P306.Revision.choices : P306.Revision.Plane → Type
+'P306.Revision.choices' does not depend on any axioms
+P306.Revision.decorate (b : Bool) (p : P306.Revision.Plane) : P306.Revision.choices p → P306.Tree
+'P306.Revision.decorate' does not depend on any axioms
+P306.Revision.planeWeight : P306.Revision.Plane → ℕ
+'P306.Revision.planeWeight' does not depend on any axioms
+P306.Revision.choices_card (t : P306.Revision.Plane) :
+  ∃ f, Fintype.card (P306.Revision.choices t) = P306.Revision.planeWeight t
+'P306.Revision.choices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.dec_root (b : Bool) (p : P306.Revision.Plane) (d : P306.Revision.choices p) :
+  P306.Tree.rootIs b (P306.Revision.decorate b p d)
+'P306.Revision.dec_root' does not depend on any axioms
+P306.Revision.dec_right (b : Bool) (p : P306.Revision.Plane) (d : P306.Revision.choices p) :
+  P306.Tree.accepts b (P306.Revision.decorate (!b) p d)
+'P306.Revision.dec_right' depends on axioms: [propext]
+P306.Revision.dec_valid (b : Bool) (p : P306.Revision.Plane) (d : P306.Revision.choices p) :
+  (P306.Revision.decorate b p d).legal ∧ P306.Revision.plane (P306.Revision.decorate b p d) = some p
+'P306.Revision.dec_valid' depends on axioms: [propext]
+P306.Revision.dec_unique (p : P306.Revision.Plane) {b c : Bool} (d e : P306.Revision.choices p)
+  (he : P306.Revision.decorate b p d = P306.Revision.decorate c p e) : b = c ∧ d = e
+'P306.Revision.dec_unique' depends on axioms: [propext]
+P306.Revision.represent (b : Bool) (t : P306.Tree) (ht : t.legal) (hr : P306.Tree.rootIs b t) :
+  ∃ p d, P306.Revision.decorate b p d = t
+'P306.Revision.represent' depends on axioms: [propext]
+P306.Revision.decoration_count (b : Bool) (p : P306.Revision.Plane) :
+  Nat.card { t // t.legal ∧ P306.Tree.rootIs b t ∧ P306.Revision.plane t = some p } = P306.Revision.planeWeight p
+'P306.Revision.decoration_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.phi (z : ℝ) : ℝ
+'P306.Revision.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.omegaPlane : ℕ → ℝ
+'P306.Revision.omegaPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.offspring (k : ℕ) : ℝ
+'P306.Revision.offspring' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.critical_plane :
+  1 / √2 * (3 + 4 * (1 / √2)) = P306.Revision.phi (1 / √2) ∧
+    3 - 2 * √2 = 1 / √2 / P306.Revision.phi (1 / √2) ∧
+      P306.Revision.offspring 0 + P306.Revision.offspring 1 + P306.Revision.offspring 2 = 1 ∧
+        P306.Revision.offspring 1 + 2 * P306.Revision.offspring 2 = 1
+'P306.Revision.critical_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.perDecoration (k : ℕ) : ℝ
+'P306.Revision.perDecoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.local_weights :
+  P306.Revision.perDecoration 0 = (3 - 2 * √2) / (1 / √2) ∧
+    P306.Revision.perDecoration 1 = 3 - 2 * √2 ∧ P306.Revision.perDecoration 2 = (3 - 2 * √2) * (1 / √2)
+'P306.Revision.local_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.size : P306.Revision.Plane → ℕ
+'P306.Revision.size' does not depend on any axioms
+P306.Revision.dec_size (b : Bool) (p : P306.Revision.Plane) (d : P306.Revision.choices p) :
+  (P306.Revision.decorate b p d).count = P306.Revision.size p
+'P306.Revision.dec_size' depends on axioms: [propext]
+P306.Revision.ordinary : P306.Revision.Plane → ℝ
+'P306.Revision.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.ordinary_mass (p : P306.Revision.Plane) :
+  P306.Revision.ordinary p = (3 - 2 * √2) ^ P306.Revision.size p / (1 / √2)
+'P306.Revision.ordinary_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.spine_mass (p : P306.Revision.Plane) :
+  P306.Revision.perDecoration 2 * P306.Revision.ordinary p = (3 - 2 * √2) ^ (1 + P306.Revision.size p) ∧
+    P306.Revision.perDecoration 1 = 3 - 2 * √2
+'P306.Revision.spine_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

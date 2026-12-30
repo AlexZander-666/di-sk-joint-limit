@@ -1,0 +1,329 @@
+{
+  "Ratio": [
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "Convolution": [
+    "Ratio",
+    "Mathlib.RingTheory.PowerSeries.Derivative",
+    "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "Critical": [
+    "Convolution",
+    "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+    "Mathlib.Topology.Algebra.InfiniteSum.Real",
+    "Mathlib.Algebra.BigOperators.Intervals"
+  ],
+  "Gas": [
+    "Critical",
+    "Mathlib.Algebra.Order.Ring.Pow"
+  ],
+  "Trees": [
+    "Std"
+  ],
+  "Counts": [
+    "Trees",
+    "Convolution",
+    "Mathlib.Data.Finset.Prod"
+  ],
+  "Prefix": [
+    "Trees"
+  ],
+  "Move": [
+    "Trees",
+    "Prefix"
+  ],
+  "Transition": [
+    "Gas",
+    "Counts",
+    "Move",
+    "Mathlib.Analysis.SpecificLimits.Basic"
+  ],
+  "Route": [
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Fintype.Pi"
+  ],
+  "W": [
+    "Transition",
+    "Route"
+  ],
+  "Shape": [
+    "Route",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "Cert": [
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Data.Nat.Sqrt",
+    "Mathlib.Data.Rat.Floor",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "QuerySolve": [
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "Q2": [
+    "Cert",
+    "QuerySolve",
+    "Mathlib.NumberTheory.Real.Irrational"
+  ],
+  "QueryKernel": [
+    "Shape",
+    "Q2"
+  ],
+  "QueryEval": [
+    "QueryKernel"
+  ],
+  "WBase": [
+    "W",
+    "QueryEval"
+  ],
+  "Stable": [
+    "Prefix"
+  ],
+  "PlanBase": [
+    "Stable",
+    "Shape"
+  ],
+  "Plan": [
+    "PlanBase"
+  ],
+  "QuerySpec": [
+    "QueryEval"
+  ],
+  "QueryFull": [
+    "QuerySpec"
+  ],
+  "WKind": [
+    "WBase",
+    "Plan",
+    "QueryFull"
+  ],
+  "Mass": [
+    "Stable",
+    "Counts"
+  ],
+  "Tail": [
+    "Counts",
+    "Mass",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "Limit": [
+    "Mass",
+    "Critical"
+  ],
+  "TailLaw": [
+    "Tail",
+    "Limit"
+  ],
+  "TV": [
+    "TailLaw"
+  ],
+  "State": [
+    "Limit",
+    "Move"
+  ],
+  "Discount": [
+    "State"
+  ],
+  "Loss": [
+    "Discount",
+    "Transition"
+  ],
+  "Bound": [
+    "Loss"
+  ],
+  "Convergence": [
+    "Bound"
+  ],
+  "VerifiedTV": [
+    "TV",
+    "Convergence"
+  ],
+  "Joint": [
+    "VerifiedTV"
+  ],
+  "QueryLaw": [
+    "QueryFull",
+    "WBase",
+    "Joint"
+  ],
+  "Factor": [
+    "WKind",
+    "QueryLaw",
+    "Plan"
+  ],
+  "Renewal": [
+    "Convergence"
+  ],
+  "VStep": [
+    "Factor",
+    "Renewal"
+  ],
+  "QueryStraight": [
+    "QueryFull"
+  ],
+  "QuerySplit": [
+    "QueryStraight"
+  ],
+  "QueryRows": [
+    "QuerySplit"
+  ],
+  "QueryBridge": [
+    "QueryRows",
+    "QueryLaw",
+    "Renewal"
+  ],
+  "WGroup": [
+    "WKind"
+  ],
+  "WFull": [
+    "WGroup",
+    "QueryLaw"
+  ],
+  "QueryChains": [
+    "QueryStraight",
+    "WFull"
+  ],
+  "Theorem": [
+    "VStep",
+    "QueryBridge",
+    "QueryChains"
+  ],
+  "Audit": [
+    "Theorem"
+  ],
+  "Cutoff": [
+    "Theorem"
+  ],
+  "RestartLaw": [
+    "Theorem"
+  ],
+  "Figure": [
+    "Cutoff",
+    "RestartLaw"
+  ],
+  "Calculations": [
+    "Figure"
+  ],
+  "SmallTrees": [
+    "Calculations"
+  ],
+  "AtomShape": [
+    "Calculations"
+  ],
+  "Controls": [
+    "Figure"
+  ],
+  "Extension": [
+    "RestartLaw"
+  ],
+  "StepTail": [
+    "Extension"
+  ],
+  "Neighborhood": [
+    "StepTail"
+  ],
+  "RandomWords": [
+    "Theorem",
+    "Mathlib.Probability.Independence.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Measure.Real"
+  ],
+  "LocalTransfer": [
+    "Neighborhood",
+    "RandomWords"
+  ],
+  "Decorations": [
+    "Neighborhood"
+  ],
+  "RevisionAudit": [
+    "Cutoff",
+    "RestartLaw",
+    "Figure",
+    "Calculations",
+    "SmallTrees",
+    "AtomShape",
+    "Controls",
+    "Extension",
+    "StepTail",
+    "Neighborhood",
+    "RandomWords",
+    "LocalTransfer",
+    "Decorations"
+  ],
+  "SpineSpace": [
+    "LocalTransfer",
+    "Cutoff",
+    "Decorations",
+    "Mathlib.Probability.Independence.InfinitePi",
+    "Mathlib.Probability.ProbabilityMassFunction.Basic"
+  ],
+  "SpineCaps": [
+    "SpineSpace"
+  ],
+  "SpineLimit": [
+    "SpineCaps"
+  ],
+  "Sampling": [
+    "SpineLimit",
+    "Controls"
+  ],
+  "Cylinder": [
+    "Sampling"
+  ],
+  "UniqueSpine": [
+    "Cylinder"
+  ],
+  "Mirror": [
+    "SmallTrees"
+  ],
+  "ReversePre": [
+    "Mirror"
+  ],
+  "LeftMirror": [
+    "Mirror"
+  ],
+  "SplitLeft": [
+    "ReversePre"
+  ],
+  "Rotate": [
+    "SplitLeft"
+  ],
+  "Projections": [
+    "Rotate",
+    "LeftMirror",
+    "Cutoff"
+  ],
+  "LawBridge": [
+    "UniqueSpine",
+    "Projections"
+  ],
+  "SpineTrial": [
+    "LawBridge"
+  ],
+  "LawAudit": [
+    "SpineTrial",
+    "Lean.Util.FoldConsts"
+  ],
+  "FullAudit": [
+    "Audit",
+    "RevisionAudit",
+    "LawAudit",
+    "Lean.Util.CollectAxioms"
+  ],
+  "Citation": [
+    "Calculations",
+    "LawBridge"
+  ],
+  "IntegratedAudit": [
+    "FullAudit",
+    "Citation",
+    "Lean.Util.CollectAxioms"
+  ]
+}

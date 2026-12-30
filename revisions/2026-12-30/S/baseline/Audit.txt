@@ -1,0 +1,1545 @@
+def P306.JointClaim : Prop :=
+(∀ (E : Set Result), 0 ≤ Stop.law E) ∧
+  HasSum (fun x => Stop.law {x}) 1 ∧
+    (∀ (E : Set Result), HasSum (fun x => if x ∈ E then Stop.law {x} else 0) (Stop.law E)) ∧
+      Tendsto totalVariation atTop (𝓝 0) ∧
+        (∀ (n : ℕ), 0 < n → totalVariation n ≤ min 1 (4 / ((3 - 2 * √2) * √↑((n + 1) / 2)))) ∧
+          (∀ (n h : ℕ),
+              0 < n → max (finiteLaw n {x | ∃ i, h ≤ x i}) (Stop.law {x | ∃ i, h ≤ x i}) ≤ min 1 (5 / 2 ^ h)) ∧
+            (∀ (ε : ℚ), 0 < ε → ∀ (n : ℕ), ⌈1152 / ε ^ 2⌉₊ ≤ n → totalVariation n < ↑ε) ∧
+              (∀ (q : Query.request), Stop.law (Query.event q) = (Query.probability q).val) ∧
+                (∀ (q : Query.request) (ε : ℚ),
+                    0 < ε →
+                      encloses (Stop.law (Query.event q)) (Query.interval q ε) ∧
+                        (Query.interval q ε).2 - (Query.interval q ε).1 < ε) ∧
+                  ∀ (x : Result) (ε : ℚ),
+                    0 < ε →
+                      have I := Query.interval (Query.atom x) ε;
+                      0 ≤ I.1 ∧ ↑I.1 ≤ Stop.law {x} ∧ Stop.law {x} ≤ ↑I.2 ∧ I.2 ≤ 1 ∧ I.2 - I.1 < ε
+P306.joint_limit : JointClaim
+'P306.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.actual_recursions : Query.Recursions Query.masses
+'P306.Query.actual_recursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.exact_query (q : Query.request) : Stop.law (Query.event q) = (Query.probability q).val
+'P306.Query.exact_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.exact_atom (x : Result) : Stop.law {x} = (Query.probability (Query.atom x)).val
+'P306.Query.exact_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.atom_certificate (x : Result) (ε : ℚ) (hε : 0 < ε) :
+  have I := Query.interval (Query.atom x) ε;
+  0 ≤ I.1 ∧ ↑I.1 ≤ Stop.law {x} ∧ Stop.law {x} ≤ ↑I.2 ∧ I.2 ≤ 1 ∧ I.2 - I.1 < ε
+'P306.Query.atom_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.V_fullSum (q : Query.request) (hne : q ≠ Query.free) (b : Bool) :
+  Query.V b q = (Query.fullSum Query.masses q b).2
+'P306.Query.V_fullSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.move_transfer (q : Query.request) (hne : q ≠ Query.free) (b : Bool) (m : Move b) (t : S m.next) :
+  Query.accepts q (m.frame.put (Query.fill ↑t)).X ↔
+    have p := Query.markedPlan b m.dir m.next (Query.kind (Query.height q) m.side);
+    Query.enabled p q ∧
+      Query.accepts (Query.child p q !m.dir) m.side.X ∧ Query.accepts (Query.child p q m.dir) (↑t).seen
+'P306.Query.move_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.vstep_sum (q : Query.request) (hne : q ≠ Query.free) (b : Bool) :
+  HasSum (Query.vstep q b) (Query.fullSum Query.masses q b).2
+'P306.Query.vstep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.node_transfer (q : Query.request) (s : Bool) (l r : P306.Tree) (hne : q ≠ Query.free)
+  (hl : (P306.Tree.node s l r).legal) :
+  Query.accepts q (P306.Tree.node s l r).X ↔
+    have p := Query.planOf s (Query.kind (Query.height q) l) (Query.kind (Query.height q) r);
+    Query.enabled p q ∧ Query.accepts (Query.child p q false) l.X ∧ Query.accepts (Query.child p q true) r.X
+'P306.Query.node_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.atom_total : HasSum (fun x => Stop.law {x}) 1
+'P306.atom_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.event_sum (E : Set Result) : HasSum (fun x => if x ∈ E then Stop.law {x} else 0) (Stop.law E)
+'P306.event_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tree.legal : P306.Tree → Prop
+'P306.Tree.legal' does not depend on any axioms
+P306.Tree.count : P306.Tree → ℕ
+'P306.Tree.count' does not depend on any axioms
+P306.Tree.X (t : P306.Tree) (i : Fin 8) : ℕ
+'P306.Tree.X' does not depend on any axioms
+P306.Tree.bfs (rev : Bool) (t : P306.Tree) : ℕ
+'P306.Tree.bfs' does not depend on any axioms
+P306.Tree.levels (rev : Bool) : P306.Tree → List (List Bool)
+'P306.Tree.levels' does not depend on any axioms
+P306.finiteLaw (n : ℕ) (E : Set Result) : ℝ
+'P306.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.law (E : Set Result) : ℝ
+'P306.Stop.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.totalVariation (n : ℕ) : ℝ
+'P306.totalVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainFormula_all (q : Query.request) : Query.chainFormula q
+'P306.Query.chainFormula_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.joint_tail (n h : ℕ) (hn : 0 < n) :
+  max (finiteLaw n {x | ∃ i, h ≤ x i}) (Stop.law {x | ∃ i, h ≤ x i}) ≤ min 1 (5 / 2 ^ h)
+'P306.joint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.stop_total : ∑' (s : Stop), s.mass = 1
+'P306.stop_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_all (n : ℕ) (hn : 0 < n) : totalVariation n ≤ min 1 (4 / ((3 - 2 * √2) * √↑((n + 1) / 2)))
+'P306.tv_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_zero : Tendsto totalVariation atTop (𝓝 0)
+'P306.tv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_cutoff {ε : ℚ} (he : 0 < ε) {n : ℕ} (hn : ⌈1152 / ε ^ 2⌉₊ ≤ n) : totalVariation n < ↑ε
+'P306.tv_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.normalized_law : Stop.law Set.univ = 1
+'P306.normalized_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.nonnegative_law (E : Set Result) : 0 ≤ Stop.law E
+'P306.nonnegative_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_fullSum {z : Query.request → Query.solution ℝ} (hz : Query.actualW z) {q : Query.request}
+  (hq : q ≠ Query.free) (hc : Query.chainFormula q) (s : Bool) : Query.W s q = (Query.fullSum z q s).1
+'P306.Query.W_fullSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.certDen (c ε : ℚ) : ℕ
+'P306.certDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.certRoot (m : ℕ) : ℕ
+'P306.certRoot' depends on axioms: [propext]
+P306.certDen_pos (c ε : ℚ) : 0 < certDen c ε
+'P306.certDen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.certDen_width (c ε : ℚ) (hε : 0 < ε) : |c| / ↑(certDen c ε) < ε
+'P306.certDen_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.certRoot_spec (m : ℕ) : certRoot m ^ 2 ≤ 2 * m ^ 2 ∧ 2 * m ^ 2 < (certRoot m + 1) ^ 2
+'P306.certRoot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.rootLo (m : ℕ) : ℚ
+'P306.rootLo' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.rootHi (m : ℕ) : ℚ
+'P306.rootHi' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.rootBounds (m : ℕ) (hm : 0 < m) : ↑(rootLo m) ≤ √2 ∧ √2 < ↑(rootHi m)
+'P306.rootBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.rawBounds (a c ε : ℚ) : ℚ × ℚ
+'P306.rawBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.rawBounds_spec (a c ε : ℚ) :
+  ↑(rawBounds a c ε).1 ≤ ↑a + ↑c * √2 ∧
+    ↑a + ↑c * √2 ≤ ↑(rawBounds a c ε).2 ∧ (rawBounds a c ε).2 - (rawBounds a c ε).1 = |c| / ↑(certDen c ε)
+'P306.rawBounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.clipBounds (q : ℚ × ℚ) : ℚ × ℚ
+'P306.clipBounds' depends on axioms: [propext, Quot.sound]
+P306.encloses (p : ℝ) (q : ℚ × ℚ) : Prop
+'P306.encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.clipBounds_spec (q : ℚ × ℚ) (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1) (hl : ↑q.1 ≤ p) (hu : p ≤ ↑q.2) :
+  encloses p (clipBounds q) ∧ (clipBounds q).2 - (clipBounds q).1 ≤ q.2 - q.1
+'P306.clipBounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.atomBounds (a c ε : ℚ) : ℚ × ℚ
+'P306.atomBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.atomBounds_spec (a c ε : ℚ) (hε : 0 < ε) (hp : 0 ≤ ↑a + ↑c * √2) (hp' : ↑a + ↑c * √2 ≤ 1) :
+  encloses (↑a + ↑c * √2) (atomBounds a c ε) ∧ (atomBounds a c ε).2 - (atomBounds a c ε).1 < ε
+'P306.atomBounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.atomBounds_zero (a ε : ℚ) (ha : 0 ≤ a) (ha' : a ≤ 1) : atomBounds a 0 ε = (a, a)
+'P306.atomBounds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.widenBounds (q : ℚ × ℚ) (δ : ℚ) : ℚ × ℚ
+'P306.widenBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.widenBounds_spec {q : ℚ × ℚ} {δ : ℚ} {p r : ℝ} (he : encloses p q) (hr : 0 ≤ r) (hr' : r ≤ 1) (hd : |r - p| ≤ ↑δ) :
+  encloses r (widenBounds q δ) ∧ (widenBounds q δ).2 - (widenBounds q δ).1 ≤ q.2 - q.1 + 2 * δ
+'P306.widenBounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2 : Type
+'P306.Q2' does not depend on any axioms
+P306.Q2.norm (x : Q2) : ℚ
+'P306.Q2.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.conj (x : Q2) : Q2
+'P306.Q2.conj' does not depend on any axioms
+P306.Q2.recip (x : Q2) : Q2
+'P306.Q2.recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.pow : Q2 → ℕ → Q2
+'P306.Q2.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val (x : Q2) : ℝ
+'P306.Q2.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_zero : Q2.val 0 = 0
+'P306.Q2.val_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_one : Q2.val 1 = 1
+'P306.Q2.val_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_add (x y : Q2) : (x + y).val = x.val + y.val
+'P306.Q2.val_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_sub (x y : Q2) : (x - y).val = x.val - y.val
+'P306.Q2.val_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_mul (x y : Q2) : (x * y).val = x.val * y.val
+'P306.Q2.val_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_pow (x : Q2) (n : ℕ) : (x.pow n).val = x.val ^ n
+'P306.Q2.val_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_zero_iff (x : Q2) : x.val = 0 ↔ x = 0
+'P306.Q2.val_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_injective : Function.Injective Q2.val
+'P306.Q2.val_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.norm_val (x : Q2) : ↑x.norm = x.val * x.conj.val
+'P306.Q2.norm_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.norm_ne (x : Q2) (h : x.val ≠ 0) : ↑x.norm ≠ 0
+'P306.Q2.norm_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_recip (x : Q2) : x.recip.val = x.val⁻¹
+'P306.Q2.val_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.val_div (x y : Q2) : (x / y).val = x.val / y.val
+'P306.Q2.val_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.rho : Q2
+'P306.Q2.rho' depends on axioms: [propext, Quot.sound]
+P306.Q2.tau : Q2
+'P306.Q2.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.chainMass : Q2
+'P306.Q2.chainMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.rho_val : Q2.rho.val = 3 - 2 * √2
+'P306.Q2.rho_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.tau_val : Q2.tau.val = 1 / √2
+'P306.Q2.tau_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.chainMass_val : Q2.chainMass.val = Q2.rho.val / (1 - Q2.rho.val)
+'P306.Q2.chainMass_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.pairVal (v : Q2 × Q2) : ℝ × ℝ
+'P306.Q2.pairVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.dualVal (z : (Q2 × Q2) × Q2 × Q2) : (ℝ × ℝ) × ℝ × ℝ
+'P306.Q2.dualVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.det_val (K : RowKernel Q2) : K.det.val = (RowKernel.map Q2.val K).det
+'P306.Q2.det_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.det_norm_ne {K : RowKernel Q2} {ρ : ℝ} (h : (RowKernel.map Q2.val K).Gap ρ) : K.det.norm ≠ 0
+'P306.Q2.det_norm_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.solve_val (K : RowKernel Q2) (b : Q2 × Q2) :
+  Q2.pairVal (K.solve b) = (RowKernel.map Q2.val K).solve (Q2.pairVal b)
+'P306.Q2.solve_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.augment_val (K : RowKernel Q2) (b w : Q2 × Q2) :
+  Q2.pairVal (K.augment b w) = (RowKernel.map Q2.val K).augment (Q2.pairVal b) (Q2.pairVal w)
+'P306.Q2.augment_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.solveDual_val (K K₁ : RowKernel Q2) (b₀ b₁ : Q2 × Q2) :
+  Q2.dualVal (K.solveDual K₁ b₀ b₁) =
+    (RowKernel.map Q2.val K).solveDual (RowKernel.map Q2.val K₁) (Q2.pairVal b₀) (Q2.pairVal b₁)
+'P306.Q2.solveDual_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.average (v : Q2 × Q2) : Q2
+'P306.Q2.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.average_val (v : Q2 × Q2) : (Q2.average v).val = (v.1.val + v.2.val) / 2
+'P306.Q2.average_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.rowProb (K K₁ : RowKernel Q2) (b₀ b₁ : Q2 × Q2) : Q2
+'P306.Q2.rowProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.bounds (x : Q2) (ε : ℚ) : ℚ × ℚ
+'P306.Q2.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.bounds_spec (x : Q2) {p : ℝ} {ε : ℚ} (hε : 0 < ε) (he : p = x.val) (hp : 0 ≤ p) (hp' : p ≤ 1) :
+  encloses p (x.bounds ε) ∧ (x.bounds ε).2 - (x.bounds ε).1 < ε
+'P306.Q2.bounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.rowProb_val {K K₁ : RowKernel Q2} {b₀ b₁ : Q2 × Q2} {ρ : ℝ} (h : (RowKernel.map Q2.val K).Gap ρ) (w v : ℝ × ℝ)
+  (hw : w = (RowKernel.map Q2.val K).augment (Q2.pairVal b₀) w)
+  (hv : v = (RowKernel.map Q2.val K).augment ((RowKernel.map Q2.val K₁).augment (Q2.pairVal b₁) w) v) :
+  (v.1 + v.2) / 2 = (Q2.rowProb K K₁ b₀ b₁).val
+'P306.Q2.rowProb_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Q2.rowProb_bounds {K K₁ : RowKernel Q2} {b₀ b₁ : Q2 × Q2} {ρ : ℝ} (h : (RowKernel.map Q2.val K).Gap ρ)
+  (w v : ℝ × ℝ) (hw : w = (RowKernel.map Q2.val K).augment (Q2.pairVal b₀) w)
+  (hv : v = (RowKernel.map Q2.val K).augment ((RowKernel.map Q2.val K₁).augment (Q2.pairVal b₁) w) v)
+  (hp : 0 ≤ (v.1 + v.2) / 2) (hp' : (v.1 + v.2) / 2 ≤ 1) (ε : ℚ) (hε : 0 < ε) :
+  have q := (Q2.rowProb K K₁ b₀ b₁).bounds ε;
+  encloses ((v.1 + v.2) / 2) q ∧ q.2 - q.1 < ε
+'P306.Q2.rowProb_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel (α : Type) : Type
+'P306.RowKernel' does not depend on any axioms
+P306.RowKernel.map {α β : Type} (f : α → β) (K : RowKernel α) : RowKernel β
+'P306.RowKernel.map' does not depend on any axioms
+P306.RowKernel.det {α : Type} [One α] [Sub α] [Mul α] (K : RowKernel α) : α
+'P306.RowKernel.det' does not depend on any axioms
+P306.RowKernel.residual {α : Type} [One α] [Sub α] [Mul α] (K : RowKernel α) (z : α × α) : α × α
+'P306.RowKernel.residual' does not depend on any axioms
+P306.RowKernel.solve {α : Type} [One α] [Sub α] [Mul α] [Add α] [Div α] (K : RowKernel α) (b : α × α) : α × α
+'P306.RowKernel.solve' does not depend on any axioms
+P306.RowKernel.augment {α : Type} [Add α] [Mul α] (K₁ : RowKernel α) (b w : α × α) : α × α
+'P306.RowKernel.augment' does not depend on any axioms
+P306.RowKernel.solveDual {α : Type} [One α] [Sub α] [Mul α] [Add α] [Div α] (K K₁ : RowKernel α) (b₀ b₁ : α × α) :
+  (α × α) × α × α
+'P306.RowKernel.solveDual' does not depend on any axioms
+P306.RowKernel.Gap (K : RowKernel ℝ) (ρ : ℝ) : Prop
+'P306.RowKernel.Gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.det_pos {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) : 0 < K.det
+'P306.RowKernel.det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.residual_solve {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) (b : ℝ × ℝ) : K.residual (K.solve b) = b
+'P306.RowKernel.residual_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.solve_residual {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) (z : ℝ × ℝ) : K.solve (K.residual z) = z
+'P306.RowKernel.solve_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.residual_iff {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) (b z : ℝ × ℝ) : K.residual z = b ↔ z = K.solve b
+'P306.RowKernel.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.residual_bijective {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) : Function.Bijective K.residual
+'P306.RowKernel.residual_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.DualEq (K K₁ : RowKernel ℝ) (b₀ b₁ : ℝ × ℝ) (z : (ℝ × ℝ) × ℝ × ℝ) : Prop
+'P306.RowKernel.DualEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.dual_iff {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) (K₁ : RowKernel ℝ) (b₀ b₁ : ℝ × ℝ)
+  (z : (ℝ × ℝ) × ℝ × ℝ) : K.DualEq K₁ b₀ b₁ z ↔ z = K.solveDual K₁ b₀ b₁
+'P306.RowKernel.dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.dual_unique {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) (K₁ : RowKernel ℝ) (b₀ b₁ : ℝ × ℝ) :
+  ∃! z, K.DualEq K₁ b₀ b₁ z
+'P306.RowKernel.dual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.fixed_iff (K : RowKernel ℝ) (b z : ℝ × ℝ) : z = K.augment b z ↔ K.residual z = b
+'P306.RowKernel.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.RowKernel.dual_fixed_iff {K : RowKernel ℝ} {ρ : ℝ} (h : K.Gap ρ) (K₁ : RowKernel ℝ) (b₀ b₁ w v : ℝ × ℝ) :
+  w = K.augment b₀ w ∧ v = K.augment (K₁.augment b₁ w) v ↔ (w, v) = K.solveDual K₁ b₀ b₁
+'P306.RowKernel.dual_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.request : Type
+'P306.Query.request' does not depend on any axioms
+P306.Query.vector : Type
+'P306.Query.vector' does not depend on any axioms
+P306.Query.free : Query.request
+'P306.Query.free' does not depend on any axioms
+P306.Query.atom (x : Query.vector) : Query.request
+'P306.Query.atom' does not depend on any axioms
+P306.Query.accepts (q : Query.request) (x : Query.vector) : Prop
+'P306.Query.accepts' does not depend on any axioms
+P306.Query.accepts_atom (x y : Query.vector) : Query.accepts (Query.atom x) y ↔ y = x
+'P306.Query.accepts_atom' depends on axioms: [propext, Quot.sound]
+P306.Query.accepts_free (x : Query.vector) : Query.accepts Query.free x
+'P306.Query.accepts_free' does not depend on any axioms
+P306.Query.cost : Option ℕ → ℕ
+'P306.Query.cost' does not depend on any axioms
+P306.Query.rank (q : Query.request) : ℕ
+'P306.Query.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.height (q : Query.request) : ℕ
+'P306.Query.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.cost_inj : Function.Injective Query.cost
+'P306.Query.cost_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rank_zero (q : Query.request) : Query.rank q = 0 ↔ q = Query.free
+'P306.Query.rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.lt_height {q : Query.request} {i : Fin 8} {n : ℕ} (h : q i = some n) : n < Query.height q
+'P306.Query.lt_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.Projection : Type
+'P306.Query.Projection' does not depend on any axioms
+P306.Query.Projection.read (x : Bool → ℕ) : Query.Projection → ℕ
+'P306.Query.Projection.read' does not depend on any axioms
+P306.Query.Projection.valid : Query.Projection → Option ℕ → Bool
+'P306.Query.Projection.valid' does not depend on any axioms
+P306.Query.Projection.pass (d : Bool) : Query.Projection → Option ℕ → Option ℕ
+'P306.Query.Projection.pass' depends on axioms: [propext]
+P306.Query.Projection.transfer (p : Query.Projection) (t : Option ℕ) (x : Bool → ℕ) :
+  t = none ∨ t = some (Query.Projection.read x p) ↔
+    p.valid t = true ∧ ∀ (d : Bool), Query.Projection.pass d p t = none ∨ Query.Projection.pass d p t = some (x d)
+'P306.Query.Projection.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.Projection.pass_le (p : Query.Projection) (t : Option ℕ) (d : Bool) :
+  Query.cost (Query.Projection.pass d p t) ≤ Query.cost t
+'P306.Query.Projection.pass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.Projection.pass_exclusive {p : Query.Projection} {t : Option ℕ} {d : Bool}
+  (h : Query.Projection.pass d p t ≠ none) : Query.Projection.pass (!d) p t = none
+'P306.Query.Projection.pass_exclusive' depends on axioms: [propext]
+P306.Query.Projection.pass_same {p : Query.Projection} {n : ℕ} {d : Bool}
+  (h : Query.Projection.pass d p (some n) = some n) (hv : p.valid (some n) = true) : p = Query.Projection.ask d 0
+'P306.Query.Projection.pass_same' depends on axioms: [propext, Quot.sound]
+P306.Query.plan : Type
+'P306.Query.plan' does not depend on any axioms
+P306.Query.child (p : Query.plan) (q : Query.request) (d : Bool) : Query.request
+'P306.Query.child' depends on axioms: [propext]
+P306.Query.enabled (p : Query.plan) (q : Query.request) : Prop
+'P306.Query.enabled' does not depend on any axioms
+P306.Query.assemble (p : Query.plan) (x : Bool → Query.vector) : Query.vector
+'P306.Query.assemble' does not depend on any axioms
+P306.Query.joint_transfer (p : Query.plan) (q : Query.request) (x : Bool → Query.vector) :
+  Query.accepts q (Query.assemble p x) ↔ Query.enabled p q ∧ ∀ (d : Bool), Query.accepts (Query.child p q d) (x d)
+'P306.Query.joint_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.child_le (p : Query.plan) (q : Query.request) (d : Bool) : Query.rank (Query.child p q d) ≤ Query.rank q
+'P306.Query.child_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.child_height (p : Query.plan) (q : Query.request) (d : Bool) :
+  Query.height (Query.child p q d) ≤ Query.height q
+'P306.Query.child_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.child_rank_iff (p : Query.plan) (q : Query.request) (d : Bool) :
+  Query.rank (Query.child p q d) = Query.rank q ↔ Query.child p q d = q
+'P306.Query.child_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.child_lt {p : Query.plan} {q : Query.request} {d : Bool} (h : Query.child p q d ≠ q) :
+  Query.rank (Query.child p q d) < Query.rank q
+'P306.Query.child_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.sibling_free {p : Query.plan} {q : Query.request} {d : Bool} (h : Query.child p q d = q) :
+  (Query.child p q !d) = Query.free
+'P306.Query.sibling_free' depends on axioms: [propext, Quot.sound]
+P306.Query.same_iff {p : Query.plan} {q : Query.request} {d : Bool} :
+  Query.enabled p q ∧ Query.child p q d = q ↔ ∀ (i : Fin 8), q i ≠ none → p i = Query.Projection.ask d 0
+'P306.Query.same_iff' depends on axioms: [propext, Quot.sound]
+P306.Query.Below (q r : Query.request) : Prop
+'P306.Query.Below' does not depend on any axioms
+P306.Query.child_below {q r : Query.request} (hr : Query.Below q r) (p : Query.plan) (d : Bool) :
+  Query.Below (Query.child p q d) r
+'P306.Query.child_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.below_card (r : Query.request) (S : Finset Query.request) (h : ∀ q ∈ S, Query.Below q r) :
+  S.card ≤ ∏ i, (Query.cost (r i) + 1)
+'P306.Query.below_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.Kind : Type
+'P306.Query.Kind' does not depend on any axioms
+P306.Query.Kind.root : Query.Kind → Option Bool
+'P306.Query.Kind.root' does not depend on any axioms
+P306.Query.Projection.shift (k : ℕ) : Query.Projection → Query.Projection
+'P306.Query.Projection.shift' does not depend on any axioms
+P306.Query.Kind.prepend (d : Bool) (z : Query.Projection) : Query.Kind → Query.Projection
+'P306.Query.Kind.prepend' does not depend on any axioms
+P306.Query.rootStep (s : Bool) (z : Query.Projection) : Query.Projection
+'P306.Query.rootStep' does not depend on any axioms
+P306.Query.planOf (s : Bool) (l r : Query.Kind) : Query.plan
+'P306.Query.planOf' does not depend on any axioms
+P306.Query.markedPlan (s d t : Bool) (u : Query.Kind) : Query.plan
+'P306.Query.markedPlan' does not depend on any axioms
+P306.Query.shift_zero_ask (k : ℕ) (z : Query.Projection) (d : Bool) :
+  Query.Projection.shift k z = Query.Projection.ask d 0 ↔ k = 0 ∧ z = Query.Projection.ask d 0
+'P306.Query.shift_zero_ask' depends on axioms: [propext]
+P306.Query.root_ne (s : Bool) (z : Query.Projection) (d : Bool) : Query.rootStep s z ≠ Query.Projection.ask d 0
+'P306.Query.root_ne' depends on axioms: [propext]
+P306.Query.from_left (z : Query.Projection) (u : Query.Kind) :
+  Query.Kind.prepend false z u = Query.Projection.ask true 0 ↔ u = Query.Kind.chain 0 ∧ z = Query.Projection.ask true 0
+'P306.Query.from_left' depends on axioms: [propext]
+P306.Query.from_right (z : Query.Projection) (u : Query.Kind) :
+  Query.Kind.prepend true z u = Query.Projection.ask false 0 ↔ u = Query.Kind.chain 0 ∧ z = Query.Projection.ask false 0
+'P306.Query.from_right' depends on axioms: [propext]
+P306.Query.allowed (d empty : Bool) (i : Fin 8) : Prop
+'P306.Query.allowed' does not depend on any axioms
+P306.Query.gate (q : Query.request) (d e : Bool) : Prop
+'P306.Query.gate' does not depend on any axioms
+P306.Query.prepend_mixed (d s : Bool) (z : Query.Projection) :
+  Query.Kind.prepend d z (Query.Kind.mixed s) = Query.Projection.ask d 0
+'P306.Query.prepend_mixed' does not depend on any axioms
+P306.Query.marked_iff (s d t : Bool) (u : Query.Kind) (i : Fin 8) :
+  Query.markedPlan s d t u i = Query.Projection.ask d 0 ↔ Query.allowed d (decide (u = Query.Kind.chain 0)) i
+'P306.Query.marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.gate_iff (s d t : Bool) (u : Query.Kind) (q : Query.request) :
+  Query.enabled (Query.markedPlan s d t u) q ∧ Query.child (Query.markedPlan s d t u) q d = q ↔
+    Query.gate q d (decide (u = Query.Kind.chain 0))
+'P306.Query.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.gate_weaken {q : Query.request} {d : Bool} (h : Query.gate q d false) : Query.gate q d true
+'P306.Query.gate_weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.no_both {q : Query.request} (hne : q ≠ Query.free) : ¬(Query.gate q false false ∧ Query.gate q true false)
+'P306.Query.no_both' depends on axioms: [propext, Quot.sound]
+P306.Query.siblingTotal (d : Bool) : Q2
+'P306.Query.siblingTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.siblingMarked (d : Bool) : Q2
+'P306.Query.siblingMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.straight (q : Query.request) (d : Bool) : Q2
+'P306.Query.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.straightMarked (q : Query.request) (d : Bool) : Q2
+'P306.Query.straightMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.signs (left right : Q2) : RowKernel Q2
+'P306.Query.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.K₀ (q : Query.request) : RowKernel Q2
+'P306.Query.K₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.K₁ (q : Query.request) : RowKernel Q2
+'P306.Query.K₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rho_pos : 0 < Q2.rho.val
+'P306.Query.rho_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.tau_lower : 1 ≤ 2 * Q2.tau.val
+'P306.Query.tau_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.normalized : Q2.rho.val * (3 + 4 * Q2.tau.val) = 1
+'P306.Query.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.straight_bounds (q : Query.request) (d : Bool) :
+  0 ≤ (Query.straight q d).val ∧ (Query.straight q d).val ≤ Q2.rho.val * (1 + (Query.siblingTotal d).val)
+'P306.Query.straight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.straight_blocked {q : Query.request} {d : Bool} (h : ¬Query.gate q d false) :
+  (Query.straight q d).val ≤ Q2.rho.val
+'P306.Query.straight_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.straight_sum {q : Query.request} (hne : q ≠ Query.free) :
+  2 * (Query.straight q false).val + (Query.straight q true).val ≤ 1 - Q2.rho.val
+'P306.Query.straight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kernel_gap {q : Query.request} (hne : q ≠ Query.free) : (RowKernel.map Q2.val (Query.K₀ q)).Gap Q2.rho.val
+'P306.Query.kernel_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kernel_det_norm {q : Query.request} (hne : q ≠ Query.free) : (Query.K₀ q).det.norm ≠ 0
+'P306.Query.kernel_det_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.solution (α : Type) : Type
+'P306.Query.solution' does not depend on any axioms
+P306.Query.base : Query.solution Q2
+'P306.Query.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.geom (t : Option ℕ) : Q2
+'P306.Query.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.zeroOK (t : Option ℕ) : Bool
+'P306.Query.zeroOK' does not depend on any axioms
+P306.Query.twoChains (q : Query.request) : Q2
+'P306.Query.twoChains' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainWeight (h n : ℕ) : Q2
+'P306.Query.chainWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chains (h : ℕ) : List Query.Kind
+'P306.Query.chains' does not depend on any axioms
+P306.Query.branches (s : Bool) (h : ℕ) : List (Query.Kind × Query.Kind)
+'P306.Query.branches' does not depend on any axioms
+P306.Query.branches_length (s : Bool) (h : ℕ) : (Query.branches s h).length = if s = true then h + 5 else 3 * h + 5
+'P306.Query.branches_length' depends on axioms: [propext, Quot.sound]
+P306.Query.signed {α : Type} (z : Query.solution α) (b : Bool) : α × α
+'P306.Query.signed' does not depend on any axioms
+P306.Query.weight {α : Type} [Zero α] (f : Q2 → α) (known : Query.request → Query.solution α) (h : ℕ)
+  (q : Query.request) : Query.Kind → α × α
+'P306.Query.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.product {α : Type} [Mul α] [Add α] (r : α) (x y : α × α) : α × α
+'P306.Query.product' does not depend on any axioms
+P306.Query.lowerTerm {α : Type} [Zero α] [Mul α] [Add α] (f : Q2 → α) (known : Query.request → Query.solution α)
+  (q : Query.request) (s : Bool) (u : Query.Kind × Query.Kind) : α × α
+'P306.Query.lowerTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.addMass {α : Type} [Add α] (a b : α × α) : α × α
+'P306.Query.addMass' does not depend on any axioms
+P306.Query.lowerSum {α : Type} [Zero α] [Mul α] [Add α] (f : Q2 → α) (known : Query.request → Query.solution α)
+  (q : Query.request) (s : Bool) (us : List (Query.Kind × Query.Kind)) : α × α
+'P306.Query.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rhs {α : Type} [Zero α] [Mul α] [Add α] (f : Q2 → α) (known : Query.request → Query.solution α)
+  (q : Query.request) : Query.solution α
+'P306.Query.rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.solveAt (q : Query.request) (b : Query.solution Q2) : Query.solution Q2
+'P306.Query.solveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.evalFuel : ℕ → Query.request → Query.solution Q2
+'P306.Query.evalFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.evaluate (q : Query.request) : Query.solution Q2
+'P306.Query.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.probability (q : Query.request) : Q2
+'P306.Query.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.interval (q : Query.request) (ε : ℚ) : ℚ × ℚ
+'P306.Query.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.Recursions (z : Query.request → Query.solution ℝ) : Prop
+'P306.Query.Recursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.weight_val {g : Query.request → Query.solution Q2} {z : Query.request → Query.solution ℝ} {r : Query.request}
+  (hr : Q2.dualVal (g r) = z r) (h : ℕ) (u : Query.Kind) :
+  Q2.pairVal (Query.weight id g h r u) = Query.weight Q2.val z h r u
+'P306.Query.weight_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.product_val (r : Q2) (x y : Q2 × Q2) :
+  Q2.pairVal (Query.product r x y) = Query.product r.val (Q2.pairVal x) (Q2.pairVal y)
+'P306.Query.product_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.lowerTerm_val {g : Query.request → Query.solution Q2} {z : Query.request → Query.solution ℝ}
+  {q : Query.request} (h : ∀ (r : Query.request), Query.rank r < Query.rank q → Q2.dualVal (g r) = z r) (s : Bool)
+  (u : Query.Kind × Query.Kind) : Q2.pairVal (Query.lowerTerm id g q s u) = Query.lowerTerm Q2.val z q s u
+'P306.Query.lowerTerm_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.addMass_val (x y : Q2 × Q2) : Q2.pairVal (Query.addMass x y) = Query.addMass (Q2.pairVal x) (Q2.pairVal y)
+'P306.Query.addMass_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.lowerSum_val {g : Query.request → Query.solution Q2} {z : Query.request → Query.solution ℝ}
+  {q : Query.request} (h : ∀ (r : Query.request), Query.rank r < Query.rank q → Q2.dualVal (g r) = z r) (s : Bool)
+  (us : List (Query.Kind × Query.Kind)) : Q2.pairVal (Query.lowerSum id g q s us) = Query.lowerSum Q2.val z q s us
+'P306.Query.lowerSum_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rhs_val {g : Query.request → Query.solution Q2} {z : Query.request → Query.solution ℝ} {q : Query.request}
+  (h : ∀ (r : Query.request), Query.rank r < Query.rank q → Q2.dualVal (g r) = z r) :
+  Q2.dualVal (Query.rhs id g q) = Query.rhs Q2.val z q
+'P306.Query.rhs_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.solveAt_val {g : Query.request → Query.solution Q2} {z : Query.request → Query.solution ℝ}
+  {q : Query.request} (hz : Query.Recursions z) (hne : q ≠ Query.free)
+  (h : ∀ (r : Query.request), Query.rank r < Query.rank q → Q2.dualVal (g r) = z r) :
+  Q2.dualVal (Query.solveAt q (Query.rhs id g q)) = z q
+'P306.Query.solveAt_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.evalFuel_val {z : Query.request → Query.solution ℝ} (hz : Query.Recursions z) (n : ℕ) (q : Query.request)
+  (h : Query.rank q ≤ n) : Q2.dualVal (Query.evalFuel n q) = z q
+'P306.Query.evalFuel_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.evaluate_val {z : Query.request → Query.solution ℝ} (hz : Query.Recursions z) (q : Query.request) :
+  Q2.dualVal (Query.evaluate q) = z q
+'P306.Query.evaluate_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.unique {z z' : Query.request → Query.solution ℝ} (hz : Query.Recursions z) (hz' : Query.Recursions z') :
+  z = z'
+'P306.Query.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.eventMass (z : Query.request → Query.solution ℝ) (q : Query.request) : ℝ
+'P306.Query.eventMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.probability_val {z : Query.request → Query.solution ℝ} (hz : Query.Recursions z) (q : Query.request) :
+  (Query.probability q).val = Query.eventMass z q
+'P306.Query.probability_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.interval_spec {z : Query.request → Query.solution ℝ} (hz : Query.Recursions z) (q : Query.request)
+  (hp : 0 ≤ Query.eventMass z q) (hp' : Query.eventMass z q ≤ 1) (ε : ℚ) (hε : 0 < ε) :
+  encloses (Query.eventMass z q) (Query.interval q ε) ∧ (Query.interval q ε).2 - (Query.interval q ε).1 < ε
+'P306.Query.interval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainVector (i j : ℕ) : Query.vector
+'P306.Query.chainVector' does not depend on any axioms
+P306.Query.fullTerm (z : Query.request → Query.solution ℝ) (q : Query.request) (s : Bool)
+  (u : Query.Kind × Query.Kind) : ℝ × ℝ
+'P306.Query.fullTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.fullSum (z : Query.request → Query.solution ℝ) (q : Query.request) (s : Bool) : ℝ × ℝ
+'P306.Query.fullSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.V (b : Bool) (q : Query.request) : ℝ
+'P306.Query.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.masses (q : Query.request) : Query.solution ℝ
+'P306.Query.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.signed_masses (q : Query.request) (b : Bool) : Query.signed (Query.masses q) b = (Query.W b q, Query.V b q)
+'P306.Query.signed_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.initial_masses (hv : ∀ (b : Bool), Query.V b Query.free = 1) :
+  Query.masses Query.free = Q2.dualVal Query.base
+'P306.Query.initial_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.event (q : Query.request) : Set Result
+'P306.Query.event' does not depend on any axioms
+P306.Query.atom_event (x : Result) : Query.event (Query.atom x) = {x}
+'P306.Query.atom_event' depends on axioms: [propext, Quot.sound]
+P306.Query.mass_law (q : Query.request) : Query.eventMass Query.masses q = Stop.law (Query.event q)
+'P306.Query.mass_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mass_range (q : Query.request) : 0 ≤ Query.eventMass Query.masses q ∧ Query.eventMass Query.masses q ≤ 1
+'P306.Query.mass_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.exact_law (hz : Query.Recursions Query.masses) (q : Query.request) :
+  Stop.law (Query.event q) = (Query.probability q).val
+'P306.Query.exact_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.certified_law (hz : Query.Recursions Query.masses) (q : Query.request) (ε : ℚ) (hε : 0 < ε) :
+  encloses (Stop.law (Query.event q)) (Query.interval q ε) ∧ (Query.interval q ε).2 - (Query.interval q ε).1 < ε
+'P306.Query.certified_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.certified_atom (hz : Query.Recursions Query.masses) (x : Result) (ε : ℚ) (hε : 0 < ε) :
+  have I := Query.interval (Query.atom x) ε;
+  0 ≤ I.1 ∧ ↑I.1 ≤ Stop.law {x} ∧ Stop.law {x} ≤ ↑I.2 ∧ I.2 ≤ 1 ∧ I.2 - I.1 < ε
+'P306.Query.certified_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mass : Type
+'P306.Query.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rights (s : Bool) (h : ℕ) : List Query.Kind
+'P306.Query.rights' does not depend on any axioms
+P306.Query.lefts (h : ℕ) : List Query.Kind
+'P306.Query.lefts' does not depend on any axioms
+P306.Query.keep (q : Query.request) (d : Bool) (u : Query.Kind) : Query.mass
+'P306.Query.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kept (q : Query.request) (d : Bool) : Query.mass
+'P306.Query.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rho_lt_one : Q2.rho.val < 1
+'P306.Query.rho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.height_pos {q : Query.request} (hne : q ≠ Query.free) : 0 < Query.height q
+'P306.Query.height_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chain_total (h : ℕ) :
+  (List.map (fun n => (Query.chainWeight h n).val) (List.range (h + 1))).sum = 1 + Q2.chainMass.val
+'P306.Query.chain_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.keep_chains (q : Query.request) (d : Bool) (hne : q ≠ Query.free) :
+  (List.map (Query.keep q d) (Query.chains (Query.height q))).sum =
+    if Query.gate q d false then (1 + Q2.chainMass.val, 0) else if Query.gate q d true then (1, 0) else 0
+'P306.Query.keep_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.keep_mixed (q : Query.request) (d t : Bool) :
+  Query.keep q d (Query.Kind.mixed t) =
+    if Query.gate q d false then (if t = true then Q2.tau.val - Q2.chainMass.val else Q2.tau.val, 1) else 0
+'P306.Query.keep_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.keep_empty (q : Query.request) (d : Bool) (hne : q ≠ Query.free) :
+  Query.keep q d (Query.Kind.chain 0) = if Query.gate q d true then (1, 0) else 0
+'P306.Query.keep_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.keep_lefts (q : Query.request) (hne : q ≠ Query.free) :
+  Query.product Q2.rho.val (1, 0) (List.map (Query.keep q true) (Query.lefts (Query.height q))).sum = Query.kept q true
+'P306.Query.keep_lefts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.keep_rights (q : Query.request) (s : Bool) (hne : q ≠ Query.free) :
+  Query.product Q2.rho.val (1, 0) (List.map (Query.keep q false) (Query.rights s (Query.height q))).sum =
+    Query.kept q false
+'P306.Query.keep_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.side (u : Query.Kind × Query.Kind) (d : Bool) : Query.Kind
+'P306.Query.side' does not depend on any axioms
+P306.Query.no_chain_ask (s d : Bool) (n : ℕ) (u : Query.Kind) (i : Fin 8) :
+  (if d = true then Query.planOf s u (Query.Kind.chain n) else Query.planOf s (Query.Kind.chain n) u) i ≠
+    Query.Projection.ask d 0
+'P306.Query.no_chain_ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.same_mixed {q : Query.request} {s : Bool} {u : Query.Kind × Query.Kind} (hne : q ≠ Query.free) (d : Bool)
+  (h : Query.enabled (Query.planOf s u.1 u.2) q ∧ Query.child (Query.planOf s u.1 u.2) q d = q) :
+  ∃ t, Query.side u d = Query.Kind.mixed t
+'P306.Query.same_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.sameTerm (z : Query.request → Query.solution ℝ) (q : Query.request) (d : Bool)
+  (u : Query.Kind × Query.Kind) : Query.mass
+'P306.Query.sameTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.product_comm (x y : Query.mass) (r : ℝ) : Query.product r x y = Query.product r y x
+'P306.Query.product_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.sameTerm_eq {q : Query.request} {z : Query.request → Query.solution ℝ} (hne : q ≠ Query.free)
+  (hz : z Query.free = Q2.dualVal Query.base) (s d : Bool) (u : Query.Kind × Query.Kind) :
+  Query.sameTerm z q d u =
+    if Query.enabled (Query.planOf s u.1 u.2) q ∧ Query.child (Query.planOf s u.1 u.2) q d = q then
+      Query.fullTerm z q s u
+    else 0
+'P306.Query.sameTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.split_term {q : Query.request} {z : Query.request → Query.solution ℝ} (hne : q ≠ Query.free)
+  (hz : z Query.free = Q2.dualVal Query.base) (s : Bool) (u : Query.Kind × Query.Kind) :
+  Query.fullTerm z q s u = Query.lowerTerm Q2.val z q s u + (Query.sameTerm z q false u + Query.sameTerm z q true u)
+'P306.Query.split_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.branches_layout (s : Bool) (h : ℕ) :
+  Query.branches s h =
+    List.map (fun r => (Query.Kind.mixed true, r)) (Query.rights s h) ++
+        List.map (fun r => (Query.Kind.mixed false, r)) (Query.rights s h) ++
+      List.map (fun l => (l, Query.Kind.mixed !s)) (Query.chains h)
+'P306.Query.branches_layout' depends on axioms: [propext, Quot.sound]
+P306.Query.chains_nodup (h : ℕ) : (Query.chains h).Nodup
+'P306.Query.chains_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mixed_not_mem_chains (s : Bool) (h : ℕ) : Query.Kind.mixed s ∉ Query.chains h
+'P306.Query.mixed_not_mem_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rights_nodup (s : Bool) (h : ℕ) : (Query.rights s h).Nodup
+'P306.Query.rights_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.branches_nodup (s : Bool) (h : ℕ) : (Query.branches s h).Nodup
+'P306.Query.branches_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.prod_sum (l : List Query.Kind) (f : Query.Kind → Query.mass) (x : Query.mass) :
+  (List.map (fun k => Query.product Q2.rho.val x (f k)) l).sum =
+    Query.product 1 x (Query.product Q2.rho.val (1, 0) (List.map f l).sum)
+'P306.Query.prod_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.left_sum (q : Query.request) (hne : q ≠ Query.free) (z : Query.request → Query.solution ℝ) (s : Bool) :
+  (List.map (Query.sameTerm z q false) (Query.branches s (Query.height q))).sum =
+    Query.product 1 (Query.signed (z q) true) (Query.kept q false) +
+      Query.product 1 (Query.signed (z q) false) (Query.kept q false)
+'P306.Query.left_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.right_piece (q : Query.request) (z : Query.request → Query.solution ℝ) (s t : Bool) :
+  (List.map (fun r => Query.sameTerm z q true (Query.Kind.mixed t, r)) (Query.rights s (Query.height q))).sum =
+    Query.product Q2.rho.val (Query.signed (z q) !s) (Query.keep q true (Query.Kind.mixed t))
+'P306.Query.right_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.right_sum (q : Query.request) (hne : q ≠ Query.free) (z : Query.request → Query.solution ℝ) (s : Bool) :
+  (List.map (Query.sameTerm z q true) (Query.branches s (Query.height q))).sum =
+    Query.product 1 (Query.signed (z q) !s) (Query.kept q true)
+'P306.Query.right_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.lower_sum_eq (z : Query.request → Query.solution ℝ) (q : Query.request) (s : Bool)
+  (us : List (Query.Kind × Query.Kind)) :
+  Query.lowerSum Q2.val z q s us =
+    (if s = true then (0, 0) else ((Query.twoChains q).val, 0)) + (List.map (Query.lowerTerm Q2.val z q s) us).sum
+'P306.Query.lower_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.full_sum_eq (z : Query.request → Query.solution ℝ) (hz : z Query.free = Q2.dualVal Query.base)
+  (q : Query.request) (hne : q ≠ Query.free) (s : Bool) :
+  Query.fullSum z q s =
+    Query.lowerSum Q2.val z q s (Query.branches s (Query.height q)) +
+      (Query.product 1 (Query.signed (z q) true) (Query.kept q false) +
+          Query.product 1 (Query.signed (z q) false) (Query.kept q false) +
+        Query.product 1 (Query.signed (z q) !s) (Query.kept q true))
+'P306.Query.full_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.rows_to_recursions (z : Query.request → Query.solution ℝ) (hz : z Query.free = Q2.dualVal Query.base)
+  (he : ∀ (q : Query.request), q ≠ Query.free → ∀ (s : Bool), Query.signed (z q) s = Query.fullSum z q s) :
+  Query.Recursions z
+'P306.Query.rows_to_recursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.V_eq (b : Bool) (q : Query.request) : Query.V b q = Renewal.V b (Query.event q)
+'P306.Query.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.V_free (b : Bool) : Query.V b Query.free = 1
+'P306.Query.V_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mass_recursions
+  (hw : ∀ (q : Query.request), q ≠ Query.free → ∀ (s : Bool), Query.W s q = (Query.fullSum Query.masses q s).1)
+  (hv : ∀ (q : Query.request), q ≠ Query.free → ∀ (s : Bool), Query.V s q = (Query.fullSum Query.masses q s).2) :
+  Query.Recursions Query.masses
+'P306.Query.mass_recursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainFits (t : Option ℕ) (n : ℕ) : Prop
+'P306.Query.chainFits' does not depend on any axioms
+P306.Query.chainZeros (q : Query.request) : Bool
+'P306.Query.chainZeros' depends on axioms: [propext]
+P306.Query.chain_iff (q : Query.request) (i j : ℕ) :
+  Query.accepts q (Query.chainVector i j) ↔
+    Query.chainZeros q = true ∧
+      Query.chainFits (q 2) i ∧ Query.chainFits (q 3) j ∧ Query.chainFits (q 4) (i + j) ∧ Query.chainFits (q 5) (i + j)
+'P306.Query.chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.geom_sum (x : Option ℕ) :
+  (∑' (i : ℕ), if Query.chainFits x i then Q2.rho.val ^ i else 0) = (Query.geom x).val
+'P306.Query.geom_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.free_chains_sum (x y : Option ℕ) :
+  (∑' (i : ℕ) (j : ℕ), if Query.chainFits x i ∧ Query.chainFits y j then Q2.rho.val ^ (1 + (i + j)) else 0) =
+    (Q2.rho * Query.geom x * Query.geom y).val
+'P306.Query.free_chains_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainWays (t : ℕ) (x y : Option ℕ) : ℕ
+'P306.Query.chainWays' does not depend on any axioms
+P306.Query.fixed_chains_sum (t : ℕ) (x y : Option ℕ) :
+  (∑' (i : ℕ) (j : ℕ),
+      if Query.chainFits x i ∧ Query.chainFits y j ∧ i + j = t then Q2.rho.val ^ (1 + (i + j)) else 0) =
+    ↑(Query.chainWays t x y) * Q2.rho.val ^ (1 + t)
+'P306.Query.fixed_chains_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.nonneg {a : ℕ → ℝ} (ha : CountConv a) (n : ℕ) : 0 ≤ a n
+'P306.CountConv.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.residual (x : ℝ) : (3 - 2 * √2) * (1 + 3 * x + 2 * (x * x)) - x = 2 * (3 - 2 * √2) * (x - 1 / √2) ^ 2
+'P306.CountConv.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.weighted {a : ℕ → ℝ} (ha : CountConv a) (r : ℝ) (n : ℕ) :
+  a (n + 1) * r ^ (n + 1) =
+    r *
+      ((if n = 0 then 1 else 0) + 3 * (a n * r ^ n) +
+        2 * ∑ i ∈ Finset.range (n + 1), a i * r ^ i * (a (n - i) * r ^ (n - i)))
+'P306.CountConv.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.critical_partial {a : ℕ → ℝ} (ha : CountConv a) (N : ℕ) :
+  ∑ n ∈ Finset.range N, a n * (3 - 2 * √2) ^ n ≤ 1 / √2
+'P306.CountConv.critical_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.critical_summable {a : ℕ → ℝ} (ha : CountConv a) : Summable fun n => a n * (3 - 2 * √2) ^ n
+'P306.CountConv.critical_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.critical_tsum {a : ℕ → ℝ} (ha : CountConv a) : ∑' (n : ℕ), a n * (3 - 2 * √2) ^ n = 1 / √2
+'P306.CountConv.critical_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.ratio_normalize : (3 - 2 * √2) * (3 + 4 * (1 / √2)) = 1
+'P306.ratio_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.gas_summable {a : ℕ → ℝ} {s : ℝ} (ha : CountConv a) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+  Summable fun n => a n * ((3 - 2 * √2) * s) ^ n
+'P306.CountConv.gas_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.gas_tsum_le {a : ℕ → ℝ} {s : ℝ} (ha : CountConv a) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+  ∑' (n : ℕ), a n * ((3 - 2 * √2) * s) ^ n ≤ 1 / √2
+'P306.CountConv.gas_tsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.eval_fixed {a : ℕ → ℝ} (ha : CountConv a) {r : ℝ} (hr : 0 ≤ r) (hf : Summable fun n => a n * r ^ n) :
+  have F := ∑' (n : ℕ), a n * r ^ n;
+  r * (1 + 3 * F + 2 * (F * F)) = F
+'P306.CountConv.eval_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.gas_le_one {a : ℕ → ℝ} {s : ℝ} (ha : CountConv a) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+  (3 - 2 * √2) * s * (3 + 4 * ∑' (n : ℕ), a n * ((3 - 2 * √2) * s) ^ n) ≤ 1
+'P306.CountConv.gas_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.gas_eq {a : ℕ → ℝ} {s : ℝ} (ha : CountConv a) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+  (3 - 2 * √2) * s * (3 + 4 * ∑' (n : ℕ), a n * ((3 - 2 * √2) * s) ^ n) = 1 - √((1 - s) * (1 - (3 - 2 * √2) ^ 2 * s))
+'P306.CountConv.gas_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.gas_bound {a : ℕ → ℝ} {s : ℝ} (ha : CountConv a) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+  1 - (3 - 2 * √2) * s * (3 + 4 * ∑' (n : ℕ), a n * ((3 - 2 * √2) * s) ^ n) ≤ √(1 - s)
+'P306.CountConv.gas_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.half_le_one_sub_pow {m : ℕ} (hm : 1 ≤ m) : 1 / 2 ≤ 1 - (1 - 1 / ↑m) ^ m
+'P306.half_le_one_sub_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.gas_tail {a : ℕ → ℝ} (ha : CountConv a) {m : ℕ} (hm : 1 ≤ m) {p : ℝ}
+  (h :
+    have s := 1 - 1 / ↑m;
+    p * (1 - s ^ m) ≤ 2 / (3 - 2 * √2) * (1 - (3 - 2 * √2) * s * (3 + 4 * ∑' (n : ℕ), a n * ((3 - 2 * √2) * s) ^ n))) :
+  p ≤ 4 / ((3 - 2 * √2) * √↑m)
+'P306.CountConv.gas_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.ratio_root : 0 < 3 - 2 * √2 ∧ 3 * (3 - 2 * √2) < 1 ∧ (3 - 2 * √2) ^ 2 = 6 * (3 - 2 * √2) - 1
+'P306.ratio_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountRec.bounds {a : ℕ → ℝ} (ha : CountRec a) (k : ℕ) :
+  0 < a (k + 1) ∧ 3 * a (k + 1) ≤ a (k + 2) ∧ a (k + 2) * (3 - 2 * √2) < a (k + 1)
+'P306.CountRec.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountRec.pos {a : ℕ → ℝ} (ha : CountRec a) {n : ℕ} (hn : 1 ≤ n) : 0 < a n
+'P306.CountRec.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountRec.lower {a : ℕ → ℝ} (ha : CountRec a) {n d : ℕ} (hd : d < n) : a n * (3 - 2 * √2) ^ d ≤ a (n - d)
+'P306.CountRec.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.series {a : ℕ → ℝ} (ha : CountConv a) :
+  PowerSeries.mk a = PowerSeries.X * (1 + 3 * PowerSeries.mk a + 2 * (PowerSeries.mk a * PowerSeries.mk a))
+'P306.CountConv.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.differential (f : PowerSeries ℝ) (h : f = PowerSeries.X * (1 + 3 * f + 2 * (f * f))) :
+  PowerSeries.X * (PowerSeries.derivative ℝ) f - 6 * (PowerSeries.X * (PowerSeries.X * (PowerSeries.derivative ℝ) f)) +
+      PowerSeries.X * (PowerSeries.X * (PowerSeries.X * (PowerSeries.derivative ℝ) f)) =
+    -f + 3 * (PowerSeries.X * f) + 2 * PowerSeries.X
+'P306.CountConv.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv.toRec {a : ℕ → ℝ} (ha : CountConv a) : CountRec a
+'P306.CountConv.toRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Move.weight {b : Bool} (s : ℝ) (m : Move b) : ℝ
+'P306.Move.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Move.weight_nonneg {b : Bool} {s : ℝ} (hs : 0 ≤ s) (m : Move b) : 0 ≤ Move.weight s m
+'P306.Move.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Move.hasSum_weight (b : Bool) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+  HasSum (Move.weight s) ((3 - 2 * √2) * s * (3 + 4 * ∑' (n : ℕ), a n * ((3 - 2 * √2) * s) ^ n))
+'P306.Move.hasSum_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Move.positive_unique {t u : P306.Tree} (ht : t.legal) (hu : u.legal) (hn : ¬neg t) (hm : ¬neg u)
+  (he : t.count = u.count) : t = u
+'P306.Move.positive_unique' depends on axioms: [propext, Quot.sound]
+P306.Move.win_lower (b d : Bool) : 3 - 2 * √2 ≤ ∑' (m : Move b), if Move.win d m then Move.weight 1 m else 0
+'P306.Move.win_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.provedRate : TVBound
+'P306.provedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.uniformly_all : TendstoUniformly finiteLaw Stop.law atTop
+'P306.uniformly_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mem_queryTrees {b : Bool} {q : Query.request} {n : ℕ} {t : P306.Tree} :
+  t ∈ Query.queryTrees b q n ↔ Query.matchesW b q t ∧ t.count = n
+'P306.Query.mem_queryTrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_summable (b : Bool) (q : Query.request) :
+  Summable fun n => ↑(Query.queryTrees b q n).card * (3 - 2 * √2) ^ n
+'P306.Query.W_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_bound (b : Bool) (q : Query.request) : 0 ≤ Query.W b q ∧ Query.W b q ≤ 1 / √2
+'P306.Query.W_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_hasSum (b : Bool) (q : Query.request) :
+  HasSum (fun t => if Query.matchesW b q t then (3 - 2 * √2) ^ t.count else 0) (Query.W b q)
+'P306.Query.W_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.leftChain_spec (n : ℕ) : (Query.leftChain n).legal ∧ ¬neg (Query.leftChain n) ∧ (Query.leftChain n).count = n
+'P306.Query.leftChain_spec' depends on axioms: [propext]
+P306.Query.chain_only {t : P306.Tree} (ht : t.legal) (hn : ¬neg t) : t = Query.leftChain t.count
+'P306.Query.chain_only' depends on axioms: [propext, Quot.sound]
+P306.Query.positive_split (n : ℕ) :
+  roots true (n + 1) = insert (Query.leftChain (n + 1)) (Query.queryTrees true Query.free (n + 1))
+'P306.Query.positive_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_free_false : Query.W false Query.free = 1 / √2
+'P306.Query.W_free_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_free_true : Query.W true Query.free = 1 / √2 - (3 - 2 * √2) / (1 - (3 - 2 * √2))
+'P306.Query.W_free_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_free (b : Bool) : Query.W b Query.free = 1 / √2 - if b = true then (3 - 2 * √2) / (1 - (3 - 2 * √2)) else 0
+'P306.Query.W_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_base : (Query.W true Query.free, Query.W false Query.free) = Q2.pairVal Query.base.1
+'P306.Query.W_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_signed (b : Bool) : Query.W b Query.free = (Query.signed Query.base b).1.val
+'P306.Query.W_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.saturated_chain (h : ℕ) : HasSum (fun k => (3 - 2 * √2) ^ (h + k)) (Query.chainWeight h h).val
+'P306.Query.saturated_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.finite_trees (n : ℕ) : {t | t.legal ∧ t.count = n}.Finite
+'P306.finite_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.mem_trees {n : ℕ} {t : P306.Tree} : t ∈ trees n ↔ t.legal ∧ t.count = n
+'P306.mem_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.trees_zero : trees 0 = {P306.Tree.nil}
+'P306.trees_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.mem_roots {b : Bool} {n : ℕ} {t : P306.Tree} : t ∈ roots b n ↔ (t.legal ∧ t.count = n) ∧ Tree.rootIs b t
+'P306.mem_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.roots_flip (b : Bool) (n : ℕ) : Finset.image Tree.flipSign (roots b n) = roots (!b) n
+'P306.roots_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.card_roots (b : Bool) (n : ℕ) : ↑(roots b n).card = a n
+'P306.card_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.trees_union (n : ℕ) (hn : 0 < n) : trees n = roots true n ∪ roots false n
+'P306.trees_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.card_trees (n : ℕ) (hn : 0 < n) : ↑(trees n).card = 2 * a n
+'P306.card_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.mem_rights {b : Bool} {n : ℕ} {t : P306.Tree} : t ∈ rights b n ↔ (t.legal ∧ t.count = n) ∧ Tree.accepts b t
+'P306.mem_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.blocks_disjoint (b : Bool) (n : ℕ) : (↑(Finset.range (n + 1))).PairwiseDisjoint fun i => nodeBlock b i (n - i)
+'P306.blocks_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.roots_blocks (b : Bool) (n : ℕ) : roots b (n + 1) = (Finset.range (n + 1)).biUnion fun i => nodeBlock b i (n - i)
+'P306.roots_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.a_zero : a 0 = 0
+'P306.a_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.a_product (n : ℕ) :
+  a (n + 1) =
+    ∑ i ∈ Finset.range (n + 1), ((if i = 0 then 1 else 0) + 2 * a i) * ((if n - i = 0 then 1 else 0) + a (n - i))
+'P306.a_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.a_step (n : ℕ) : a (n + 1) = (if n = 0 then 1 else 0) + 3 * a n + 2 * ∑ i ∈ Finset.range (n + 1), a i * a (n - i)
+'P306.a_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.ha : CountConv a
+'P306.ha' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kindMass_nonneg (h : ℕ) (k : Query.Kind) (q : Query.request) : 0 ≤ Query.kindMass h k q
+'P306.Query.kindMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mixed_hasSum (h : ℕ) (b : Bool) (q : Query.request) :
+  HasSum (Query.kindMass h (Query.Kind.mixed b) q) (Query.W b q)
+'P306.Query.mixed_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_chain_iff (h n : ℕ) (t : P306.Tree) :
+  t.legal ∧ Query.kind h t = Query.Kind.chain n ↔ ∃ m, min m h = n ∧ Query.leftChain m = t
+'P306.Query.kind_chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.leftChain_injective : Function.Injective Query.leftChain
+'P306.Query.leftChain_injective' depends on axioms: [propext]
+P306.Query.chain_hasSum {h n : ℕ} (hn : n ≤ h) :
+  HasSum (Query.kindMass h (Query.Kind.chain n) Query.free) (Query.chainWeight h n).val
+'P306.Query.chain_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_hasSum {z : Query.request → Query.solution ℝ} (hz : Query.actualW z) {h : ℕ} {k : Query.Kind}
+  (hk : Query.fits h k) {q : Query.request} (hf : ¬Query.mixedKind k → q = Query.free) :
+  HasSum (Query.kindMass h k q) (Query.weight Q2.val z h q k).1
+'P306.Query.kind_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.skip_chain (q : Query.request) (s : Bool) (k : Query.Kind) (n : ℕ) :
+  Query.child (Query.planOf s (Query.Kind.chain n) k) q false = Query.free ∧
+    Query.child (Query.planOf s k (Query.Kind.chain n)) q true = Query.free
+'P306.Query.skip_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mem_branches (s : Bool) (h : ℕ) (l r : Query.Kind) :
+  (l, r) ∈ (Query.branches s h).toFinset ↔
+    Query.fits h l ∧ Query.fits h r ∧ r.root ≠ some s ∧ (Query.mixedKind l ∨ Query.mixedKind r)
+'P306.Query.mem_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_fits (h : ℕ) (t : P306.Tree) : Query.fits h (Query.kind h t)
+'P306.Query.kind_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.mixed_iff (h : ℕ) (t : P306.Tree) : Query.mixedKind (Query.kind h t) ↔ neg t
+'P306.Query.mixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_accepts {h : ℕ} (hh : 0 < h) (s : Bool) (t : P306.Tree) :
+  (Query.kind h t).root ≠ some s ↔ Tree.accepts s t
+'P306.Query.kind_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.branch_iff {h : ℕ} (hh : 0 < h) (s : Bool) (l r : P306.Tree) :
+  (Query.kind h l, Query.kind h r) ∈ (Query.branches s h).toFinset ↔ Tree.accepts s r ∧ (neg l ∨ neg r)
+'P306.Query.branch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.positive_height {q : Query.request} (hne : q ≠ Query.free) : 0 < Query.height q
+'P306.Query.positive_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.node_hasSum (s : Bool) (q : Query.request) : HasSum (Query.nodeMass s q) (Query.W s q)
+'P306.Query.node_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.group_iff (s : Bool) {q : Query.request} (hq : q ≠ Query.free) {u : Query.Kind × Query.Kind}
+  (hu : u ∈ (Query.branches s (Query.height q)).toFinset) (l r : P306.Tree) :
+  (Query.kind (Query.height q) l, Query.kind (Query.height q) r) = u ∧ Query.matchesW s q (P306.Tree.node s l r) ↔
+    have p := Query.planOf s u.1 u.2;
+    Query.enabled p q ∧
+      (l.legal ∧ Query.kind (Query.height q) l = u.1 ∧ Query.accepts (Query.child p q false) l.X) ∧
+        r.legal ∧ Query.kind (Query.height q) r = u.2 ∧ Query.accepts (Query.child p q true) r.X
+'P306.Query.group_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.group_hasSum {z : Query.request → Query.solution ℝ} (hz : Query.actualW z) (s : Bool) {q : Query.request}
+  (hq : q ≠ Query.free) {u : Query.Kind × Query.Kind} (hu : u ∈ (Query.branches s (Query.height q)).toFinset) :
+  HasSum (Query.groupMass s q u) (Query.fullTerm z q s u).1
+'P306.Query.group_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.split_nodeMass (s : Bool) {q : Query.request} (hq : q ≠ Query.free) (v : P306.Tree × P306.Tree) :
+  Query.nodeMass s q v =
+    Query.chainPairMass s q v + ∑ u ∈ (Query.branches s (Query.height q)).toFinset, Query.groupMass s q u v
+'P306.Query.split_nodeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainPair_summable (s : Bool) (q : Query.request) : Summable (Query.chainPairMass s q)
+'P306.Query.chainPair_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_groups {z : Query.request → Query.solution ℝ} (hz : Query.actualW z) (s : Bool) {q : Query.request}
+  (hq : q ≠ Query.free) :
+  Query.W s q =
+    ∑' (v : P306.Tree × P306.Tree), Query.chainPairMass s q v +
+      ∑ u ∈ (Query.branches s (Query.height q)).toFinset, (Query.fullTerm z q s u).1
+'P306.Query.W_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.leftChain_prefix (d : Bool) (o : Order) (n : ℕ) (v : List Bool) :
+  Tree.run (word d o (Query.leftChain n) ++ v) = n + Tree.run v
+'P306.Query.leftChain_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainPair_vector (i j : ℕ) :
+  (P306.Tree.node false (Query.leftChain i) (Query.leftChain j)).X = Query.chainVector i j
+'P306.Query.chainPair_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.positive_chainPair_zero (q : Query.request) :
+  ∑' (v : P306.Tree × P306.Tree), Query.chainPairMass true q v = 0
+'P306.Query.positive_chainPair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainPair_value (q : Query.request) (i j : ℕ) :
+  Query.chainPairMass false q (Query.leftChain i, Query.leftChain j) =
+    if Query.accepts q (Query.chainVector i j) then Q2.rho.val ^ (1 + (i + j)) else 0
+'P306.Query.chainPair_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.negative_chainPair (q : Query.request) :
+  ∑' (v : P306.Tree × P306.Tree), Query.chainPairMass false q v =
+    ∑' (i : ℕ) (j : ℕ), if Query.accepts q (Query.chainVector i j) then Q2.rho.val ^ (1 + (i + j)) else 0
+'P306.Query.negative_chainPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W_masses {q : Query.request} (hq : q ≠ Query.free) (hc : Query.chainFormula q) :
+  (Query.masses q).1 = ((Query.fullSum Query.masses q true).1, (Query.fullSum Query.masses q false).1)
+'P306.Query.W_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.Safe.pair {α β : Type} {s : Finset α} {t : Finset β} {u : α → List Bool} {v : β → List Bool}
+  (hu : Tail.Safe s u) (hv : Tail.Safe t v) {m : ℕ} (hm : ∀ x ∈ s, (u x).length = m) :
+  Tail.Safe (s ×ˢ t) fun p => u p.1 ++ v p.2
+'P306.Tail.Safe.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.Safe.cover {α β : Type} [DecidableEq β] {s : Finset α} {t : Finset β} {u : α → List Bool} {v : β → List Bool}
+  (hu : Tail.Safe s u) (f : α → β) (hc : s.card ≤ t.card)
+  (hf : ∀ y ∈ t, ∃ x ∈ s, f x = y ∧ Tree.run (v y) ≤ Tree.run (u x)) : Tail.Safe t v
+'P306.Tail.Safe.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.safe_blocks {α : Type} [DecidableEq α] {s : Finset ℕ} {f : ℕ → Finset α} {u : α → List Bool}
+  (hd : (↑s).PairwiseDisjoint f) (hf : ∀ i ∈ s, Tail.Safe (f i) u) : Tail.Safe (s.biUnion f) u
+'P306.Tail.safe_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.safe_sign : Tail.Safe Finset.univ fun b => [b]
+'P306.Tail.safe_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.card_block (i j : ℕ) : (Tail.block i j).card = 2 * (trees i).card * (rights true j).card
+'P306.Tail.card_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.right_inL (j : ℕ) (ih : ∀ i < j, Tail.Safe (trees i) Tail.inL) : Tail.Safe (rights true j) Tail.inL
+'P306.Tail.right_inL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.forward (n : ℕ) : Tail.Safe (trees n) Tail.top ∧ Tail.Safe (trees n) Tail.inL
+'P306.Tail.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.forced {b : Bool} {r : P306.Tree} {j : ℕ} (hj : 0 < j) (hr : r ∈ rights b j) :
+  r ∈ trees j ∧ r ≠ P306.Tree.nil ∧ Tail.parentOf r = b
+'P306.Tail.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.backwards (w : P306.Tree → List Bool) (leftFirst rootFirst : Bool) (hnil : w P306.Tree.nil = [])
+  (hlen : ∀ (t : P306.Tree), (w t).length = t.count)
+  (hzero :
+    ∀ (b : Bool) (l : P306.Tree),
+      w (P306.Tree.node b l P306.Tree.nil) = if rootFirst = true then [b] ++ w l else w l ++ [b])
+  (hpos :
+    ∀ (l r : P306.Tree),
+      r ≠ P306.Tree.nil →
+        Tree.run (w (P306.Tree.node (Tail.parentOf r) l r)) ≤
+          Tree.run (if leftFirst = true then w l ++ w r else w r ++ w l))
+  (n : ℕ) : Tail.Safe (trees n) w
+'P306.Tail.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.safe_inR (n : ℕ) : Tail.Safe (trees n) Tail.inR
+'P306.Tail.safe_inR' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.safe_postL (n : ℕ) : Tail.Safe (trees n) Tail.postL
+'P306.Tail.safe_postL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.safe_postR (n : ℕ) : Tail.Safe (trees n) Tail.postR
+'P306.Tail.safe_postR' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.five {t : P306.Tree} (ht : t.legal) {h : ℕ} (hi : ∃ i, h ≤ t.X i) :
+  h ≤ Tree.run (Tail.top t) ∨
+    h ≤ Tree.run (Tail.inL t) ∨ h ≤ Tree.run (Tail.inR t) ∨ h ≤ Tree.run (Tail.postL t) ∨ h ≤ Tree.run (Tail.postR t)
+'P306.Tail.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.finite_card_tail (n h : ℕ) : {t ∈ trees n | ∃ i, h ≤ t.X i}.card * 2 ^ h ≤ 5 * (trees n).card
+'P306.Tail.finite_card_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.finite_tail (n h : ℕ) (hn : 0 < n) : finiteLaw n {x | ∃ i, h ≤ x i} ≤ 5 / 2 ^ h
+'P306.finite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.finite_tail_min (n h : ℕ) (hn : 0 < n) : finiteLaw n {x | ∃ i, h ≤ x i} ≤ min 1 (5 / 2 ^ h)
+'P306.finite_tail_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.law_uniform_bound (E : Set Result) (c : ℝ) (h : ∀ (n : ℕ), 0 < n → finiteLaw n E ≤ c) : Stop.law E ≤ c
+'P306.Stop.law_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.law_tail (h : ℕ) : Stop.law {x | ∃ i, h ≤ x i} ≤ min 1 (5 / 2 ^ h)
+'P306.Stop.law_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.uniform_one (n : ℕ) (hn : 0 < n) (E : Set Result) : |finiteLaw n E - Stop.law E| ≤ 1
+'P306.uniform_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.event_le_tv (n : ℕ) (hn : 0 < n) (E : Set Result) : |finiteLaw n E - Stop.law E| ≤ totalVariation n
+'P306.event_le_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_bound (H : TVBound) (n : ℕ) (hn : 0 < n) : totalVariation n ≤ min 1 (tvRate n)
+'P306.tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_threshold {ε : ℝ} (he : 0 < ε) {n : ℕ} (hn : ⌈1152 / ε ^ 2⌉₊ ≤ n) : 0 < n ∧ tvRate n < ε
+'P306.tv_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_epsilon (H : TVBound) {ε : ℝ} (he : 0 < ε) {n : ℕ} (hn : ⌈1152 / ε ^ 2⌉₊ ≤ n) : totalVariation n < ε
+'P306.tv_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_tendsto (H : TVBound) : Tendsto totalVariation atTop (𝓝 0)
+'P306.tv_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.uniform_law (H : TVBound) : TendstoUniformly finiteLaw Stop.law atTop
+'P306.uniform_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_rational (H : TVBound) {ε : ℚ} (he : 0 < ε) {n : ℕ} (hn : ⌈1152 / ε ^ 2⌉₊ ≤ n) : totalVariation n < ↑ε
+'P306.tv_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tree.breadth_recovery (t : P306.Tree) (h : t.legal) :
+  t.q ≤ t.p ∧ Tree.bfs false t = min t.p (t.q + 1) ∧ Tree.bfs true t = t.q
+'P306.Tree.breadth_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.unique_completion (fs gs : List Frame) (x y : P306.Tree) (hf : firstStop fs) (hg : firstStop gs)
+  (hx : cost fs < x.count) (hy : cost gs < y.count) (eq : plug fs x = plug gs y) : fs = gs ∧ x = y
+'P306.unique_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.same_vector (fs : List Frame) (x y : P306.Tree) (h : doneAt fs) (hx : (plug fs x).legal) (hy : (plug fs y).legal) :
+  (plug fs x).X = (plug fs y).X
+'P306.same_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.dominate (n : ℕ) (hn : 0 < n) (E : Set Result) (S : Finset Stop)
+  (hS : ∀ s ∈ S, 2 * cost s.path < n ∧ s.seen ∈ E) : ∑ s ∈ S, s.mass ≤ finiteLaw n E
+'P306.Stop.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.summable_mass : Summable Stop.mass
+'P306.Stop.summable_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.recover {z : ℝ} (w : State.Wins) (hz : 0 ≤ z) (hz' : z ≤ 1) (k : ℕ) (p : State) :
+  State.stake z p * (1 - p.holes * ((1 - stepGF z) / (3 - 2 * √2) + (1 - (3 - 2 * √2)) ^ k)) ≤ State.value z p
+'P306.State.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.lower {z : ℝ} (w : State.Wins) (hz : 0 ≤ z) (hz' : z ≤ 1) :
+  1 - 2 / (3 - 2 * √2) * (1 - stepGF z) ≤ ∑' (s : Stop), charge z s
+'P306.State.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.stop_deficit (n m : ℕ) (hm : m = (n + 1) / 2) (z : ℝ) (hz : 0 ≤ z) (hz' : z ≤ 1) :
+  Stop.excess n * (1 - z ^ m) ≤ 2 / (3 - 2 * √2) * (1 - stepGF z)
+'P306.stop_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tv_rate (n : ℕ) (hn : 0 < n) (E : Set Result) : |finiteLaw n E - Stop.law E| ≤ 4 / ((3 - 2 * √2) * √↑((n + 1) / 2))
+'P306.tv_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountConv (a : ℕ → ℝ) : Prop
+'P306.CountConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.CountRec (a : ℕ → ℝ) : Prop
+'P306.CountRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Frame : Type
+'P306.Frame' does not depend on any axioms
+P306.Frame.put (f : Frame) (x : P306.Tree) : P306.Tree
+'P306.Frame.put' does not depend on any axioms
+P306.Frame.side (self : Frame) : P306.Tree
+'P306.Frame.side' does not depend on any axioms
+P306.Frame.sign (self : Frame) : Bool
+'P306.Frame.sign' does not depend on any axioms
+P306.JointClaim : Prop
+'P306.JointClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Move (b : Bool) : Type
+'P306.Move' does not depend on any axioms
+P306.Move.frame {b : Bool} (m : Move b) : Frame
+'P306.Move.frame' does not depend on any axioms
+P306.Move.side {b : Bool} (self : Move b) : P306.Tree
+'P306.Move.side' does not depend on any axioms
+P306.Move.win {b : Bool} (d : Bool) (m : Move b) : Prop
+'P306.Move.win' does not depend on any axioms
+P306.Order : Type
+'P306.Order' does not depend on any axioms
+P306.Q2.a (self : Q2) : ℚ
+'P306.Q2.a' does not depend on any axioms
+P306.Query.Projection.base (n : ℕ) : Query.Projection
+'P306.Query.Projection.base' does not depend on any axioms
+P306.Query.Recursions.initial {z : Query.request → Query.solution ℝ} (self : Query.Recursions z) :
+  z Query.free = Q2.dualVal Query.base
+'P306.Query.Recursions.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.W (b : Bool) (q : Query.request) : ℝ
+'P306.Query.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.actualW (z : Query.request → Query.solution ℝ) : Prop
+'P306.Query.actualW' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.add_share (q : Query.request) (b : Bool) (u : Query.Kind × Query.Kind) :
+  Query.share q b false u + Query.share q b true u = (Query.fullTerm Query.masses q b u).2
+'P306.Query.add_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.all_pos_bfs (l : P306.Tree) (hl : l.legal) (hn : ¬neg l) (d : Bool) : Tree.bfs d l = l.count
+'P306.Query.all_pos_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.base_rep {h : ℕ} {x : Bool → ℕ} : Query.rep h x (Query.Projection.base 0) []
+'P306.Query.base_rep' does not depend on any axioms
+P306.Query.bfs_rep (b : Bool) (l r : P306.Tree) (i : Fin 8) (hi : 6 ≤ ↑i) (k : ℕ) (hk : 0 < k)
+  (hl : (P306.Tree.node b l r).legal) :
+  min (Query.assemble (Query.planOf b (Query.kind k l) (Query.kind k r)) (Query.subvector l r) i) k =
+    min ((P306.Tree.node b l r).X i) k
+'P306.Query.bfs_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainFormula (q : Query.request) : Prop
+'P306.Query.chainFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.chainPairMass (s : Bool) (q : Query.request) (v : P306.Tree × P306.Tree) : ℝ
+'P306.Query.chainPairMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.child_rep {h : ℕ} {x : Bool → ℕ} {p : Query.Projection} {w : List Bool} (d : Bool) (t : P306.Tree) (a : Bool)
+  (o : Order) (hx : x d = Tree.run (word a o t)) (e : Query.rep h x p w) :
+  Query.rep h x (Query.Kind.prepend d p (Query.kind h t)) (word a o t ++ w)
+'P306.Query.child_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.contrib (q : Query.request) (b d : Bool) (u : Query.Kind × Query.Kind) (m : Move b) : ℝ
+'P306.Query.contrib' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.contrib_eq (q : Query.request) (b d : Bool) (u : Query.Kind × Query.Kind) (m : Move b) :
+  Query.contrib q b d u m =
+    if m.dir = d ∧ u = Query.orient m.dir m.next (Query.kind (Query.height q) m.side) then Query.vstep q b m else 0
+'P306.Query.contrib_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.contrib_sum (q : Query.request) (hne : q ≠ Query.free) (b d : Bool) (u : Query.Kind × Query.Kind)
+  (hu : u ∈ (Query.branches b (Query.height q)).toFinset) : HasSum (Query.contrib q b d u) (Query.share q b d u)
+'P306.Query.contrib_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.coord (l r : P306.Tree) (i : Fin 8) (d : Bool) : ℕ
+'P306.Query.coord' does not depend on any axioms
+P306.Query.dfs_rep (b : Bool) (l r : P306.Tree) (i : Fin 8) (hi : ↑i < 6) (k : ℕ) :
+  min (Query.assemble (Query.planOf b (Query.kind k l) (Query.kind k r)) (Query.subvector l r) i) k =
+    min ((P306.Tree.node b l r).X i) k
+'P306.Query.dfs_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.fill (s : Stop) : P306.Tree
+'P306.Query.fill' does not depend on any axioms
+P306.Query.fill_kind (h : ℕ) {b : Bool} (s : S b) : Query.kind h (Query.fill ↑s) = Query.Kind.mixed b
+'P306.Query.fill_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.fill_legal (s : Stop) : (Query.fill s).legal
+'P306.Query.fill_legal' depends on axioms: [propext]
+P306.Query.fill_neg (s : Stop) : neg (Query.fill s)
+'P306.Query.fill_neg' depends on axioms: [propext, Quot.sound]
+P306.Query.fill_root {b : Bool} (s : S b) : Tree.rootIs b (Query.fill ↑s)
+'P306.Query.fill_root' does not depend on any axioms
+P306.Query.fit_root (h : ℕ) (hh : 0 < h) (x : P306.Tree) (b : Bool) : (Query.kind h x).root ≠ some b ↔ Tree.accepts b x
+'P306.Query.fit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.fits (h : ℕ) : Query.Kind → Prop
+'P306.Query.fits' does not depend on any axioms
+P306.Query.free_negative (n : ℕ) : Query.queryTrees false Query.free n = roots false n
+'P306.Query.free_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.groupMass (s : Bool) (q : Query.request) (u : Query.Kind × Query.Kind) (v : P306.Tree × P306.Tree) : ℝ
+'P306.Query.groupMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.inserted (q : Query.request) (hne : q ≠ Query.free) (b : Bool) (m : Move b) :
+  Query.orient m.dir m.next (Query.kind (Query.height q) m.side) ∈ (Query.branches b (Query.height q)).toFinset
+'P306.Query.inserted' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind (h : ℕ) (t : P306.Tree) : Query.Kind
+'P306.Query.kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kindMass (h : ℕ) (k : Query.Kind) (q : Query.request) (t : P306.Tree) : ℝ
+'P306.Query.kindMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_mixed (h : ℕ) (t : P306.Tree) (b : Bool) :
+  Query.kind h t = Query.Kind.mixed b ↔ neg t ∧ Query.sign t = b
+'P306.Query.kind_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_nil (h : ℕ) : Query.kind h P306.Tree.nil = Query.Kind.chain 0
+'P306.Query.kind_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_root {h : ℕ} (hh : 0 < h) (t : P306.Tree) :
+  (Query.kind h t).root =
+    match t with
+    | P306.Tree.nil => none
+    | P306.Tree.node b left right => some b
+'P306.Query.kind_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.kind_zero {h : ℕ} (hh : 0 < h) (t : P306.Tree) : Query.kind h t = Query.Kind.chain 0 ↔ t = P306.Tree.nil
+'P306.Query.kind_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.last_rep {h : ℕ} {x : Bool → ℕ} (d : Bool) (t : P306.Tree) (a : Bool) (o : Order)
+  (hx : x d = Tree.run (word a o t)) :
+  Query.rep h x (Query.Kind.prepend d (Query.Projection.base 0) (Query.kind h t)) (word a o t)
+'P306.Query.last_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.leftChain : ℕ → P306.Tree
+'P306.Query.leftChain' does not depend on any axioms
+P306.Query.matchesW (b : Bool) (q : Query.request) (t : P306.Tree) : Prop
+'P306.Query.matchesW' does not depend on any axioms
+P306.Query.mixedKind : Query.Kind → Prop
+'P306.Query.mixedKind' does not depend on any axioms
+P306.Query.nodeMass (s : Bool) (q : Query.request) (v : P306.Tree × P306.Tree) : ℝ
+'P306.Query.nodeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.orient (d t : Bool) (k : Query.Kind) : Query.Kind × Query.Kind
+'P306.Query.orient' does not depend on any axioms
+P306.Query.orient_allowed (h : ℕ) (hh : 0 < h) (b d t : Bool) (k : Query.Kind)
+  (u : Query.orient d t k ∈ (Query.branches b h).toFinset) :
+  Query.fits h k ∧ ∀ (x : P306.Tree), Query.kind h x = k → if d = true then t ≠ b else Tree.accepts b x
+'P306.Query.orient_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.pass_base (d : Bool) (n : ℕ) (v : Option ℕ) : Query.Projection.pass d (Query.Projection.base n) v = none
+'P306.Query.pass_base' depends on axioms: [propext]
+P306.Query.pass_other (k : Query.Kind) (p : Query.Projection) (d e : Bool) (v : Option ℕ) (he : d ≠ e)
+  (hp : Query.Projection.pass d p v = none) : Query.Projection.pass d (Query.Kind.prepend e p k) v = none
+'P306.Query.pass_other' depends on axioms: [propext]
+P306.Query.pass_root (p : Query.Projection) (d s : Bool) (v : Option ℕ) (hp : Query.Projection.pass d p v = none) :
+  Query.Projection.pass d (Query.rootStep s p) v = none
+'P306.Query.pass_root' depends on axioms: [propext]
+P306.Query.pass_shift (p : Query.Projection) (d : Bool) (v : Option ℕ) (n : ℕ)
+  (hp : Query.Projection.pass d p v = none) : Query.Projection.pass d (Query.Projection.shift n p) v = none
+'P306.Query.pass_shift' depends on axioms: [propext]
+P306.Query.positive_card (n : ℕ) : (Query.queryTrees true Query.free (n + 1)).card + 1 = (roots true (n + 1)).card
+'P306.Query.positive_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.queryTrees (b : Bool) (q : Query.request) (n : ℕ) : Finset P306.Tree
+'P306.Query.queryTrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.query_bound (b : Bool) (q : Query.request) (n : ℕ) :
+  ↑(Query.queryTrees b q n).card * (3 - 2 * √2) ^ n ≤ a n * (3 - 2 * √2) ^ n
+'P306.Query.query_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.read_shift (x : Bool → ℕ) (n : ℕ) (p : Query.Projection) :
+  Query.Projection.read x (Query.Projection.shift n p) = n + Query.Projection.read x p
+'P306.Query.read_shift' depends on axioms: [propext]
+P306.Query.rep (h : ℕ) (x : Bool → ℕ) (p : Query.Projection) (w : List Bool) : Prop
+'P306.Query.rep' does not depend on any axioms
+P306.Query.root_rep {h : ℕ} {x : Bool → ℕ} {p : Query.Projection} {w : List Bool} (b : Bool) (e : Query.rep h x p w) :
+  Query.rep h x (Query.rootStep b p) (b :: w)
+'P306.Query.root_rep' depends on axioms: [propext, Quot.sound]
+P306.Query.run_ok (u v : List Bool) (h : false ∉ u) : Tree.run (u ++ v) = u.length + Tree.run v
+'P306.Query.run_ok' depends on axioms: [propext, Quot.sound]
+P306.Query.sat_height (q : Query.request) (hne : q ≠ Query.free) : 0 < Query.height q
+'P306.Query.sat_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.share (q : Query.request) (b d : Bool) (u : Query.Kind × Query.Kind) : ℝ
+'P306.Query.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.sign : P306.Tree → Bool
+'P306.Query.sign' does not depend on any axioms
+P306.Query.skip_side (q : Query.request) (b d t : Bool) (k : Query.Kind) (hk : ¬Query.mixedKind k) :
+  (Query.child (Query.markedPlan b d t k) q !d) = Query.free
+'P306.Query.skip_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.subvector (l r : P306.Tree) (d : Bool) : Query.vector
+'P306.Query.subvector' does not depend on any axioms
+P306.Query.vPart (q : Query.request) (b d t : Bool) (k : Query.Kind) (m : Move b) : ℝ
+'P306.Query.vPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.vTotal (q : Query.request) (b d t : Bool) (k : Query.Kind) : ℝ
+'P306.Query.vTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.vpart_sum (q : Query.request) (hne : q ≠ Query.free) (b d t : Bool) (k : Query.Kind)
+  (u : Query.orient d t k ∈ (Query.branches b (Query.height q)).toFinset) :
+  HasSum (Query.vPart q b d t k) (Query.vTotal q b d t k)
+'P306.Query.vpart_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.vstep (q : Query.request) (b : Bool) (m : Move b) : ℝ
+'P306.Query.vstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Query.word_count (d : Bool) (o : Order) (t : P306.Tree) : (word d o t).length = t.count
+'P306.Query.word_count' depends on axioms: [propext, Quot.sound]
+P306.Renewal.Joint (b : Bool) : Type
+'P306.Renewal.Joint' does not depend on any axioms
+P306.Renewal.V (b : Bool) (E : Set Result) : ℝ
+'P306.Renewal.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.V_univ (b : Bool) : Renewal.V b Set.univ = 1
+'P306.Renewal.V_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.area {b : Bool} (s : S b) (x : Renewal.Joint b) : ℝ
+'P306.Renewal.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.area_lower {b : Bool} (s : S b) : 2 * (↑s).mass ≤ ∑' (x : Renewal.Joint b), Renewal.area s x
+'P306.Renewal.area_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.area_nonneg {b : Bool} (s : S b) (x : Renewal.Joint b) : 0 ≤ Renewal.area s x
+'P306.Renewal.area_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.area_sum {b : Bool} (s : S b) : Summable (Renewal.area s)
+'P306.Renewal.area_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.covers {b : Bool} (s : S b) (x : Renewal.Joint b) : Prop
+'P306.Renewal.covers' does not depend on any axioms
+P306.Renewal.dominated (b : Bool) (E : Set Result) : Renewal.V b E ≤ Renewal.updated b E
+'P306.Renewal.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.event_compl {ι : Type} {w : ι → ℝ} (hs : HasSum w 1) (f : ι → Result) (E E' : Set Result)
+  (hp : ∀ (x : Result), x ∈ E' ↔ x ∉ E) :
+  ((∑' (i : ι), if f i ∈ E then w i else 0) + ∑' (i : ι), if f i ∈ E' then w i else 0) = 1
+'P306.Renewal.event_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.event_nonneg {ι : Type} {w : ι → ℝ} (hn : ∀ (i : ι), 0 ≤ w i) (P : ι → Prop) (i : ι) :
+  0 ≤ if P i then w i else 0
+'P306.Renewal.event_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.event_sum {ι : Type} {w : ι → ℝ} (hs : Summable w) (P : ι → Prop) :
+  Summable fun i => if P i then w i else 0
+'P306.Renewal.event_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.joint_total (b : Bool) : HasSum Renewal.mass 1
+'P306.Renewal.joint_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.mass {b : Bool} (x : Renewal.Joint b) : ℝ
+'P306.Renewal.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.nonneg {b : Bool} (x : Renewal.Joint b) : 0 ≤ Renewal.mass x
+'P306.Renewal.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.renewal (b : Bool) (E : Set Result) : Renewal.V b E = Renewal.updated b E
+'P306.Renewal.renewal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.restart (b : Bool) (E : Set Result) :
+  2 * ∑' (t : Stop), Stop.restrict (fun t => topLabel t.path t.label = b ∧ t.seen ∈ E) t =
+    ∑' (m : Move b) (t : S m.next),
+      if (m.frame.put (plug (↑t).path (P306.Tree.node (↑t).label P306.Tree.nil P306.Tree.nil))).X ∈ E then
+        Move.weight 1 m * (2 * (↑t).mass)
+      else 0
+'P306.Renewal.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.restrict_eq (b : Bool) (E : Set Result) :
+  2 * ∑' (t : Stop), Stop.restrict (fun t => topLabel t.path t.label = b ∧ t.seen ∈ E) t = Renewal.V b E
+'P306.Renewal.restrict_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.seen {b : Bool} (x : Renewal.Joint b) : Result
+'P306.Renewal.seen' does not depend on any axioms
+P306.Renewal.seen_of_covers {b : Bool} {s : S b} {x : Renewal.Joint b} (h : Renewal.covers s x) :
+  Renewal.seen x = (↑s).seen
+'P306.Renewal.seen_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.start_value (b : Bool) : State.value 1 (State.start b) = 1 / 2
+'P306.Renewal.start_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.state_lower (p : State) : State.stake 1 p ≤ State.value 1 p
+'P306.Renewal.state_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.total (b : Bool) : HasSum (fun t => 2 * (↑t).mass) 1
+'P306.Renewal.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Renewal.unique {b : Bool} {s t : S b} {x : Renewal.Joint b} (hs : Renewal.covers s x) (ht : Renewal.covers t x) :
+  s = t
+'P306.Renewal.unique' depends on axioms: [propext, Quot.sound]
+P306.Renewal.updated (b : Bool) (E : Set Result) : ℝ
+'P306.Renewal.updated' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Result : Type
+'P306.Result' does not depend on any axioms
+P306.RowKernel.Gap.pos {K : RowKernel ℝ} {ρ : ℝ} (self : K.Gap ρ) : 0 < ρ
+'P306.RowKernel.Gap.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.S (b : Bool) : Type
+'P306.S' does not depend on any axioms
+P306.State : Type
+'P306.State' does not depend on any axioms
+P306.State.Wins : Prop
+'P306.State.Wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.acceptsStop (p : State) (s : Stop) : Prop
+'P306.State.acceptsStop' does not depend on any axioms
+P306.State.gain_sum (b d : Bool) : Summable (State.gained b d)
+'P306.State.gain_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.gained (b d : Bool) (m : Move b) : ℝ
+'P306.State.gained' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.hits_child (p : State) (h : ¬doneAt p.path) (m : Move p.label) (d : Bool) :
+  hits d (p.push h m).path ↔ hits d p.path ∨ Move.win d m
+'P306.State.hits_child' depends on axioms: [propext, Quot.sound]
+P306.State.holes (p : State) : ℝ
+'P306.State.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.holes_ge (p : State) (h : ¬doneAt p.path) : 1 ≤ p.holes
+'P306.State.holes_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.initial {z : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1) :
+  State.value z (State.start false) + State.value z (State.start true) = ∑' (s : Stop), charge z s
+'P306.State.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.inside (z : ℝ) (p : State) (s : Stop) : ℝ
+'P306.State.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.inside_pos {z : ℝ} (hz : 0 ≤ z) (p : State) (s : Stop) : 0 ≤ State.inside z p s
+'P306.State.inside_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.inside_sum {z : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1) (p : State) : Summable (State.inside z p)
+'P306.State.inside_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.leaf {z : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1) (p : State) (h : doneAt p.path) : State.stake z p ≤ State.value z p
+'P306.State.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.miss (d : Bool) (p : State) : ℝ
+'P306.State.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.missing (p : State) : ℝ
+'P306.State.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.missing_le (w : State.Wins) (p : State) : p.missing ≤ p.holes * (1 - (3 - 2 * √2))
+'P306.State.missing_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.next_le {z : ℝ} (p : State) (h : ¬doneAt p.path) (hz : 0 ≤ z) (hz' : z ≤ 1) (r : ℝ) (hr : 0 ≤ r)
+  (ih : ∀ (q : State), State.stake z q * (1 - q.holes * r) ≤ State.value z q) :
+  State.stake z p * (stepGF z - p.missing * r) ≤ State.value z p
+'P306.State.next_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.normalized (w : State.Wins) : ∑' (s : Stop), s.mass = 1
+'P306.State.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.parent (p : State) (h : ¬doneAt p.path) (m : Move p.label) (s : Stop) (he : (p.push h m).acceptsStop s) :
+  p.acceptsStop s
+'P306.State.parent' depends on axioms: [propext, Quot.sound]
+P306.State.part {z : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1) (p : State) (h : ¬doneAt p.path) (S : Finset (Move p.label)) :
+  ∑ m ∈ S, State.value z (p.push h m) ≤ State.value z p
+'P306.State.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.push (p : State) (h : ¬doneAt p.path) (m : Move p.label) : State
+'P306.State.push' depends on axioms: [propext, Quot.sound]
+P306.State.side_loss (p : State) (h : ¬doneAt p.path) (d : Bool) :
+  HasSum (fun m => Move.weight 1 m * State.miss d (p.push h m))
+    (State.miss d p * (1 - ∑' (m : Move p.label), State.gained p.label d m))
+'P306.State.side_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.stake (z : ℝ) (p : State) : ℝ
+'P306.State.stake' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.stake_child (z : ℝ) (p : State) (h : ¬doneAt p.path) (m : Move p.label) :
+  State.stake z (p.push h m) = State.stake z p * Move.weight z m
+'P306.State.stake_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.stake_pos {z : ℝ} (hz : 0 ≤ z) (p : State) : 0 ≤ State.stake z p
+'P306.State.stake_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.start (b : Bool) : State
+'P306.State.start' depends on axioms: [propext]
+P306.State.unique (p : State) (h : ¬doneAt p.path) (s : Stop) (m k : Move p.label) (hm : (p.push h m).acceptsStop s)
+  (hk : (p.push h k).acceptsStop s) : m = k
+'P306.State.unique' depends on axioms: [propext, Quot.sound]
+P306.State.valid (self : State) (x : P306.Tree) : x.legal → Tree.rootIs self.label x → (plug self.path x).legal
+'P306.State.valid' does not depend on any axioms
+P306.State.value (z : ℝ) (p : State) : ℝ
+'P306.State.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.wtotal (b : Bool) : HasSum (Move.weight 1) 1
+'P306.State.wtotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.State.zeros (p : State) (h : doneAt p.path) : p.holes = 0
+'P306.State.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop : Type
+'P306.Stop' does not depend on any axioms
+P306.Stop.below (n : ℕ) (hn : 0 < n) (E : Set Result) : Stop.law E ≤ finiteLaw n E + Stop.excess n
+'P306.Stop.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.excess (n : ℕ) : ℝ
+'P306.Stop.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.fiber (n : ℕ) (s : Stop) : Finset P306.Tree
+'P306.Stop.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.fiber_card (s : Stop) (n : ℕ) (hs : 2 * cost s.path < n) : ↑(Stop.fiber n s).card = a (n - cost s.path)
+'P306.Stop.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.law_compl (E : Set Result) : Stop.law E + Stop.law Eᶜ = ∑' (s : Stop), s.mass
+'P306.Stop.law_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.mass (s : Stop) : ℝ
+'P306.Stop.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.mass_nonneg (s : Stop) : 0 ≤ s.mass
+'P306.Stop.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.partial_le (S : Finset Stop) : ∑ s ∈ S, s.mass ≤ 1
+'P306.Stop.partial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.restrict (P : Stop → Prop) (s : Stop) : ℝ
+'P306.Stop.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.rpos (P : Stop → Prop) (s : Stop) : 0 ≤ Stop.restrict P s
+'P306.Stop.rpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.rsum (P : Stop → Prop) : Summable (Stop.restrict P)
+'P306.Stop.rsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.seen (s : Stop) : Result
+'P306.Stop.seen' does not depend on any axioms
+P306.Stop.seen_eq (s : Stop) (x : P306.Tree) (hx : x.legal) (hr : Tree.rootIs s.label x) : (plug s.path x).X = s.seen
+'P306.Stop.seen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.separate (n : ℕ) (s t : Stop) (hs : 2 * cost s.path < n) (ht : 2 * cost t.path < n) (hne : s ≠ t) :
+  Disjoint (Stop.fiber n s) (Stop.fiber n t)
+'P306.Stop.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.total_le : ∑' (s : Stop), s.mass ≤ 1
+'P306.Stop.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.tv (n : ℕ) (hn : 0 < n) (E : Set Result) (norm : ∑' (s : Stop), s.mass = 1) :
+  |finiteLaw n E - Stop.law E| ≤ Stop.excess n
+'P306.Stop.tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Stop.valid (self : Stop) (x : P306.Tree) : x.legal → Tree.rootIs self.label x → (plug self.path x).legal
+'P306.Stop.valid' does not depend on any axioms
+P306.TVBound : Prop
+'P306.TVBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.Safe {α : Type} (s : Finset α) (w : α → List Bool) : Prop
+'P306.Tail.Safe' depends on axioms: [propext, Quot.sound]
+P306.Tail.block (i j : ℕ) : Finset P306.Tree
+'P306.Tail.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.card_block_pos (i j : ℕ) (hj : 0 < j) : (Tail.block i j).card = (trees i).card * (trees j).card
+'P306.Tail.card_block_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.disjoint_blocks (n : ℕ) : (↑(Finset.range (n + 1))).PairwiseDisjoint fun i => Tail.block i (n - i)
+'P306.Tail.disjoint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.flip_right {j : ℕ} {r : P306.Tree} (h : r ∈ rights false j) : r.flipSign ∈ rights true j
+'P306.Tail.flip_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.inL (t : P306.Tree) : List Bool
+'P306.Tail.inL' does not depend on any axioms
+P306.Tail.inR (t : P306.Tree) : List Bool
+'P306.Tail.inR' does not depend on any axioms
+P306.Tail.length_ino (t : P306.Tree) (b : Bool) : (Tree.ino b t).length = t.count
+'P306.Tail.length_ino' depends on axioms: [propext, Quot.sound]
+P306.Tail.length_post (t : P306.Tree) (b : Bool) : (Tree.post b t).length = t.count
+'P306.Tail.length_post' depends on axioms: [propext, Quot.sound]
+P306.Tail.length_pre (t : P306.Tree) (b : Bool) : (Tree.pre b t).length = t.count
+'P306.Tail.length_pre' depends on axioms: [propext, Quot.sound]
+P306.Tail.mem_block {i j : ℕ} {t : P306.Tree} :
+  t ∈ Tail.block i j ↔ ∃ b l r, l ∈ trees i ∧ r ∈ rights b j ∧ P306.Tree.node b l r = t
+'P306.Tail.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.parentOf : P306.Tree → Bool
+'P306.Tail.parentOf' does not depend on any axioms
+P306.Tail.postL (t : P306.Tree) : List Bool
+'P306.Tail.postL' does not depend on any axioms
+P306.Tail.postR (t : P306.Tree) : List Bool
+'P306.Tail.postR' does not depend on any axioms
+P306.Tail.reverse_block (w : P306.Tree → List Bool) (leftFirst rootFirst : Bool)
+  (hlen : ∀ (t : P306.Tree), (w t).length = t.count)
+  (hzero :
+    ∀ (b : Bool) (l : P306.Tree),
+      w (P306.Tree.node b l P306.Tree.nil) = if rootFirst = true then [b] ++ w l else w l ++ [b])
+  (hpos :
+    ∀ (l r : P306.Tree),
+      r ≠ P306.Tree.nil →
+        Tree.run (w (P306.Tree.node (Tail.parentOf r) l r)) ≤
+          Tree.run (if leftFirst = true then w l ++ w r else w r ++ w l))
+  (i j : ℕ) (hi : Tail.Safe (trees i) w) (hj : Tail.Safe (trees j) w) : Tail.Safe (Tail.block i j) w
+'P306.Tail.reverse_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.run_append (u v : List Bool) :
+  Tree.run (u ++ v) = if Tree.run u < u.length then Tree.run u else u.length + Tree.run v
+'P306.Tail.run_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.run_le (u : List Bool) : Tree.run u ≤ u.length
+'P306.Tail.run_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.run_prefix (u v : List Bool) : Tree.run u ≤ Tree.run (u ++ v)
+'P306.Tail.run_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.safe_nil {u : P306.Tree → List Bool} (h : u P306.Tree.nil = []) : Tail.Safe {P306.Tree.nil} u
+'P306.Tail.safe_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.top (t : P306.Tree) : List Bool
+'P306.Tail.top' does not depend on any axioms
+P306.Tail.tree_blocks (n : ℕ) : trees (n + 1) = (Finset.range (n + 1)).biUnion fun i => Tail.block i (n - i)
+'P306.Tail.tree_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.undoSign {b : Bool} {r : P306.Tree} {j : ℕ} (hr : r ∈ rights b j) :
+  ∃ s ∈ rights true j, Tail.withSign b s = r ∧ (b = true → s = r)
+'P306.Tail.undoSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Tail.withSign (b : Bool) (r : P306.Tree) : P306.Tree
+'P306.Tail.withSign' does not depend on any axioms
+P306.Tree : Type
+'P306.Tree' does not depend on any axioms
+P306.Tree.accepts (b : Bool) : P306.Tree → Prop
+'P306.Tree.accepts' does not depend on any axioms
+P306.Tree.below.{u} {motive : P306.Tree → Sort u} (t : P306.Tree) : Sort (max 1 u)
+'P306.Tree.below' does not depend on any axioms
+P306.Tree.flipSign : P306.Tree → P306.Tree
+'P306.Tree.flipSign' does not depend on any axioms
+P306.Tree.ino (rev : Bool) : P306.Tree → List Bool
+'P306.Tree.ino' does not depend on any axioms
+P306.Tree.joinRows : List (List Bool) → List (List Bool) → List (List Bool)
+'P306.Tree.joinRows' does not depend on any axioms
+P306.Tree.p (t : P306.Tree) : ℕ
+'P306.Tree.p' does not depend on any axioms
+P306.Tree.p_pos_node (l r : P306.Tree) (h : Tree.accepts true r) : (P306.Tree.node true l r).p = l.p + 1
+'P306.Tree.p_pos_node' depends on axioms: [propext]
+P306.Tree.post (rev : Bool) : P306.Tree → List Bool
+'P306.Tree.post' does not depend on any axioms
+P306.Tree.pre (rev : Bool) : P306.Tree → List Bool
+'P306.Tree.pre' does not depend on any axioms
+P306.Tree.q (t : P306.Tree) : ℕ
+'P306.Tree.q' does not depend on any axioms
+P306.Tree.rootIs (b : Bool) : P306.Tree → Prop
+'P306.Tree.rootIs' does not depend on any axioms
+P306.Tree.rows_nil (u : List (List Bool)) : Tree.joinRows u [] = u
+'P306.Tree.rows_nil' does not depend on any axioms
+P306.Tree.run : List Bool → ℕ
+'P306.Tree.run' does not depend on any axioms
+P306.Tree.run_stop (xs ys : List Bool) : Tree.run (xs ++ false :: ys) = Tree.run xs
+'P306.Tree.run_stop' depends on axioms: [propext]
+P306.a (n : ℕ) : ℝ
+'P306.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.card_nodeBlock (b : Bool) (i j : ℕ) : (nodeBlock b i j).card = (trees i).card * (rights b j).card
+'P306.card_nodeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.card_rights (b : Bool) (n : ℕ) : ↑(rights b n).card = (if n = 0 then 1 else 0) + a n
+'P306.card_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.card_trees_all (n : ℕ) : ↑(trees n).card = (if n = 0 then 1 else 0) + 2 * a n
+'P306.card_trees_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.charge (z : ℝ) (s : Stop) : ℝ
+'P306.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.charge_pos {z : ℝ} (hz : 0 ≤ z) (s : Stop) : 0 ≤ charge z s
+'P306.charge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.charge_sum {z : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 1) : Summable (charge z)
+'P306.charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.cost : List Frame → ℕ
+'P306.cost' does not depend on any axioms
+P306.cost_append (a b : List Frame) : cost (a ++ b) = cost a + cost b
+'P306.cost_append' depends on axioms: [propext]
+P306.count_plug (fs : List Frame) (x : P306.Tree) : (plug fs x).count = cost fs + x.count
+'P306.count_plug' depends on axioms: [propext, Quot.sound]
+P306.doneAt (fs : List Frame) : Prop
+'P306.doneAt' does not depend on any axioms
+P306.finiteLaw_le_one (n : ℕ) (hn : 0 < n) (E : Set Result) : finiteLaw n E ≤ 1
+'P306.finiteLaw_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.finite_compl {n : ℕ} (hn : 0 < n) (E : Set Result) : finiteLaw n E + finiteLaw n Eᶜ = 1
+'P306.finite_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.firstStop (fs : List Frame) : Prop
+'P306.firstStop' does not depend on any axioms
+P306.fixed (u v : List Bool) : Prop
+'P306.fixed' does not depend on any axioms
+P306.fixed_neg {u : List Bool} (h : false ∈ u) : fixed u u
+'P306.fixed_neg' depends on axioms: [propext]
+P306.fixed_plug (d : Bool) (o : Order) (fs : List Frame) (x y : P306.Tree) (h : hits d fs) :
+  fixed (word d o (plug fs x)) (word d o (plug fs y))
+'P306.fixed_plug' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.fixed_prefix {u v : List Bool} (h : fixed u v) (a : List Bool) : fixed (a ++ u) (a ++ v)
+'P306.fixed_prefix' does not depend on any axioms
+P306.fixed_suffix {u v : List Bool} (h : fixed u v) (a b : List Bool) : fixed (u ++ a) (v ++ b)
+'P306.fixed_suffix' depends on axioms: [propext]
+P306.flip_accepts (b : Bool) (t : P306.Tree) : Tree.accepts (!b) t.flipSign ↔ Tree.accepts b t
+'P306.flip_accepts' depends on axioms: [propext]
+P306.flip_count (t : P306.Tree) : t.flipSign.count = t.count
+'P306.flip_count' depends on axioms: [propext]
+P306.flip_legal (t : P306.Tree) : t.flipSign.legal ↔ t.legal
+'P306.flip_legal' depends on axioms: [propext]
+P306.flip_root (b : Bool) (t : P306.Tree) : Tree.rootIs (!b) t.flipSign ↔ Tree.rootIs b t
+'P306.flip_root' depends on axioms: [propext]
+P306.flip_twice : Function.Involutive Tree.flipSign
+'P306.flip_twice' depends on axioms: [propext]
+P306.gf_one : stepGF 1 = 1
+'P306.gf_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.hits (d : Bool) (fs : List Frame) : Prop
+'P306.hits' does not depend on any axioms
+P306.mem_nodeBlock {b : Bool} {i j : ℕ} {t : P306.Tree} :
+  t ∈ nodeBlock b i j ↔ ∃ l r, l ∈ trees i ∧ r ∈ rights b j ∧ P306.Tree.node b l r = t
+'P306.mem_nodeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.neg : P306.Tree → Prop
+'P306.neg' does not depend on any axioms
+P306.nodeBlock (b : Bool) (i j : ℕ) : Finset P306.Tree
+'P306.nodeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.plug : List Frame → P306.Tree → P306.Tree
+'P306.plug' does not depend on any axioms
+P306.plug_append (a b : List Frame) (t : P306.Tree) : plug (a ++ b) t = plug a (plug b t)
+'P306.plug_append' depends on axioms: [propext]
+P306.plug_unique_aux (fs gs : List Frame) (x y : P306.Tree) (hx : cost fs < x.count) (hy : cost gs < y.count)
+  (eq : plug fs x = plug gs y) : (∃ bs, gs = fs ++ bs ∧ x = plug bs y) ∨ ∃ bs, fs = gs ++ bs ∧ y = plug bs x
+'P306.plug_unique_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.population_pos {n : ℕ} (hn : 0 < n) : 0 < ↑(trees n).card
+'P306.population_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.rights (b : Bool) (n : ℕ) : Finset P306.Tree
+'P306.rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.roots (b : Bool) (n : ℕ) : Finset P306.Tree
+'P306.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.roots_disjoint (n : ℕ) : Disjoint (roots true n) (roots false n)
+'P306.roots_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.roots_zero (b : Bool) : roots b 0 = ∅
+'P306.roots_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.stepGF (z : ℝ) : ℝ
+'P306.stepGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.topLabel (fs : List Frame) (b : Bool) : Bool
+'P306.topLabel' does not depend on any axioms
+P306.trees (n : ℕ) : Finset P306.Tree
+'P306.trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.tvRate (n : ℕ) : ℝ
+'P306.tvRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.wins : State.Wins
+'P306.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.word (d : Bool) (o : Order) (t : P306.Tree) : List Bool
+'P306.word' does not depend on any axioms
+P306.word_neg (d : Bool) (o : Order) (t : P306.Tree) : false ∈ word d o t ↔ neg t
+'P306.word_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.word_put (d : Bool) (o : Order) (f : Frame) (x y : P306.Tree)
+  (h : f.dir ≠ d ∧ neg f.side ∨ fixed (word d o x) (word d o y)) : fixed (word d o (f.put x)) (word d o (f.put y))
+'P306.word_put' depends on axioms: [propext, Classical.choice, Quot.sound]

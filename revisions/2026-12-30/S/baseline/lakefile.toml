@@ -1,0 +1,12 @@
+name = "JointTraversals"
+version = "1.0.0"
+defaultTargets = ["JointTraversals"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "JointTraversals"
+roots = ["Ratio", "Convolution", "Critical", "Gas", "Trees", "Counts", "Prefix", "Move", "Transition", "Route", "W", "Shape", "Cert", "QuerySolve", "Q2", "QueryKernel", "QueryEval", "WBase", "Stable", "PlanBase", "Plan", "QuerySpec", "QueryFull", "WKind", "Mass", "Tail", "Limit", "TailLaw", "TV", "State", "Discount", "Loss", "Bound", "Convergence", "VerifiedTV", "Joint", "QueryLaw", "Factor", "Renewal", "VStep", "QueryStraight", "QuerySplit", "QueryRows", "QueryBridge", "WGroup", "WFull", "QueryChains", "Theorem", "Audit"]

@@ -1,0 +1,28 @@
+TeX lines	Scope	Lean targets (P306 prefix omitted)
+55–100	one signed legal tree, eight orders	Tree.legal Tree.pre Tree.ino Tree.post Tree.levels Tree.run Tree.X trees finiteLaw Revision.opening Revision.size_two Revision.leaf_shape Revision.Spine.root_half
+102–115	marked and unmarked exchanges	Revision.Finite.li Revision.Finite.dong_one Revision.Finite.dong_two Revision.Finite.liu_a Revision.Finite.liu_b Revision.Finite.liu_c Revision.Finite.five Revision.Finite.fu_pointwise Revision.three_vertices Revision.Finite.no_mark
+121–150	projection events to the limit	Revision.transfer_symmetry Revision.Finite.Mark.drop Revision.Finite.Plain.events Revision.Finite.Both Revision.Finite.all_events
+130–141	probability and joint result	JointClaim joint_limit normalized_law atom_total event_sum tv_all tv_zero joint_tail tv_cutoff Query.actual_recursions Query.exact_query Query.certified_law Query.exact_atom Query.atom_certificate
+161–174	level orders	Tree.breadth_recovery
+176–224	coefficients, recurrence, boundary	card_roots card_trees a_step ha CountConv.series CountConv.differential CountConv.toRec CountRec.lower CountConv.critical_tsum CountConv.gas_eq CountConv.gas_bound
+226–278	step mass and first stop	Move.weight Move.hasSum_weight State.wtotal firstStop doneAt Stop.mass
+279–306	witness, stability and law	Move.win_lower wins fixed_plug Stop.seen_eq Stop.law
+310–350	uniform common mass	Revision.plug_inj Revision.one_path Revision.one_path_mass Revision.step_sizes unique_completion Stop.separate Stop.dominate Stop.total_le Revision.common Revision.strict_cutoff Revision.figure_cost Revision.figure_sizes Revision.figure_boundary Revision.collision Revision.longer_not_first
+352–400	discount and normalization	State.next_le State.recover State.lower State.normalized stop_total Revision.terminal Revision.extension_sum Revision.prefix_mass Revision.prefix_conditional
+401–425	remainder and explicit cutoff	Revision.common_total Revision.remainders Stop.tv stop_deficit CountConv.gas_tail tv_rate tv_threshold Revision.threshold_value Revision.threshold
+426–476	tail for five readings and the maximum	Revision.independent_words Revision.mixture Tail.Safe.pair Tail.forward Tail.forced Tail.backwards Tail.five Tail.finite_card_tail finite_tail_min Stop.law_tail joint_tail
+477–526	restart after any move	Renewal.total Renewal.restart Revision.first_move Revision.fresh Revision.fixed_move Revision.move_probability Revision.conditional_parent Revision.fresh_type Revision.suffix_test Revision.restart_distinction
+528–581	query and mass types	Query.request Query.accepts Query.accepts_atom Query.accepts_free Query.W Query.V Query.initial_masses Query.base Query.kind Query.chainWeight Query.branches Query.branches_length Query.branches_nodup Query.branches_layout
+582–638	same-child obligations and full sum	Query.lt_height Query.joint_transfer Query.node_transfer Query.move_transfer Revision.send_pair Revision.all_pair_examples Query.W_fullSum Query.V_fullSum
+639–649	two chains	Query.chainPair_vector Query.negative_chainPair Query.twoChains Query.chainFormula_all
+650–712	rank, gates and dual system	Query.child_le Query.child_rank_iff Query.child_lt Query.gate_iff Query.no_both Query.K₀ Query.K₁ RowKernel.solveDual Q2.solveDual_val Query.straight_sum Query.kernel_gap RowKernel.det_pos RowKernel.dual_unique Query.mass_recursions Query.actual_recursions
+713–742	termination and rational enclosure	Query.child_below Query.below_card Query.evalFuel_val Query.evaluate_val Query.unique Query.probability_val Q2.val_div certDen_width certRoot_spec atomBounds_spec atomBounds_zero Query.interval_spec
+744–764	marginal	Revision.finite_iop Revision.iop_rows Revision.iop_sums Revision.iop_system Revision.omitted_term
+765–807	atom	Revision.figure_value Revision.atom_iff Revision.exact_values Revision.actual_values Revision.zero_rows Revision.exact_children Revision.atom_value Revision.atom_product Revision.impossible Revision.last_zero
+808–833	plane law and decorated trials	Revision.decoration_count Revision.dec_size Revision.critical_plane Revision.local_weights Revision.ordinary_mass Revision.spine_mass Revision.Spine.all_sizes Revision.Spine.uniform_plane Revision.Spine.decoration_trial Revision.Spine.side_sums Revision.Spine.finite_GW Revision.Spine.trial_inj Revision.Spine.trial_onto Revision.Spine.trial_match Revision.Spine.trials_total
+820–842	spine, cylinder history and both signs	Revision.Spine.prob Revision.Spine.fair Revision.Spine.project Revision.Spine.cylinder_law Revision.Spine.after_history Revision.Spine.sampling_law Revision.Spine.unique_ray Revision.Spine.witness_tail Revision.Spine.mixed_tail Revision.Spine.seam_test
+834–844	visibility, local inputs, qualitative TV	Revision.finite_caps Revision.determined Revision.eventually_determined Revision.local_transfer Revision.Spine.fixed_depth Revision.Spine.local_law Revision.Spine.record_law Revision.Spine.compatibility Revision.Spine.qualitative Revision.Spine.visible_full Revision.Spine.event_limit Revision.Spine.local_package
+108	Fu 12 finite marked pair	Revision.Finite.Equi Revision.Finite.Mark Revision.Finite.pair Revision.Finite.li
+136	maximum product	joint_tail
+805	linear coefficient	Revision.times Query.product Revision.exact_children Revision.Citation.linear Revision.atom_product Revision.atom_value
+841–842	common depth before event choice	Revision.cap Revision.visible Revision.visible_subset Revision.visible_le Revision.truncation_loss Revision.eventually_determined Revision.Spine.compatibility Revision.Spine.local_law Revision.Spine.record_law Revision.Citation.common_depth

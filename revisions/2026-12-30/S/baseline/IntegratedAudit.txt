@@ -1,0 +1,10 @@
+P306.Revision.Citation.linear : (times (Z A₀ false) (Z B₀ false)).2 = (17 * √2 - 20) / 16
+'P306.Revision.Citation.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+P306.Revision.Citation.common_depth {δ : ℝ} (hδ : 0 < δ) :
+  ∃ k,
+    (Set.range (cap k)).Finite ∧
+      Spine.μ.real {w | Spine.view k none w ∉ visible k Set.univ} < δ ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          (∀ A ∈ 𝒫 Set.range (cap k), |capLaw n k A - Spine.μ.real (Spine.view k none ⁻¹' A)| < δ) ∧
+            ∀ (E : Set Result), |finiteLaw n E - Stop.law E| < 2 * δ
+'P306.Revision.Citation.common_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
